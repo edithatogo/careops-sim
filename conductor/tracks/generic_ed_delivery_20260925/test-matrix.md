@@ -38,3 +38,14 @@ transit; unknown positions and display interpolation cannot become observations.
 
 The [delivery contract](../../delivery-contract.md) defines the manual recipe;
 record executed evidence before marking the corresponding task complete.
+
+
+## Current evidence reuse and pending native-v1 check
+
+The PASS labels above describe their dated E4 receipts. E9 source `18b6e8f` and
+PR198 documentation head `19fe920` retain their exact-source CPU/CLI and hosted
+qualification. Do not rerun unchanged native suites for this documentation-only
+reconciliation. Native output/consumer acceptance is still required from Polars
+R13/R14; verify the integrated user's run/compare/export path and independent
+native-file reads at that source. E5 and G3 tests apply only when those optional
+profiles are selected. See [current reconciliation](handoff.md#current-reconciliation-and-archive-decision).

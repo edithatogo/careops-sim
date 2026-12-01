@@ -34,6 +34,14 @@ contains its exact objective, source plan/phase, prerequisite tasks, conservativ
 write reservations, required context and phase acceptance text. Plan checkboxes
 remain the accepted task-status source; a worker report does not check them off.
 
+Register each track ID at one canonical directory. Keep unfinished tracks in
+`conductor/tracks` and completed archives in `conductor/archive`. A compatibility
+link may point to the same ID in the other directory. A dated copy that must
+stay readable can declare its counterpart in `metadata.json` as `superseded_by`,
+using the repo-relative directory. Both checks omit these aliases and snapshots
+from dispatch, verify that the canonical counterpart exists, and reject any
+other duplicate registration.
+
 Refresh the catalog with `python3 tools/tasks.py build` after editing a plan or
 phase metadata. Review the generated diff. `python3 tools/tasks.py check` fails if
 catalog content diverges from the plans, required edges are missing, or a cycle

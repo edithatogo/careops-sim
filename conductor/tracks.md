@@ -42,15 +42,15 @@ R/A/B DAG and reviewed packets.
   [spec](tracks/repo_reconciliation_kairos_upgrade_20261020/spec.md),
   [plan](tracks/repo_reconciliation_kairos_upgrade_20261020/plan.md)). Completed: R0 reconciliation, R1 local CPU/IO/recovery baseline, R2 candidate qualification, and R3 deterministic conformance and retain-pin decision accepted. Working pin 44261eb retained with zero drift; missing hardware capabilities E6/E8 classified as external dispatch gates.
 
-- [~] **Multi-domain core simulation abstractions and egress boundaries** — `careops_core_domain_abstractions_20261020`
+- [x] **Multi-domain core simulation abstractions and egress boundaries** — `careops_core_domain_abstractions_20261020`
   ([index](tracks/careops_core_domain_abstractions_20261020/index.md),
   [spec](tracks/careops_core_domain_abstractions_20261020/spec.md),
-  [plan](tracks/careops_core_domain_abstractions_20261020/plan.md)). In progress: A0–A4.4 are accepted locally; the integrated A4 transfer and ward/community contracts passed workspace checks and reviewer-agent review per [A4 phase review](evidence/a4.4-phase-review-20261027/README.md). A5.1–A5.4 are accepted locally; the A5 phase passed independent reviewer-agent review and full workspace/Conductor checks per [A5.4 phase review](evidence/a5.4-phase-review-20261027/README.md). A6.1 is accepted at `e547b62` after independent reviewer-agent re-review; exact nominal fixture output parity and separate schema-version documentation are recorded in [A6.1 evidence](evidence/a6.1-ed-compatibility-20261027/README.md). A6.2 is accepted at `24f55b1` after independent reviewer-agent review; the synthetic ED→ward→community fixture and bounded limits are recorded in [A6.2 evidence](evidence/a6.2-ed-ward-community-20261027/README.md). A6.3 is accepted at `deba8a2` after reviewer-agent review and correction of the shared-scheduler wording; see [A6.3 evidence](evidence/a6.3-composition-scheduler-parity-20261027/README.md). A6.4 passed integrated A6 review, final workspace gates and reviewer-agent re-review at source `f2e09a3`; see [A6 phase review](evidence/a6.4-phase-review-20261027/README.md). A7.1–A7.4 remain incomplete, and A7.1 is gated on birthing B7.4.
+  [plan](tracks/careops_core_domain_abstractions_20261020/plan.md)). Scoped engineering acceptance: A0–A4.4 are accepted locally; the integrated A4 transfer and ward/community contracts passed workspace checks and reviewer-agent review per [A4 phase review](evidence/a4.4-phase-review-20261027/README.md). A5.1–A5.4 are accepted locally; the A5 phase passed independent reviewer-agent review and full workspace/Conductor checks per [A5.4 phase review](evidence/a5.4-phase-review-20261027/README.md). A6.1 is accepted at `e547b62` after independent reviewer-agent re-review; exact nominal fixture output parity and separate schema-version documentation are recorded in [A6.1 evidence](evidence/a6.1-ed-compatibility-20261027/README.md). A6.2 is accepted at `24f55b1` after independent reviewer-agent review; the synthetic ED→ward→community fixture and bounded limits are recorded in [A6.2 evidence](evidence/a6.2-ed-ward-community-20261027/README.md). A6.3 is accepted at `deba8a2` after reviewer-agent review and correction of the shared-scheduler wording; see [A6.3 evidence](evidence/a6.3-composition-scheduler-parity-20261027/README.md). A6.4 passed integrated A6 review, final workspace gates and reviewer-agent re-review at source `f2e09a3`; see [A6 phase review](evidence/a6.4-phase-review-20261027/README.md). A7 retains bounded two-consumer engineering acceptance at `ef613be`. The later Kairos adapter follow-through is separately registered under R75–R77.
 
-- [ ] **Generic birthing suite simulation delivery** — `birthing_suite_delivery_20261020`
+- [~] **Generic birthing suite simulation delivery** — `birthing_suite_delivery_20261020`
   ([index](tracks/birthing_suite_delivery_20261020/index.md),
   [spec](tracks/birthing_suite_delivery_20261020/spec.md),
-  [plan](tracks/birthing_suite_delivery_20261020/plan.md)). Proposed. Modular birthing suite simulation crate (`careops-birthing`) with labor progression, dynamic neonate spawning, LDR suites, 1:1 midwifery staffing, acute CS preemption, and decoupled outbox egress routing.
+  [plan](tracks/birthing_suite_delivery_20261020/plan.md)). B0–B7 retain their bounded synthetic engineering acceptance. B8.2 remains open for the observation-uncertainty contract and its exact-source checks.
 
 ## Research intake completed
 
@@ -67,7 +67,7 @@ required features and acceptance recipes. E2 is the functional headless MVP; E4
 is native v1. Visual/spatial import, live UI and advanced backends remain post-v1.
 
 ---
-- [~] **Track: CareOps whole-layer Polars migration** — R10 accepted for the bounded remote source; Track 70 receipt verified; R11.1 preparation next. Runtime replacement remains pending. [Track](tracks/polars_data_processing_20261022/index.md).
+- [x] **Track: CareOps whole-layer Polars migration** — R10–R14 engineering acceptance at the archived source. Generic ED retains its current-pin and integration follow-through. [Archived track](archive/polars_data_processing_20261022/index.md).
 
 ---
 - [ ] **Track: rand deterministic RNG adoption** — Proposed; implementation not started. [Track](tracks/rand_rng_adoption_20261022/index.md).
@@ -94,11 +94,10 @@ is native v1. Visual/spatial import, live UI and advanced backends remain post-v
 - [ ] **Track: Conditional SUMO traffic co-simulation** — Proposed, conditional value gate unresolved. [Track](tracks/sumo_traffic_qualification_20261022/index.md).
 
 ---
-- [ ] **Track: CareOps sha2**
-  - Link: [sha2_integrity_20261022](tracks/sha2_integrity_20261022/index.md)
+- [x] **Track: CareOps sha2** — R50–R52 bounded engineering complete at the archived source. [Archived track](archive/sha2_integrity_20261022/index.md).
 
 ---
-- [ ] **Track: CareOps tempfile**
+- [~] **Track: CareOps tempfile**
   - Link: [tempfile_publication_20261022](tracks/tempfile_publication_20261022/index.md)
 
 ---
@@ -106,7 +105,7 @@ is native v1. Visual/spatial import, live UI and advanced backends remain post-v
   - Link: [thiserror_contracts_20261022](tracks/thiserror_contracts_20261022/index.md)
 
 ---
-- [ ] **Track: CareOps proptest**
+- [~] **Track: CareOps proptest**
   - Link: [proptest_invariants_20261022](tracks/proptest_invariants_20261022/index.md)
 
 ---
@@ -128,6 +127,22 @@ Polars inventory leads; sha2/tempfile/proptest are separate tracks with gates on
 ## Python runtime migration — 23 October 2026
 
 - [x] **Track: Python 3.15 migration and qualification** — [Accepted parent runtime](tracks/python315_runtime_qualification_20261023/index.md); main `43ea690`, protected PRs #178/#179, hosted and repo-local Python 3.15.1 handover verified.
+
+---
+- [ ] **Track: Scientific ecosystem alignment (careops-sim)**
+  [Track](tracks/scientific_ecosystem_alignment_20261029/index.md) — linked delivery; native acceptance pending. [Issue #187](https://github.com/edithatogo/careops-sim/issues/187).
+
+## Current Generic ED capability repair — 3 November 2026
+
+Generic ED remains in progress. E9.1–E9.4 are accepted at 18b6e8f after independent review, both diagnostic fixes,
+766 Python tests and15 hosted successes plus expected skip. The repair adds truthful
+executable mode reporting and fail-closed backend selection, with current CPU
+API/batch/recovery/export checks. PR198 is draft/unmerged, stacked on PR197.
+The current07410266 runtime contains native wgpu/TCP mechanisms, but ED does not
+consume them; device provenance/readback accounting, protocol identity and failed
+collective/frontier handling remain exact upstream integration blockers.
+See [current E9 evidence](evidence/ed-capability-qualification-20261103/README.md).
+Historical E0–E8 task marks are preserved and cannot certify current G3 modes.
 
 ## Kairos domain contract follow-through — 7 November 2026
 

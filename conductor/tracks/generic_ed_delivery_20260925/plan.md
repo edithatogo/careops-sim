@@ -232,3 +232,37 @@ are mandatory preparation inputs: freeze/bind interfaces, source slices, paths,
 commands and reviewer acceptance before dispatch. Parent tasks close only after
 all leaf instances and the original phase acceptance pass. Post-MVP tasks are
 outside this workpack. No Luna execution or qualification is implied by coverage.
+
+## E9 — Current executable capability reconciliation
+
+Current user instruction (3 November 2026) authorizes this bounded parent-owned
+repair. E0–E8 checks and dated receipts remain historical; they do not satisfy
+current device, transport or ED integration gates. This phase does not transfer
+Kairos ownership or reopen the accepted CPU model.
+
+- [x] E9.1 Audit exact parent/runtime sources against historical E6/E8 receipts; separate real mechanisms, host-local fixtures and missing ED integration.
+- [x] E9.2 Expose versioned executable mode reporting and reject unsupported explicit modes before IO; preserve default CPU behavior with failing-then-passing controls.
+- [x] E9.3 Qualify the supported CPU command/API/batch boundary and record exact upstream integration blockers and required device/protocol/fault/parity controls.
+- [x] E9.4 Conductor — review and verify phase (workflow.md); apply accepted fixes, retain current hardware/transport blockers and original owners.
+
+Exit: current capability truthfulness and supported CPU behavior qualified. Metal,
+within-run PDES and distributed release claims remain blocked until actual ED
+integration and their original runtime/performance/failure gates pass.
+
+E9 accepted at `18b6e8f`: independent committed review ready after two diagnostic
+fixes, 5 focused controls plus retained 37 API/batch/export tests, 766 hosted Python
+tests and all 15 applicable hosted checks plus expected main-only attestation skip.
+See [E9 acceptance](../../evidence/ed-capability-qualification-20261103/README.md).
+Generic ED remains in progress pending required native-v1 output/consumer
+acceptance in the existing Polars R13/R14 lane. Optional G3/backend qualification
+is post-v1 and does not block CPU-baseline closure. Historical E0–E8 checkboxes
+and the exact upstream handoff remain preserved.
+
+## Current reconciliation — 3 November 2026
+
+All E0–E9 task marks remain unchanged; no new implementation phase or duplicate
+output migration is introduced. The remaining required dependency, review and
+archive decision are recorded in [the reconciliation](handoff.md#current-reconciliation-and-archive-decision).
+Reuse accepted unchanged CPU evidence; verify integrated run/compare/export and
+the Polars acceptance handoff before current native-v1 closure. Clinical/site
+acceptance and optional E5/G3 profiles retain their own scope after closure.

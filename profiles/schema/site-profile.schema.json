@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careops.io/schemas/site-profile.schema.json",
+  "title": "SiteProfile",
+  "type": "object",
+  "required": [
+    "site_id",
+    "name",
+    "jurisdiction_id",
+    "version",
+    "spaces",
+    "staffing_pools",
+    "egress_destinations"
+  ],
+  "properties": {
+    "site_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "jurisdiction_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "spaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["space_id", "name", "capacity", "capabilities"],
+        "properties": {
+          "space_id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "capacity": { "type": "integer", "minimum": 1 },
+          "capabilities": {
+            "type": "object",
+            "required": ["spaces", "equipment"],
+            "properties": {
+              "spaces": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "equipment": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "staffing_pools": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "egress_destinations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

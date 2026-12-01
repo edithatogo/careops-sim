@@ -1,13 +1,13 @@
 # Plan: CareOps whole-layer Polars migration
 
-R10 entry and baseline are reconciled for the bounded remote packet. Runtime Polars replacement remains pending; write failing behavioural tests before replacement.
+All implementation work is pending. Write failing behavioural tests before replacement.
 
 ## R10 — Upstream entry and baseline
 
-- [x] R10.1 Verify accepted upstream Track 70 receipt and immutable compatible source. Canonical manifest 5692e6a, PR #304 40 passed/3 skipped and reconciliation PR #306 25 passed are retained in [remote prerequisite evidence](../../evidence/r103-remote-20261029/prerequisites.md). Exact bridge 0741026 passed 588 native tests on each required host; old and renewed contracts are retained.
-- [x] R10.2 Inventory current remote ED/core/CLI table and consumer paths, statistical definitions and supporting dependency targets; record the 26-case seed 7 baseline and input/summary parity. [Scoped inventory and evidence](../../evidence/r103-remote-20261029/prerequisites.md) explicitly excludes the unintegrated advanced identity/birthing lane. No real event-trace capture, production join cardinality or clinical acceptance is claimed.
-- [x] R10.3 Add reference tests and qualify compatible Kairos pin 0741026. Accepted by code PR #188 at 0db23f1: local 358 Rust tests, 728 Python tests, full Clippy, exact pin contract and 26 benchmark parity pass; child native owner passes both hosts. Final parent hosted head ef1f0b0 passes all required checks, including 116 accounted mutations and 88.18% ED line coverage. See [bounded remote packet](../../evidence/r103-remote-20261029/README.md). Trace invocation count and capture/removal remain R11.1/R11.2.
-- [x] R10.4 Conductor — phase review accepted against merged e65570b; stale coordination records reconciled, exact receipts and rejected/cross-owner work retained. [Phase review and acceptance](review-report.md#r10-phase-review-and-acceptance--30-october-2026) permits R11.1 preparation only, with fresh packet and failing behavioral oracles.
+- [x] R10.1 Verify Kairos Track 70 Phase 4 accepted immutable commit, checks and receipt manifest; refuse pin adoption on status labels alone. Accepted closeout is `5692e6a9ee866131262d60103a84e2544dc51e4a`; see [R10.1 evidence](../../evidence/r10.1-kairos-track70-20261025/README.md). The downstream owner review is completed in [R10.3 evidence](../../evidence/r10.3-downstream-review-20261025/README.md); parent pin is retained after a direct compatibility failure.
+- [x] R10.2 Inventory ED/birthing/shared/script table paths, join cardinality, metrics/denominators, fixtures and consumers; record baseline traces and resource measurements. See [R10.2 evidence](../../evidence/r10.2-tabular-inventory-20261025/README.md) for source inventory, deterministic trace hashes and bounded wall/RSS baseline.
+- [ ] R10.3 Add failing reference tests for existing statistical definitions and trace-once exports; update parent Kairos pin and lockfiles only to the accepted compatible upstream commit. Reference oracles pass at `a63ddc5`. Kairos Track 106 candidate `29abb88` restores the missing preview API and passes the ED CLI build plus both reference tests with a candidate-specific offline lock. The original parent lock still fails `--locked` before compilation; lock delta, source-inventory compatibility and core/API/conformance owner reviews remain open. Pin `44261eb` and lockfile stay unchanged pending those gates.
+- [ ] R10.4 Conductor — review and verify phase (workflow.md); apply accepted fixes, record rejected/cross-owner work, receipts, clean-tree check and explicit next-phase decision.
 
 ## R11 — Capture once and durable trace parts
 
@@ -43,8 +43,4 @@ R10.1 is a manual receipt-verification gate. The local task DAG cannot certify a
 
 ## Dependency sequencing refinement — 22 October 2026
 
-Track 70 starts with Phase 0 inventory and migration-boundary decisions; Tracks 93/94/96 are not blanket entry or runtime-migration prerequisites. For each digest, staging or property-test target, record its path, owner and disposition: removed by Polars, retained and required for a named migration task, or independent. Before dispatching an affected task, record the exact prerequisite task/receipt and acceptance oracle in the owning plan and dispatch packet (and the CareOps task graph where representable). Unresolved required work blocks that task only; unrelated migration work may proceed under existing ownership and contract gates. Do not retrofit code scheduled for deletion. If no targets remain, record a reviewed scope-elimination decision without claiming adoption. Required integrity, durability, interoperability, replay and independent test evidence remain mandatory in Polars. Separate dependency tracks and current owner handoffs remain in force.
-
-## Remote-baseline reconciliation
-
-R10 retains accepted repository reconciliation R3 as its entry prerequisite. The original 44261eb retention gate was satisfied by the bounded capability-preserving 0741026 bridge, accepted in PR #188 and recorded in PR #189. The old contract and receipts remain immutable historical evidence. Advanced local candidate runtime/archival commits remain separate and are not evidence of their remote integration.
+R10 upstream entry remains. Before R11 starts require parent sha2 R52, tempfile R55 and proptest R61 accepted receipts. These parent prerequisite tracks have no dependency on completed Polars, preventing a cycle. R11/R13 retain real-format interruption, durability and resume tests; prerequisite acceptance is not output acceptance.
