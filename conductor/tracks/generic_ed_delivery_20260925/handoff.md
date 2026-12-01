@@ -263,3 +263,5 @@ Use a merge commit for this integration to preserve the two source checkpoints.
 [Public source record](../../evidence/kairos-gpu-atomicity-20261201/public-projection.json)
 
 The [readable-source replay](../../evidence/kairos-gpu-atomicity-20261201/readable-source-replay.json) binds `f825762` to 26 frozen inputs, exit codes and summaries. Across 222 Parquet parts, the schema and simulated values agree. Each build records its own model-contract fingerprint. The new reader converted a saved GPU-era dataset with its original fingerprint and runtime revision.
+
+The [security-patched replay](../../evidence/kairos-gpu-atomicity-20261201/url-source-replay.json) binds the CLI fixture correction and the `url` 2.5.9 dependency update at `520c5ec`. All 26 cases and 222 Parquet parts match the original GPU-era simulation values. The reader checks each producing model fingerprint, and the 40 runtime sources keep their `44261eb` identity. Advisory and release scans use the [reviewed Cargo inventory resolver](https://github.com/edithatogo/repository-standards/pull/262).

@@ -665,11 +665,13 @@ class CurrentRuntimeSuccessorTests(unittest.TestCase):
 
     def test_readable_replay_and_original_parquet_hashes_are_bound(self):
         read = Path.read_bytes
-        def changed(path):
-            data = read(path)
-            return data + b' ' if path == ROOT / gate.READABLE_REPLAY else data
-        with mock.patch.object(Path, 'read_bytes', changed), self.assertRaisesRegex(ValueError, 'immutable readable'):
-            gate.validate_current_sources(ROOT, self.receipt)
+        for receipt_path in (gate.PRIOR_READABLE_REPLAY, gate.READABLE_REPLAY):
+            def changed(path):
+                data = read(path)
+                return data + b' ' if path == ROOT / receipt_path else data
+            with self.subTest(path=receipt_path), mock.patch.object(Path, 'read_bytes', changed):
+                with self.assertRaisesRegex(ValueError, 'immutable readable'):
+                    gate.validate_current_sources(ROOT, self.receipt)
 
         value = copy.deepcopy(self.receipt)
         value['source_sha256'][f'{gate.PRE_FIX_FIXTURE}/patients-00000.parquet'] = '0' * 64

@@ -131,9 +131,11 @@ GPU_SOURCE_COMMIT = 'c8f5e236f23025e5cf93eece3333ed4c842ad987'
 GPU_RECORDED_SOURCE = ('d37902f3dce0a82b00c3083fa3e20e155aa50bd4', 'd92e32b8f3310f0c7435e87165095f19f12f284a')
 GPU_RECEIPT = 'conductor/evidence/kairos-gpu-atomicity-20261201/qualified-source.json'
 GPU_RECEIPT_SHA256 = '40dd9edba49ecdbb4558cc833b1c7f0049def6c2f8c39721186f3f881a6431aa'
-READABLE_SOURCE_COMMIT = 'f825762bd1db82f123f40a58f224a7bdf1048107'
-READABLE_REPLAY = 'conductor/evidence/kairos-gpu-atomicity-20261201/readable-source-replay.json'
-READABLE_REPLAY_SHA256 = '75d5815b419ed73621bfaafafe8e6e56c950c817f12323eca3048bfb1c130443'
+READABLE_SOURCE_COMMIT = '520c5ec3186ad1bec43158833d1bf3800dbb4583'
+PRIOR_READABLE_REPLAY = 'conductor/evidence/kairos-gpu-atomicity-20261201/readable-source-replay.json'
+PRIOR_READABLE_REPLAY_SHA256 = '75d5815b419ed73621bfaafafe8e6e56c950c817f12323eca3048bfb1c130443'
+READABLE_REPLAY = 'conductor/evidence/kairos-gpu-atomicity-20261201/url-source-replay.json'
+READABLE_REPLAY_SHA256 = 'f5688cfde46d9e8c50f98dc3465e33e2daa6b88da3a3b15f4859f511fed7a817'
 PRE_FIX_FIXTURE = 'crates/careops-ed/tests/fixtures/native-v2-pre-fix'
 CURRENT_SOURCE_DIRS = ('crates/careops-core/src', 'crates/careops-ed/src', 'crates/careops-ed-cli/src')
 CURRENT_EXTRA_SOURCES = (
@@ -1059,6 +1061,9 @@ def validate_current_sources(root, receipt):
     if digest(raw_replay) != READABLE_REPLAY_SHA256:
         raise ValueError('immutable readable-source replay changed')
     replay = json.loads(raw_replay)
+    if (replay.get('prior_readable_replay_sha256') != PRIOR_READABLE_REPLAY_SHA256
+            or digest((root / PRIOR_READABLE_REPLAY).read_bytes()) != PRIOR_READABLE_REPLAY_SHA256):
+        raise ValueError('immutable readable-source predecessor replay changed')
     source_tree = subprocess.check_output(['git', 'rev-parse', READABLE_SOURCE_COMMIT + '^{tree}'],
                                           cwd=root, text=True).strip()
     verify_runtime_checkpoint(root, READABLE_SOURCE_COMMIT, GPU_RUNTIME, replay,
