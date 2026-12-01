@@ -1,0 +1,15 @@
+{
+  "executed_at": "2026-10-24T06:59:56.959512+00:00",
+  "scope": "R2.2/R2.3 feasible Rust consumer checks at candidate 8282b1ab (isolated worktree, removed after run)",
+  "toolchain": "rust 1.99.0 (via rust-toolchain.toml), cargo",
+  "commands": [
+    "cargo test --package kairo-ecs-arrow",
+    "cargo test --package kairo-ecs-core --package kairo-ecs-des --package kairo-ecs-abm",
+    "cargo test --package kairo-ecs-state --package kairo-ecs-rng --package kairo-ecs-calibration --package kairo-ecs-arrow-io --package kairo-ecs-cli",
+    "cargo test --package kairo-ecs-gpu",
+    "cargo test --package kairo-ecs-arrow-io --test interop_v1 --features ipc,parquet (KAIROS_INTEROP_OUTDIR set)"
+  ],
+  "results": "All listed cargo test invocations passed (0 failures). interop_v1 PyArrow IPC/Parquet fixture read succeeded.",
+  "exit_status": 0,
+  "note": "Source/candidate qualification only. Does not satisfy independent owner review, Mac Metal real-device submission/readback, separate CUDA PC, or physically distinct Mac/NAS transport peers. Parent pin unchanged."
+}

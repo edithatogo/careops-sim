@@ -13,7 +13,7 @@ Inputs: current source, accepted simulation contracts, representative synthetic 
 Dependencies: Kairos Track 70 Phase 4 (external receipt gate).
 Owned implementation surfaces (prospective, require per-packet claims): crates/careops-ed/, crates/careops-ed-cli/, crates/careops-birthing/, crates/careops-birthing-cli/. Coordinator owns dependency manifests and consumer/CI/docs updates only with existing owner handoff. Blocked paths: scheduler/RNG/clinical semantics, unrelated tracks and active leases. Parallel-safe work: disjoint read-only review; shared manifest/FFI/registry writers serialize.
 
-Maturity: R10 entry, inventory and reference baseline accepted for the bounded remote ED/core/CLI source. Experimental alpha runtime replacement remains unimplemented and unqualified.
+Maturity: planned experimental alpha replacement; no implementation qualified.
 
 ## Decisions and boundaries
 
@@ -64,8 +64,4 @@ Record command, cwd, commit, toolchain, exact dependency/features, seed/input ha
 
 ## Dependency sequencing refinement — 22 October 2026
 
-Track 70 starts with Phase 0 inventory and migration-boundary decisions; Tracks 93/94/96 are not blanket entry or runtime-migration prerequisites. For each digest, staging or property-test target, record its path, owner and disposition: removed by Polars, retained and required for a named migration task, or independent. Before dispatching an affected task, record the exact prerequisite task/receipt and acceptance oracle in the owning plan and dispatch packet (and the CareOps task graph where representable). Unresolved required work blocks that task only; unrelated migration work may proceed under existing ownership and contract gates. Do not retrofit code scheduled for deletion. If no targets remain, record a reviewed scope-elimination decision without claiming adoption. Required integrity, durability, interoperability, replay and independent test evidence remain mandatory in Polars. Separate dependency tracks and current owner handoffs remain in force.
-
-## Remote-baseline reconciliation
-
-R10 retains accepted repository reconciliation R3 as its entry prerequisite. The original 44261eb retention gate was satisfied by the bounded capability-preserving 0741026 bridge, accepted in PR #188 and recorded in PR #189. The old contract and receipts remain immutable historical evidence. Advanced local candidate runtime/archival commits remain separate and are not evidence of their remote integration.
+R10 upstream entry remains. Before R11 starts require parent sha2 R52, tempfile R55 and proptest R61 accepted receipts. These parent prerequisite tracks have no dependency on completed Polars, preventing a cycle. R11/R13 retain real-format interruption, durability and resume tests; prerequisite acceptance is not output acceptance.

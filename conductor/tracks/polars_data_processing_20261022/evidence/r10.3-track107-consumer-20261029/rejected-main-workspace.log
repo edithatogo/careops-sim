@@ -1,0 +1,378 @@
+   Compiling getrandom v0.4.3
+   Compiling num-traits v0.2.19
+   Compiling careops-ed v0.1.0 (<CAREOPS_WORKTREE>/crates/careops-ed)
+   Compiling rand_xorshift v0.5.0
+   Compiling chacha20 v0.10.2
+   Compiling regex-syntax v0.8.11
+   Compiling core_detect v1.0.0
+   Compiling bitflags v2.13.2
+   Compiling unarray v0.1.4
+   Compiling careops-sim v0.1.0 (<CAREOPS_WORKTREE>)
+   Compiling kairo-ecs-state v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-state)
+   Compiling kairo-ecs-types v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-types)
+   Compiling rand v0.10.3
+   Compiling rand_distr v0.6.0
+   Compiling kairo-ecs-rng v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-rng)
+   Compiling careops-core v0.1.0 (<CAREOPS_WORKTREE>/crates/careops-core)
+   Compiling kairo-ecs-des v0.1.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-des)
+   Compiling proptest v1.12.0
+   Compiling kairo-ecs-core v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-core)
+   Compiling careops-birthing v0.1.0 (<CAREOPS_WORKTREE>/crates/careops-birthing)
+   Compiling careops-ed-cli v0.1.0 (<CAREOPS_WORKTREE>/crates/careops-ed-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.75s
+     Running unittests src/lib.rs (.artifacts/r10.3-track107/target/debug/deps/careops_birthing-0fe405414faa0285)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/runtime_conformance.rs (.artifacts/r10.3-track107/target/debug/deps/runtime_conformance-15c7bf6924cd291d)
+
+running 7 tests
+test policy_input_excludes_patient_service_and_future_event_state ... ok
+test horizon_censoring_does_not_execute_future_events_or_change_states ... ok
+test shuffled_ties_follow_tick_priority_event_id_then_patient_id ... ok
+test hazard_updates_sample_only_the_progression_stream ... ok
+test updated_hazard_invalidates_the_old_progression_before_resampling ... ok
+test accepted_b11_fixture_executes_through_independent_patient_and_service_states ... ok
+test bounded_synthetic_trajectories_replay_within_horizon_and_event_limit ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (.artifacts/r10.3-track107/target/debug/deps/careops_core-112bfd4cc2cd615b)
+
+running 2 tests
+test experiment::seed::tests::test_seed_partitioning_uniqueness_and_determinism ... ok
+test experiment::io::tests::test_atomic_write_file ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/allocation_contract.rs (.artifacts/r10.3-track107/target/debug/deps/allocation_contract-f0f544947d6a33f8)
+
+running 13 tests
+test cancellation_is_idempotent_and_a_late_grant_becomes_an_orphan_release ... ok
+test claims_are_issued_in_stable_resource_order_and_fifo_operation_order ... ok
+test cancellation_with_partial_claims_waits_for_known_and_late_release_acknowledgements ... ok
+test completed_work_releases_each_claim_only_after_acknowledgement ... ok
+test deadline_at_grant_tie_times_out_and_late_lease_is_explicitly_released ... ok
+test duplicate_resources_and_empty_requests_are_rejected_without_mutation ... ok
+test expiry_is_exclusive_and_repeat_expiry_does_not_change_state ... ok
+test mismatched_engine_request_cannot_be_recorded_as_the_claimed_resource_lease ... ok
+test non_interruptible_active_work_rejects_suspension_without_mutation ... ok
+test partial_failure_retains_claim_until_release_acknowledgement ... ok
+test segment_boundary_suspend_retains_claims_and_progress_and_stale_completion_is_ignored ... ok
+test stale_grant_and_stale_completion_cannot_satisfy_a_new_revision ... ok
+test stale_lease_revision_for_the_same_engine_request_is_rejected ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/allocation_kairos_conformance.rs (.artifacts/r10.3-track107/target/debug/deps/allocation_kairos_conformance-730d2ae73551c6ea)
+
+running 1 test
+test capacity_one_contention_keeps_one_active_lease_and_grants_queued_work_after_release ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/birth_message_contract.rs (.artifacts/r10.3-track107/target/debug/deps/birth_message_contract-cebfbdb31e2298d4)
+
+running 5 tests
+test empty_or_duplicate_ordinals_reject_without_partial_birth_state ... ok
+test multiple_birth_is_atomic_and_returns_independent_destinations ... ok
+test replay_against_unpaired_identity_ledger_rejects_without_mutation ... ok
+test paired_restore_accepts_later_link_removal_and_rejects_tampered_mapping ... ok
+test exact_message_retry_is_order_insensitive_and_payload_conflicts_are_atomic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/capacity_contract.rs (.artifacts/r10.3-track107/target/debug/deps/capacity_contract-9ca15b79fa6163e6)
+
+running 25 tests
+test capacity_dispositions_conserve_equipped_inventory ... ok
+test capability_identifiers_must_not_be_blank ... ok
+test closure_and_staffing_changes_preserve_active_dispositions ... ok
+test disposition_sum_overflow_is_rejected ... ok
+test capability_matching_is_set_based_and_requires_every_capability ... ok
+test conflicting_shared_pool_declarations_fail_closed ... ok
+test any_known_zero_effective_ceiling_dominates_unknown_ceilings ... ok
+test distinct_pool_totals_reject_mixed_units_or_snapshot_times ... ok
+test distinct_pools_aggregate_once_each_and_overflow_rejects ... ok
+test explicit_offset_conversion_rejects_overflow ... ok
+test equipped_and_open_cannot_exceed_physical_inventory ... ok
+test explicit_offsets_map_local_days_to_23_and_25_hour_utc_intervals ... ok
+test known_physical_inventory_constrains_dispositions_when_equipped_is_unknown ... ok
+test maintenance_marks_only_an_explicit_unavailable_disposition ... ok
+test nonexistent_spring_time_requires_explicit_reject_or_skip ... ok
+test rejected_lifecycle_transition_does_not_mutate_snapshot ... ok
+test repeated_fall_back_wall_time_uses_each_explicit_offset ... ok
+test reservation_service_cleaning_turnover_releases_capacity_in_order ... ok
+test shared_pool_aliases_are_counted_once ... ok
+test shared_pool_identity_includes_unit_revision_and_snapshot_time ... ok
+test unavailable_capacity_zero_demand_and_unknown_capacity_remain_distinct ... ok
+test unknown_capacity_is_distinct_from_known_zero_and_zero_demand ... ok
+test unknown_pool_capacity_propagates_in_aggregate ... ok
+test utc_intervals_are_half_open_and_adjacent_windows_are_valid ... ok
+test zero_reversed_and_overlapping_calendar_intervals_reject ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/configurable_pathway_adapter_tests.rs (.artifacts/r10.3-track107/target/debug/deps/configurable_pathway_adapter_tests-422ac11193ab5a86)
+
+running 6 tests
+test progression_does_not_advance_at_or_beyond_the_horizon ... ok
+test runtime_competing_risks_use_exponential_event_probability_and_preserve_cause ... ok
+test test_horizon_right_censoring_clamps_work_without_completion ... ok
+test test_independent_clinical_progression_while_queued ... ok
+test custom_stage_graph_controls_execution_without_ed_stage_names ... ok
+test test_configurable_pathway_ed_canonical_flow ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contract_negative_tests.rs (.artifacts/r10.3-track107/target/debug/deps/contract_negative_tests-a6d76c91e05ececf)
+
+running 12 tests
+test test_cc01_negative_dependent_infant_survives_parent_discharge ... ok
+test test_cc01_negative_duplicate_episode_ids_rejected ... ok
+test test_cc01_negative_recycled_ecs_handle_cannot_be_person_id ... ok
+test test_cc02_negative_invalid_transfer_state_transitions ... ok
+test test_cc02_negative_premature_origin_resource_release_rejected ... ok
+test test_cc03_negative_active_procedure_cannot_be_interrupted_by_triage_urgency ... ok
+test test_cc03_negative_partial_bundle_allocation_requires_rollback ... ok
+test test_cc05_negative_cleaning_cannot_directly_transition_to_occupied ... ok
+test test_cc05_negative_maintenance_closure_cannot_silently_evict_active_patient ... ok
+test test_cc06_negative_administrative_pause_does_not_stop_clinical_progression ... ok
+test test_cc06_negative_decision_policy_cannot_observe_latent_future_outcomes ... ok
+test test_cc06_negative_immediate_service_zero_target_division_by_zero ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/experiment_runner_contract.rs (.artifacts/r10.3-track107/target/debug/deps/experiment_runner_contract-e733daa58db661d0)
+
+running 2 tests
+test run_rejects_result_with_wrong_replication_identity ... ok
+test resume_rejects_malformed_checkpoint_identity_and_index_sets ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/identity_contract.rs (.artifacts/r10.3-track107/target/debug/deps/identity_contract-75be51423bcb21fe)
+
+running 9 tests
+test fixed_sha256_identity_derivation_vectors_are_stable ... ok
+test canonical_tick_batches_are_order_invariant_and_replay_safe ... ok
+test late_events_and_birth_ordinal_collisions_reject_atomically ... ok
+test episodes_are_one_to_many_readmission_and_death_is_separate_from_exit ... ok
+test checkpoint_preserves_watermark_advanced_by_later_exact_retry ... ok
+test typed_relationship_cycles_are_scoped_and_removal_does_not_destroy_people ... ok
+test checkpoint_roundtrip_and_suffix_match_uninterrupted_ledger ... ok
+test checkpoint_rejects_relationship_state_not_reconstructible_from_events ... ok
+test checkpoint_replays_lifecycle_and_rejects_unlogged_or_duplicate_transitions ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/logistics_consumer.rs (.artifacts/r10.3-track107/target/debug/deps/logistics_consumer-52e1584e2280f020)
+
+running 4 tests
+test test_logistics_single_replication_determinism ... ok
+test test_logistics_cancellation_safety ... ok
+test test_logistics_worker_invariance_1_2_4 ... ok
+test test_logistics_checkpoint_and_resume_recovery ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pathway_failing_cases_tests.rs (.artifacts/r10.3-track107/target/debug/deps/pathway_failing_cases_tests-f3dd0121898eb71c)
+
+running 13 tests
+test test_clinical_progression_continues_during_queue_wait ... ok
+test test_deterministic_multi_key_event_tie_breaking ... ok
+test test_failed_service_calibration_cannot_resample_progression_clock ... ok
+test test_analytic_exponential_competing_risk_ratios_match_exact_fractions ... ok
+test test_explicit_draw_ownership_prevents_leakage_between_subsystems ... ok
+test test_right_censoring_at_horizon_prevents_unauthorized_state_transition ... ok
+test test_residual_time_rescaling_on_covariate_change_conserves_hazard ... ok
+test test_pathway_branching_and_loop_bounds_exceeded_fails_closed ... ok
+test test_pathway_invalid_unregistered_transition_fails_closed ... ok
+test test_stale_event_delivery_rejected_on_generation_advance ... ok
+test test_unchanged_covariate_invariance_produces_identical_hazard ... ok
+test test_zero_hazard_control_produces_no_event ... ok
+test test_zero_target_clock_immediate_service_breach_without_nan_or_div_zero ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy_classification_tests.rs (.artifacts/r10.3-track107/target/debug/deps/policy_classification_tests-1a778edccf267082)
+
+running 6 tests
+test policy_clock_preserves_elapsed_across_pause_and_reassessment ... ok
+test non_pausable_policy_clock_rejects_pause_without_changing_elapsed_state ... ok
+test observed_policy_can_set_priority_and_interruption_independently_of_urgency ... ok
+test zero_target_and_default_urgency_profile_remain_compatible ... ok
+test assessment_captures_profile_version_and_provenance_and_history_is_append_only ... ok
+test assessment_rejects_missing_version_and_provenance_metadata ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/profile_loader_tests.rs (.artifacts/r10.3-track107/target/debug/deps/profile_loader_tests-3cfb5247b327af53)
+
+running 8 tests
+test test_missing_source_file_fails_closed ... ok
+test test_non_monotonic_acuity_targets_rejected ... ok
+test test_default_profiles_pass_validation ... ok
+test test_jurisdiction_mismatch_fails_closed ... ok
+test test_malformed_json_fails_closed ... ok
+test test_layered_precedence_resolution ... ok
+test test_incompatible_schema_version_fails_closed ... ok
+test test_file_loader_roundtrip ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/staffing_contract.rs (.artifacts/r10.3-track107/target/debug/deps/staffing_contract-59420e88c44a1ffd)
+
+running 7 tests
+test roster_coverage_and_breaks_gate_staff_assignments ... ok
+test on_call_latency_is_checked_and_never_means_immediate_availability ... ok
+test handover_reserves_distinct_staff_for_the_overlap_and_contiguous_following_duty ... ok
+test non_interruptible_procedure_assignment_cannot_be_released_early ... ok
+test escort_continuation_keeps_the_same_staff_and_requires_adjacent_intervals ... ok
+test failed_handover_does_not_leave_a_partial_incoming_assignment ... ok
+test overlapping_assignments_for_one_staff_member_are_rejected_without_mutation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transfer_contract.rs (.artifacts/r10.3-track107/target/debug/deps/transfer_contract-6b27fd31731fbd15)
+
+running 26 tests
+test duplicate_ack_is_idempotent_and_conflicting_reuse_rejects_atomically ... ok
+test cancellation_after_reservation_releases_destination_once_and_retains_origin ... ok
+test expired_compensation_restores_parent_as_active_without_releasing_origin ... ok
+test cancellation_from_departing_releases_destination_and_retains_origin ... ok
+test horizon_censoring_keeps_in_transit_owner_and_claims_open ... ok
+test conflicting_future_messages_cannot_replace_a_buffered_revision ... ok
+test in_transit_rejection_waits_for_arrival_before_compensation ... ok
+test in_transit_expiry_at_arrival_converts_hold_to_occupancy_without_release ... ok
+test invalid_transition_and_unknown_schema_leave_all_state_unchanged ... ok
+test normal_path_conserves_person_owner_location_and_resource_claims ... ok
+test malformed_or_unsupported_checkpoint_fails_closed ... ok
+test failed_expiry_revision_overflow_does_not_advance_clock ... ok
+test invalid_future_tick_transition_does_not_commit_clock_or_unrelated_expiry ... ok
+test checkpoint_restart_preserves_deduplication_buffer_and_continuation ... ok
+test release_and_reservation_failures_do_not_partially_mutate_claims ... ok
+test resource_identity_and_request_validation_fail_closed ... ok
+test checkpoint_rejects_consistent_but_wrong_owner_after_completed_transfer ... ok
+test reordered_ack_waits_for_revision_gap_then_replays_causally ... ok
+test rejection_from_requested_offered_and_reserved_releases_only_destination_claims ... ok
+test checkpoint_rejects_claims_still_attached_to_terminal_operations ... ok
+test stale_delayed_ack_cannot_rewind_state ... ok
+test request_offer_and_reservation_expiry_have_distinct_claim_effects ... ok
+test sequential_episode_can_adopt_destination_service_occupancy ... ok
+test terminal_operations_reject_future_revision_messages ... ok
+test checkpoint_rejects_inconsistent_owner_and_missing_claims ... ok
+test post_departure_rejection_creates_compensation_without_duplicating_person ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ward_community_contract.rs (.artifacts/r10.3-track107/target/debug/deps/ward_community_contract-8189d44d0f8e0715)
+
+running 10 tests
+test future_place_or_pickup_is_unavailable_within_the_observed_horizon ... ok
+test downstream_place_and_transport_delay_hold_the_claim_and_extend_ed_boarding ... ok
+test departure_at_inclusive_horizon_is_observed_and_keeps_origin_claim_held ... ok
+test identical_scenario_replays_to_the_same_outcome ... ok
+test handover_at_inclusive_horizon_releases_claim_and_admits_ed_patient ... ok
+test readiness_gates_departure_and_ed_readiness_gates_admission ... ok
+test in_transit_horizon_keeps_origin_claim_until_handover ... ok
+test arrival_at_horizon_can_leave_handover_pending ... ok
+test missing_place_or_pickup_keeps_the_ward_bed_and_ed_encounter_boarded ... ok
+test readiness_after_horizon_and_tick_overflow_fail_closed ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (.artifacts/r10.3-track107/target/debug/deps/careops_ed-7e1260d4e3863f85)
+
+running 39 tests
+test arrivals::tests::unbiased_threshold_retry_and_bounded_exhaustion ... ok
+test arrivals::tests::serde_rejects_unknown_fields_and_wrong_acuity_array_length ... ok
+test arrivals::tests::empty_width_one_adjacent_bins_and_excluded_endpoints ... ok
+test arrivals::tests::sampling_error_returns_no_partial_schedule_and_validation_draws_nothing ... ok
+test arrivals::tests::exact_mode_acuity_counts_and_input_permutations_are_canonical ... ok
+test disposition::tests::empty_population_validates_policy_and_returns_empty ... ok
+test disposition::tests::generator_template_service_and_decision_compose ... FAILED
+test arrivals::tests::independent_reference_and_generator_match_canonical_non_power_of_two_vector ... FAILED
+test pathway::tests::discrete_selection_is_canonical_bounded_and_exact_at_bucket_boundaries ... ok
+test disposition::tests::invalid_policy_bindings_and_non_full_pathway_reject ... ok
+test disposition::tests::sampled_service_duration_drives_provisional_observation_tick ... FAILED
+test disposition::tests::patient_service_and_decision_binding_permutations_preserve_output ... ok
+test arrivals::tests::rejects_each_configuration_error_variant ... ok
+test disposition::tests::no_one_and_repeated_diagnostics_use_actual_completion_times ... ok
+test pathway::tests::distinct_stage_pool_capacities_keep_fcfs_queues_independent ... ok
+test pathway::tests::generated_arrivals_bind_only_exact_templates_and_preserve_fields ... ok
+test pathway::tests::empty_population_still_validates_capacity_profile ... ok
+test disposition::tests::treatment_completion_reveals_only_at_exact_tick_and_never_changes_pathway ... ok
+test pathway::tests::exact_horizon_completion_grants_next_stage_at_horizon_and_censors_it_at_zero ... ok
+test pathway::tests::class_eligibility_and_capacity_consistency_mutations_are_rejected ... ok
+test pathway::tests::generator_adapter_preserves_values_through_template_and_runtime ... ok
+test pathway::tests::queued_and_active_episodes_are_censored_at_horizon ... ok
+test pathway::tests::patient_binding_and_support_permutations_preserve_full_results ... ok
+test pathway::tests::queued_at_horizon_episode_is_sampled_once_and_capacity_delay_does_not_change_samples ... ok
+test pathway::tests::fixed_pipeline_preserves_legacy_and_adds_diagnostics_treatment_continuation ... ok
+test pathway::tests::second_diagnostic_repeat_is_censored_when_active_or_queued_at_horizon ... ok
+test pathway::tests::invalid_patient_and_stage_mutations_are_rejected ... ok
+test pathway::tests::same_tick_completion_and_arrivals_enqueue_before_deterministic_fcfs_grants ... ok
+test pathway::tests::supplied_two_stage_work_has_exact_non_queue_intervals_and_stable_ids ... ok
+test pathway::tests::root11_diagnostic_and_treatment_sampling_matches_independent_stream_vectors ... FAILED
+test pathway::tests::very_long_service_is_censored_without_completion_overflow ... ok
+test tests::accepted_e01_synthetic_case_maps_to_the_e0_single_work_slice ... ok
+test pathway::tests::whole_path_sampling_reaches_all_support_buckets_from_independent_seeds ... FAILED
+test tests::repeated_runs_are_identical ... ok
+test tests::processes_completion_at_the_horizon_and_leaves_late_work_unfinished ... ok
+test pathway::tests::triage_reveals_acuity_and_fcfs_ignores_acuity_priority ... ok
+test pathway::tests::service_bindings_distributions_and_stage_bounds_reject_invalid_inputs ... ok
+test arrivals::tests::accepts_limit_and_rejects_one_above_before_sampling ... ok
+test pathway::tests::documented_patient_profile_and_template_bounds_are_enforced ... ok
+
+failures:
+
+---- disposition::tests::generator_template_service_and_decision_compose stdout ----
+
+thread 'disposition::tests::generator_template_service_and_decision_compose' (3676743) panicked at crates/careops-ed/src/disposition.rs:684:9:
+assertion `left == right` failed
+  left: 2
+ right: 9
+
+---- arrivals::tests::independent_reference_and_generator_match_canonical_non_power_of_two_vector stdout ----
+
+thread 'arrivals::tests::independent_reference_and_generator_match_canonical_non_power_of_two_vector' (3676737) panicked at crates/careops-ed/src/arrivals.rs:358:9:
+assertion `left == right` failed
+  left: [GeneratedArrival { patient_id: "arrival-v1-b0000-m00-a1-n000000", arrival_tick: 1, mode: "alpha", acuity: 1 }, GeneratedArrival { patient_id: "arrival-v1-b0000-m00-a5-n000000", arrival_tick: 3, mode: "alpha", acuity: 5 }, GeneratedArrival { patient_id: "arrival-v1-b0000-m01-a4-n000001", arrival_tick: 3, mode: "beta", acuity: 4 }, GeneratedArrival { patient_id: "arrival-v1-b0000-m01-a2-n000000", arrival_tick: 6, mode: "beta", acuity: 2 }, GeneratedArrival { patient_id: "arrival-v1-b0000-m01-a4-n000000", arrival_tick: 8, mode: "beta", acuity: 4 }]
+ right: [GeneratedArrival { patient_id: "arrival-v1-b0000-m00-a5-n000000", arrival_tick: 5, mode: "alpha", acuity: 5 }, GeneratedArrival { patient_id: "arrival-v1-b0000-m01-a4-n000000", arrival_tick: 5, mode: "beta", acuity: 4 }, GeneratedArrival { patient_id: "arrival-v1-b0000-m01-a4-n000001", arrival_tick: 6, mode: "beta", acuity: 4 }, GeneratedArrival { patient_id: "arrival-v1-b0000-m00-a1-n000000", arrival_tick: 9, mode: "alpha", acuity: 1 }, GeneratedArrival { patient_id: "arrival-v1-b0000-m01-a2-n000000", arrival_tick: 9, mode: "beta", acuity: 2 }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- disposition::tests::sampled_service_duration_drives_provisional_observation_tick stdout ----
+
+thread 'disposition::tests::sampled_service_duration_drives_provisional_observation_tick' (3676747) panicked at crates/careops-ed/src/disposition.rs:451:9:
+assertion `left == right` failed
+  left: 2
+ right: 9
+
+---- pathway::tests::root11_diagnostic_and_treatment_sampling_matches_independent_stream_vectors stdout ----
+
+thread 'pathway::tests::root11_diagnostic_and_treatment_sampling_matches_independent_stream_vectors' (3676762) panicked at crates/careops-ed/src/pathway.rs:1669:9:
+assertion `left == right` failed
+  left: 11161901919821393398
+ right: 11357213296724872813
+
+---- pathway::tests::whole_path_sampling_reaches_all_support_buckets_from_independent_seeds stdout ----
+
+thread 'pathway::tests::whole_path_sampling_reaches_all_support_buckets_from_independent_seeds' (3676769) panicked at crates/careops-ed/src/pathway.rs:1758:13:
+assertion `left == right` failed
+  left: 13873864767036632640
+ right: 14598664838165031071
+
+
+failures:
+    arrivals::tests::independent_reference_and_generator_match_canonical_non_power_of_two_vector
+    disposition::tests::generator_template_service_and_decision_compose
+    disposition::tests::sampled_service_duration_drives_provisional_observation_tick
+    pathway::tests::root11_diagnostic_and_treatment_sampling_matches_independent_stream_vectors
+    pathway::tests::whole_path_sampling_reaches_all_support_buckets_from_independent_seeds
+
+test result: FAILED. 34 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `-p careops-ed --lib`

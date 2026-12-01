@@ -4,6 +4,8 @@ pub mod adapter;
 pub mod classification;
 pub mod clock;
 pub mod error;
+#[path = "../pathway.rs"]
+pub mod graph;
 pub mod progression;
 pub mod stage;
 pub mod streams;
@@ -22,6 +24,7 @@ pub use clock::{
     VersionedPolicyClock,
 };
 pub use error::{PathwayError, PathwayErrorKind};
+pub use graph::{PathwayGraph, StageDefinition, StageEpisodeRecord, TransitionRule};
 pub use progression::{CompetingRiskModel, HazardRate};
 pub use stage::{StageGraph, StageId, StageNode};
 pub use streams::{

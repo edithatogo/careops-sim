@@ -21,34 +21,24 @@ use careops_ed::disposition::batch_runner::{
 };
 use careops_ed::parse_scenario_json;
 
-struct TestTempDir {
-    path: PathBuf,
-}
+struct TestTempDir(tempfile::TempDir);
 
 impl TestTempDir {
     fn new(prefix: &str) -> Self {
-        let unique = format!(
-            "careops_batch_test_{}_{}_{}",
-            prefix,
-            std::process::id(),
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
-                .as_nanos()
-        );
-        let path = std::env::temp_dir().join(unique);
-        fs::create_dir_all(&path).unwrap();
-        Self { path }
+        let owner = {
+            let mut builder = tempfile::Builder::new();
+            builder.prefix(prefix);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                builder.permissions(std::fs::Permissions::from_mode(0o700));
+            }
+            builder.tempdir().unwrap()
+        };
+        Self(owner)
     }
-
     fn path(&self) -> &Path {
-        &self.path
-    }
-}
-
-impl Drop for TestTempDir {
-    fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.path);
+        self.0.path()
     }
 }
 
@@ -233,7 +223,11 @@ fn test_batch_checkpointing_interval() {
     assert_eq!(res.status, "complete");
 
     // Both checkpoint.json and batch_run.json must exist
-    let chk_path = temp_dir.path().join("checkpoint.json");
+    let chk_path = temp_dir.path().join(if cfg!(feature = "native-data") {
+        "capture/checkpoint.json"
+    } else {
+        "checkpoint.json"
+    });
     let run_path = temp_dir.path().join("batch_run.json");
 
     assert!(chk_path.exists(), "checkpoint.json must exist");
@@ -247,7 +241,12 @@ fn test_batch_checkpointing_interval() {
     );
 
     let chk_bytes = fs::read(&chk_path).unwrap();
-    let checkpoint: BatchCheckpoint = serde_json::from_slice(&chk_bytes).unwrap();
+    #[cfg(feature = "native-data")]
+    let checkpoint: careops_ed::capture::CaptureCheckpoint =
+        serde_json::from_slice(&chk_bytes).unwrap();
+    #[cfg(not(feature = "native-data"))]
+    let checkpoint: careops_ed::disposition::batch_runner::BatchCheckpoint =
+        serde_json::from_slice(&chk_bytes).unwrap();
     assert_eq!(checkpoint.batch_id, "checkpoint-test");
     assert_eq!(checkpoint.total_replications, 4);
 }
@@ -468,7 +467,7 @@ fn test_load_completed_batch_rejections() {
 
 #[test]
 fn test_compute_batch_aggregates_empty() {
-    let (mean, se, rate) = compute_batch_aggregates(&[]);
+    let (mean, se, rate) = compute_batch_aggregates(&[]).unwrap();
     assert_eq!(mean, 0.0);
     assert_eq!(se, 0.0);
     assert_eq!(rate, 0.0);

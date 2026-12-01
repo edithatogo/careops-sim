@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "packet_id": "R10.1.external-gate",
+  "task_id": "R10.1",
+  "target_repo": ".",
+  "base_commit": "409e0b95d22fc3c63ec7987bab8a373b02e715b2",
+  "model_role": "coordinator",
+  "model_candidate": "gpt-6.1-sol",
+  "objective": "Verify Kairos Track 70 Phase 4 against its immutable canonical closeout commit, hosted checks and receipt manifest; reconcile conflicting handoff provenance before deciding whether CareOps may advance the gate. Never change the Kairos pin in this task.",
+  "context_paths": [
+    ".gitmodules",
+    "conductor/tracks/polars_data_processing_20261022/spec.md",
+    "conductor/tracks/polars_data_processing_20261022/agent-contract.md",
+    "conductor/tracks/birthing_suite_delivery_20261020/packets/B1.4.acceptance.json",
+    "conductor/tracks/birthing_suite_delivery_20261020/evidence/b1.4-phase-review-20261027/README.md"
+  ],
+  "input_hashes": {
+    ".gitmodules": "75e474293e157b8f5d6a73b7f0cac46ed68d340b18080ed34f94028af1f8af6d",
+    "conductor/tracks/polars_data_processing_20261022/spec.md": "48f8687c47dc82f2980b4f532260dc2c9c003523273efdc841756a72c6ac518f",
+    "conductor/tracks/polars_data_processing_20261022/agent-contract.md": "89941ec99846f11e642437ee276a377c9d35b533dacd86eed88aa67c03c585f9",
+    "conductor/tracks/birthing_suite_delivery_20261020/packets/B1.4.acceptance.json": "729db1aec2ec70b574ed39215ffca48c0bfa46f9c6483e5204ce9c3751301877",
+    "conductor/tracks/birthing_suite_delivery_20261020/evidence/b1.4-phase-review-20261027/README.md": "d0e6eb9b9064168f01e0d2d24f967af04e6ac789e36d68981dc9b87bf85aad36"
+  },
+  "write_paths": [
+    "conductor/tracks/polars_data_processing_20261022/packets/R10.1.external-gate.json",
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.1-upstream-gate-20261027/README.md",
+    "conductor/tracks/polars_data_processing_20261022/plan.md",
+    "conductor/tracks/polars_data_processing_20261022/index.md",
+    "conductor/tracks.md",
+    "conductor/current-state.json",
+    "conductor/execution/tasks.json"
+  ],
+  "protected_paths": [
+    ".git",
+    "Cargo.toml",
+    "Cargo.lock",
+    "crates",
+    "libs/kairos",
+    "tests",
+    "model-inputs"
+  ],
+  "leaf_dependencies": [
+    "R3.4"
+  ],
+  "interface_contract": "conductor/tracks/polars_data_processing_20261022/spec.md#Dependencies; plan.md#R10; external Kairos Track 70 phase-closeout entry and hosted GitHub evidence.",
+  "steps": [
+    "Read back the exact pinned Kairos gitlink without modifying the submodule.",
+    "Verify remote Track 70 phase-closeout commit, PR state, exact-head checks, post-merge closeout checks, later receipt-reconciliation validation; inspect the conflicting handoff SHA.",
+    "Record primary URLs, immutable SHAs, check counts/failures and limitations in the CareOps receipt.",
+    "Have a reviewer-agent determine whether canonical phase-closeout and follow-up validation resolve the stale handoff reference. Mark R10.1 accepted only if evidence supports acceptance; otherwise keep it unchecked with a specific blocker.",
+    "Synchronize R10 plan, index, registry, task catalog and current-state. Preserve the 44261eb parent pin and unrelated B1/B2 source state."
+  ],
+  "verification": [
+    {
+      "argv": [
+        "git",
+        "submodule",
+        "status",
+        "libs/kairos"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Pinned Kairos commit is observed and remains unchanged."
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/edithatogo/kairos/commits/f5c5e116c51f89fc51799e66438b8e7096e4d896/check-runs?per_page=100"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Exact PR head check summary is read back."
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/edithatogo/kairos/commits/5692e6a9ee866131262d60103a84e2544dc51e4a/check-runs?per_page=100"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Exact phase-closeout merge check summary exposes both failed closeout validations."
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "repos/edithatogo/kairos/commits/f9a19d0a30180fa4698c852e482244ea3808dcec/check-runs?per_page=100"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Receipt-reconciliation merge reports 25 successful checks."
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/tasks.py",
+        "build"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Task catalog rebuilt after recording the result without hand editing generated data."
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/tasks.py",
+        "check"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Task catalog and dependencies remain valid."
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/context.py",
+        "check"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Conductor context links and track structure remain valid."
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "No whitespace errors."
+    }
+  ],
+  "acceptance": [
+    "Canonical upstream Phase 4 closeout SHA and receipt are identified from primary files.",
+    "Hosted evidence is assessed at exact relevant commits; skipped and failed checks are not hidden.",
+    "Conflicting historical SHA is explicitly resolved or retained as a blocker.",
+    "No Kairos pin or implementation source is modified."
+  ],
+  "result_path": "conductor/tracks/polars_data_processing_20261022/evidence/r10.1-upstream-gate-20261027/README.md",
+  "stop_conditions": [
+    "Exact closeout provenance cannot be established",
+    "Reviewer agent identifies a material unresolved contradiction",
+    "Any parent or submodule source/pin change would be needed",
+    "Any edit escapes declared write_paths."
+  ],
+  "size_exception": "External contract decision requires individually readable exact-head, merge-commit, and receipt-reconciliation evidence; only bounded Conductor records in this repository are writable.",
+  "status": "prepared",
+  "output_preimage_hashes": {
+    "conductor/tracks/polars_data_processing_20261022/plan.md": "894a7f5b1271fd556b37aa00ee6a345026f2aeb16d42fa322826455437d0b5f3",
+    "conductor/tracks/polars_data_processing_20261022/index.md": "d64bfa05e530bb5db3ec87b95bd9399e1e7c9daae1d7270a4c4178990b4bc9b6",
+    "conductor/tracks.md": "f8e2a4d7bb82b754b9d9cc684c8d27bd75db99df6a704848655cd7a81efa8bb3",
+    "conductor/current-state.json": "59be795821051731da0616658a034cb23b7d6af1145dcb8d3c2cc70b55ee6c7e",
+    "conductor/execution/tasks.json": "b92b09b10bf9978bb796b8aa864783bf6cf9bdca82906db54522fa7c6cbf3472"
+  }
+}

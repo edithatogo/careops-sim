@@ -4,6 +4,7 @@
 //! roles, clinical permissions, eligibility and site policy remain caller-owned.
 
 use crate::capacity::{Calendar, UtcInterval};
+pub use crate::staffing_legacy::{ProcedureSpec, StaffRequirement, StaffRosterPool, TeamRole};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]

@@ -1,0 +1,186 @@
+{
+  "jurisdiction_id": "qld_health",
+  "name": "Queensland Health Universal Triage & Policy Framework",
+  "version": "1.0.0",
+  "priority_schemes": {
+    "emergency": [
+      {
+        "code": "ATS1",
+        "setting": "emergency",
+        "label": "Resuscitation / Immediate life threat",
+        "preemption_tier": 5,
+        "target_window_ticks": 0,
+        "hazard_weight": 10.0
+      },
+      {
+        "code": "ATS2",
+        "setting": "emergency",
+        "label": "Emergency / Imminently life-threatening",
+        "preemption_tier": 4,
+        "target_window_ticks": 600,
+        "hazard_weight": 5.0
+      },
+      {
+        "code": "ATS3",
+        "setting": "emergency",
+        "label": "Urgent / Potentially life-threatening",
+        "preemption_tier": 3,
+        "target_window_ticks": 1800,
+        "hazard_weight": 2.5
+      },
+      {
+        "code": "ATS4",
+        "setting": "emergency",
+        "label": "Semi-urgent / Potentially serious",
+        "preemption_tier": 2,
+        "target_window_ticks": 3600,
+        "hazard_weight": 1.0
+      },
+      {
+        "code": "ATS5",
+        "setting": "emergency",
+        "label": "Non-urgent / Minor condition",
+        "preemption_tier": 1,
+        "target_window_ticks": 7200,
+        "hazard_weight": 0.5
+      }
+    ],
+    "acute_theatre": [
+      {
+        "code": "Cat1",
+        "setting": "acute_theatre",
+        "label": "Emergency Theatre: Life / Limb Critical",
+        "preemption_tier": 5,
+        "target_window_ticks": 1800,
+        "hazard_weight": 12.0
+      },
+      {
+        "code": "Cat2",
+        "setting": "acute_theatre",
+        "label": "Emergency Theatre: Urgent Acute Condition",
+        "preemption_tier": 4,
+        "target_window_ticks": 7200,
+        "hazard_weight": 4.0
+      },
+      {
+        "code": "Cat3",
+        "setting": "acute_theatre",
+        "label": "Emergency Theatre: Priority Acute Case",
+        "preemption_tier": 3,
+        "target_window_ticks": 86400,
+        "hazard_weight": 1.5
+      },
+      {
+        "code": "Cat4",
+        "setting": "acute_theatre",
+        "label": "Emergency Theatre: Elective Overflow",
+        "preemption_tier": 2,
+        "target_window_ticks": 172800,
+        "hazard_weight": 0.5
+      }
+    ],
+    "elective_surgery": [
+      {
+        "code": "ESWL1",
+        "setting": "elective_surgery",
+        "label": "Elective Surgery: Urgent (<= 30 Days)",
+        "preemption_tier": 3,
+        "target_window_ticks": 2592000,
+        "hazard_weight": 2.0
+      },
+      {
+        "code": "ESWL2",
+        "setting": "elective_surgery",
+        "label": "Elective Surgery: Semi-urgent (<= 90 Days)",
+        "preemption_tier": 2,
+        "target_window_ticks": 7776000,
+        "hazard_weight": 1.0
+      },
+      {
+        "code": "ESWL3",
+        "setting": "elective_surgery",
+        "label": "Elective Surgery: Non-urgent (<= 365 Days)",
+        "preemption_tier": 1,
+        "target_window_ticks": 31536000,
+        "hazard_weight": 0.3
+      }
+    ],
+    "specialist_outpatient": [
+      {
+        "code": "CPC1",
+        "setting": "specialist_outpatient",
+        "label": "Clinical Prioritisation Criteria: Urgent (<= 30 Days)",
+        "preemption_tier": 3,
+        "target_window_ticks": 2592000,
+        "hazard_weight": 2.0
+      },
+      {
+        "code": "CPC2",
+        "setting": "specialist_outpatient",
+        "label": "Clinical Prioritisation Criteria: Semi-urgent (<= 90 Days)",
+        "preemption_tier": 2,
+        "target_window_ticks": 7776000,
+        "hazard_weight": 1.0
+      },
+      {
+        "code": "CPC3",
+        "setting": "specialist_outpatient",
+        "label": "Clinical Prioritisation Criteria: Non-urgent (<= 365 Days)",
+        "preemption_tier": 1,
+        "target_window_ticks": 31536000,
+        "hazard_weight": 0.3
+      }
+    ],
+    "retrieval": [
+      {
+        "code": "Priority1",
+        "setting": "retrieval",
+        "label": "Critical Aeromedical Retrieval Mission",
+        "preemption_tier": 5,
+        "target_window_ticks": 1800,
+        "hazard_weight": 10.0
+      },
+      {
+        "code": "Priority2",
+        "setting": "retrieval",
+        "label": "Urgent Time-Sensitive Interfacility Transfer",
+        "preemption_tier": 3,
+        "target_window_ticks": 14400,
+        "hazard_weight": 3.0
+      },
+      {
+        "code": "Priority3",
+        "setting": "retrieval",
+        "label": "Routine Non-Acute Repatriation / Scheduled Transfer",
+        "preemption_tier": 1,
+        "target_window_ticks": 86400,
+        "hazard_weight": 0.5
+      }
+    ]
+  },
+  "transport_fleet": [
+    "road_ambulance_acute",
+    "patient_transport_service",
+    "rescue_helicopter_rotary",
+    "fixed_wing_air_rfds",
+    "commercial_taxi_rideshare",
+    "private_vehicle",
+    "internal_facility_transit"
+  ],
+  "clinical_roles": [
+    "registered_nurse",
+    "midwife",
+    "clinical_nurse_specialist",
+    "resident_medical_officer",
+    "registrar_emergency",
+    "registrar_obstetrics",
+    "consultant_emergency",
+    "consultant_obstetrician",
+    "consultant_anaesthetist",
+    "consultant_pediatrician",
+    "patient_transport_officer",
+    "advanced_care_paramedic",
+    "critical_care_paramedic",
+    "medical_retrieval_consultant"
+  ]
+}
