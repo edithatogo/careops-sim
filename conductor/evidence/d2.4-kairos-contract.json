@@ -1,37 +1,46 @@
 {
   "schema_version": 1,
-  "kairos_commit": "44261eb5cf8275f132f63a3396903d116d701dbe",
+  "kairos_commit": "7426bd7386b5ad885f8406e13dd9323de9ed2768",
   "owner_ci": {
-    "head_sha": "44261eb5cf8275f132f63a3396903d116d701dbe",
+    "head_sha": "7426bd7386b5ad885f8406e13dd9323de9ed2768",
     "head_sha_meaning": "The runtime commit checked out and tested on both native hosts.",
     "conclusion": "success",
     "passed_hosts": [
       "x86_64-unknown-linux-gnu",
       "aarch64-apple-darwin"
     ],
-    "run_url": "https://github.com/edithatogo/kairos/actions/runs/44997526290",
-    "workflow_head_sha": "63f9327d829939a2565dde73955f24b4bf35f40f",
-    "runtime_tree_sha": "fffa95fa0a7a5ee44367f47065e5fbd49d5db89b",
-    "workflow_sha256": "33b827bcad36f6b0aaa08fa86ea6ff534cf0f82fd1e2da1ce7f6c81147b7584d",
+    "run_url": "https://github.com/edithatogo/kairos/actions/runs/46440991733",
+    "workflow_head_sha": "518f47a5798a91fd862246584903f81f6a45693e",
+    "runtime_tree_sha": "e76257e589207970365e0479e977d95a8f2f8223",
+    "workflow_sha256": "8e6feb4dffce945408eecd753bad14915937b30f5eadbae0c26f10b9c463c816",
     "environment_lock_sha256": "dd0713590a56c23df5d8e0fe75aced94011aa775fbe44ef50c1ab9594adf9248",
     "native_jobs": {
-      "Native owner (macos-15)": {
-        "id": 137131672086,
-        "url": "https://github.com/edithatogo/kairos/actions/runs/44997526290/job/137131672086",
-        "conclusion": "success"
-      },
       "Native owner (ubuntu-24.04)": {
-        "id": 137131672225,
-        "url": "https://github.com/edithatogo/kairos/actions/runs/44997526290/job/137131672225",
-        "conclusion": "success"
+        "id": 141925637294,
+        "url": "https://github.com/edithatogo/kairos/actions/runs/46440991733/job/141925637294",
+        "conclusion": "success",
+        "log_sha256": "6a876b22d7916bbf638e3d4fe55395a05cf57930c105965f19aaa9df29229f31"
+      },
+      "Native owner (macos-15)": {
+        "id": 141925637880,
+        "url": "https://github.com/edithatogo/kairos/actions/runs/46440991733/job/141925637880",
+        "conclusion": "success",
+        "log_sha256": "57128edcc712a5514fb2a98d42f8e2664b55f5c83a1a87cbd552e3ab82953ac0"
       }
     },
     "python_version": "3.15.1",
     "pyarrow_version": "25.0.1",
     "numpy_version": "2.5.3",
-    "simpy_version": "4.1.2"
+    "simpy_version": "4.1.2",
+    "gpu_rollback_tests": [
+      "cpu_fallback_des_error_does_not_partially_apply_events",
+      "persistent_des_error_does_not_partially_apply_events"
+    ]
   },
   "source_sha256": {
+    "crates/kairo-ecs-gpu/src/compute.rs": "c766e580dce535559ff4c1d05ee4fb2f9d59d7eff59e2726dd25cc2705de7ab1",
+    "crates/kairo-ecs-gpu/src/lib.rs": "78f4f2cf1e92ce7573d593bb5e8671738b320c0aea1e7d3dc3cc3e70ac31b7e2",
+    "crates/kairo-ecs-gpu/tests/persistent_memory.rs": "e7363314b5d0b4ef82a517855cc89ef7a01275fd0c6c166973cb6abd747cba8d",
     ".github/workflows/careops-native-owner.yml": "71bf79b59992eb4e109acd22fe3dc0758d8433014d8cf0580a19deca7f0b80c8",
     ".github/workflows/ci-core.yml": "4a843be9750352e8315ddc398f161fbff88128e6a02564cf363ebcea411353ec",
     ".github/workflows/ci-policy.yml": "f3239a48d39bcc1da689ec8a5149e91f7e7bb7458b6f4fc88f8843725b0e6279",

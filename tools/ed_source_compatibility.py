@@ -122,6 +122,11 @@ CURRENT_SOURCE_COMMIT = '05fac6e8beb6679b20aed0019749d7fae81d6b1e'
 CURRENT_RECEIPT_COMMIT = 'a8f25f40a3492cf909ad70c4e50acb5bf075f159'
 CURRENT_RECEIPT = 'conductor/evidence/kairos-44261eb-ed-parity-20261122/qualified-source.json'
 CURRENT_RUNTIME_SOURCE_SHA256 = 'b64b85262d73b92ea3d8d6e63e7db0a15351a89e61825177bfa81071b0ad1d70'
+OWNER_CONTRACT = 'conductor/evidence/d2.4-kairos-contract.json'
+CURRENT_OWNER_COMMIT = '91d3b51ac2ce2a5e3e956159e1da3c94351cb54b'
+GPU_RUNTIME = '7426bd7386b5ad885f8406e13dd9323de9ed2768'
+GPU_RECEIPT = 'conductor/evidence/kairos-gpu-atomicity-20261201/qualified-source.json'
+GPU_RECEIPT_SHA256 = '40dd9edba49ecdbb4558cc833b1c7f0049def6c2f8c39721186f3f881a6431aa'
 CURRENT_SOURCE_DIRS = ('crates/careops-core/src', 'crates/careops-ed/src', 'crates/careops-ed-cli/src')
 CURRENT_EXTRA_SOURCES = (
     'fuzz/Cargo.toml', 'crates/careops-core/tests/allocation_kairos_conformance.rs',
@@ -314,7 +319,7 @@ def verify_binding(root, join):
         'polars_commit': deps['polars']['rev'], 'driver_sha256': drivers,
         'reference_sha256': digest(reference_bytes),
     }
-    if runtime == CURRENT_RUNTIME:
+    if runtime in (CURRENT_RUNTIME, GPU_RUNTIME):
         verify_current_runtime_successor(root, join, bindings, json.loads(reference_bytes))
         return
     if runtime != join['kairos_runtime']:
@@ -1066,7 +1071,7 @@ def validate_current_cases(receipt, prior, reference):
 
 
 def verify_current_runtime_successor(root, join, bindings, reference):
-    """Verify 442 summary parity without renewing or rewriting historical A7."""
+    """Verify the 442 summary baseline and the exact GPU successor receipt."""
     root = Path(root)
     if bindings['data_commit'] != SHARED_DATA_PROMOTION:
         raise ValueError('unqualified data source revision')
@@ -1085,7 +1090,7 @@ def verify_current_runtime_successor(root, join, bindings, reference):
     verify_proptest_successor(root, original, shared_bindings(root, PROPTEST_QUALIFICATION_COMMIT),
                               source_checkpoint=PROPTEST_QUALIFICATION_COMMIT)
 
-    _, receipt = _anchored_receipt(
+    receipt_bytes, receipt = _anchored_receipt(
         root, CURRENT_RECEIPT, CURRENT_RECEIPT_COMMIT,
         'current runtime needs exact compatibility evidence',
         'immutable current runtime compatibility receipt changed')
@@ -1094,7 +1099,10 @@ def verify_current_runtime_successor(root, join, bindings, reference):
                                        cwd=root, text=True).strip()
         subprocess.run(['git', 'merge-base', '--is-ancestor', CURRENT_SOURCE_COMMIT, 'HEAD'],
                        cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-        owner = json.loads((root / 'conductor/evidence/d2.4-kairos-contract.json').read_text())
+        gpu_successor = bindings['runtime_commit'] == GPU_RUNTIME
+        owner_bytes = (git_blob(root, CURRENT_OWNER_COMMIT, OWNER_CONTRACT) if gpu_successor
+                       else (root / OWNER_CONTRACT).read_bytes())
+        owner = json.loads(owner_bytes)
         if (not isinstance(receipt, dict) or type(receipt.get('schema_version')) is not int
                 or receipt['schema_version'] != 1
                 or receipt.get('scope') != 'kairos_44261eb_ed_native_summary_parity_only'
@@ -1151,5 +1159,36 @@ def verify_current_runtime_successor(root, join, bindings, reference):
         if not isinstance(receipt['log_sha256'], dict) or set(receipt['log_sha256']) != expected_logs or not all(
                 _is_sha256(value) for value in receipt['log_sha256'].values()):
             raise ValueError('current runtime needs exact check log evidence')
+        if gpu_successor:
+            verify_gpu_successor(root, receipt_bytes, shared['summary_compatibility'], reference)
     except (OSError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         raise ValueError('current runtime needs exact compatibility evidence') from error
+
+
+def verify_gpu_successor(root, previous_receipt, prior_cases, reference):
+    raw = (root / GPU_RECEIPT).read_bytes()
+    if digest(raw) != GPU_RECEIPT_SHA256:
+        raise ValueError('immutable GPU successor compatibility receipt changed')
+    receipt = json.loads(raw)
+    checkpoint = receipt['source_commit']
+    subprocess.run(['git', 'merge-base', '--is-ancestor', checkpoint, 'HEAD'],
+                   cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    tree = subprocess.check_output(['git', 'rev-parse', checkpoint + '^{tree}'],
+                                   cwd=root, text=True).strip()
+    gitlink = subprocess.check_output(['git', 'ls-tree', checkpoint, '--', 'libs/kairos'],
+                                      cwd=root, text=True).split()[:3]
+    owner_bytes = (root / OWNER_CONTRACT).read_bytes()
+    owner = json.loads(owner_bytes)
+    if (receipt['source_tree'] != tree
+            or gitlink != ['160000', 'commit', GPU_RUNTIME]
+            or receipt['runtime_commit'] != GPU_RUNTIME
+            or receipt['runtime_source_revision'] != CURRENT_RUNTIME
+            or receipt['runtime_source_sha256'] != CURRENT_RUNTIME_SOURCE_SHA256
+            or receipt['prior_parity_sha256'] != digest(previous_receipt)
+            or owner_bytes != git_blob(root, checkpoint, OWNER_CONTRACT)
+            or receipt['owner_receipt_sha256'] != digest(owner_bytes)
+            or owner['owner_ci']['head_sha'] != GPU_RUNTIME
+            or owner['owner_ci']['conclusion'] != 'success'
+            or receipt['owner_run'] != owner['owner_ci']['run_url']):
+        raise ValueError('GPU successor source or exact owner evidence mismatch')
+    validate_current_cases(receipt, prior_cases, reference)

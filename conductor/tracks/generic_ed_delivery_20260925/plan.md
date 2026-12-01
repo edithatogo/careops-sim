@@ -266,3 +266,39 @@ archive decision are recorded in [the reconciliation](handoff.md#current-reconci
 Reuse accepted unchanged CPU evidence; verify integrated run/compare/export and
 the Polars acceptance handoff before current native-v1 closure. Clinical/site
 acceptance and optional E5/G3 profiles retain their own scope after closure.
+
+## Kairos DES atomicity follow-through
+
+The `44261eb` Kairos pin supplied Flow and failed the required
+[E6.1 test](../../../tests/ed/test_e61_numeric_profiling.py). The
+[handoff](handoff.md#integrated-runtime-evidence-and-remaining-gate--22-november-2026)
+records the reproduced partial state update after an invalid event. The
+[successor verification](handoff.md#careops-successor-verification--1-december-2026)
+records the authorized backport, exact qualification and downstream results.
+The public merge remains subject to the privacy gate and hosted checks.
+
+1. **Restore atomicity in Kairos.** Start an isolated branch at `44261eb`.
+   Reuse the portable `PersistentGpuSession`, event validation and
+   [resident-state regression](https://github.com/edithatogo/kairos/blob/07410266bf54b6f73c59db2f8cbfbc5697c53734/crates/kairo-ecs-gpu/tests/persistent_memory.rs#L97)
+   from `0741026`. Keep the backport in `kairo-ecs-gpu`. Validate the full
+   batch before mutation in both the CPU fallback and the resident session.
+   The regression must show that a later invalid event leaves state intact
+   after an earlier valid event. Preserve deterministic ordering and the
+   `FlowRuntime` API.
+2. **Qualify the successor.** Run `cargo test --locked -p kairo-ecs-gpu` and
+   include the GPU suite in the existing Linux x86-64 and macOS ARM64 owner
+   recipe. Require an actual pass for
+   `persistent_des_error_does_not_partially_apply_events` on the exact
+   successor checkout. Reuse the Python 3.15.1 environment and retain the
+   [previous owner receipt](../../evidence/d2.4-kairos-contract.json) as
+   evidence for `44261eb`.
+3. **Promote through CareOps.** After owner qualification, update the gitlink
+   and bind the new qualification evidence to the exact pin. Compare all 40
+   ED runtime inputs with the recorded fingerprint. Rerun the existing
+   [26-case parity driver](../../../tools/ed_native_benchmarks.py) and bind
+   the result to the final source. Preserve the historical A7/R14 receipts
+   and saved native-v2 provenance. Run the pin check, E6.1, the broader ED
+   suite, and `cargo check` and `cargo test` with
+   `--manifest-path integrations/hhs-spatial/Cargo.toml --locked`. Review the
+   outgoing diff against GitHub `main` and merge after the required CareOps
+   checks pass on that candidate.

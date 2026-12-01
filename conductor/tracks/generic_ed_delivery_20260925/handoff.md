@@ -199,3 +199,49 @@ Keep the existing GPU oracle and Kairos checkout unchanged. Main integration
 remains blocked until the upstream capability and exact runtime are reconciled
 under an authorized source/pin decision and the complete affected gates pass.
 This bounded ED parity is not GPU, renewed A7, clinical or operational acceptance.
+
+## Kairos qualification plan — 1 December 2026
+
+The [Kairos DES atomicity plan](plan.md#kairos-des-atomicity-follow-through)
+records the backport, native owner qualification and CareOps promotion checks.
+Pending decision is authorization for the upstream source change and qualified
+pin advance. Local `main` contains `e84abe4`. The integration candidate
+`2d6f85e` adds the HHS campus update. Its outgoing scope still needs review
+against GitHub `main` before remote promotion.
+
+Chat `01a1ddf7-bde5-7363-b678-ce0959787c69` prepared this update in
+`${PRIVATE_HOME}/.codex/worktrees/careops-kairos-atomicity-plan/careops-sim`
+at `2d6f85e`, scoped to this handoff and `plan.md`. Native tenant scope is empty.
+The Kairos GPU owner handles any authorized backport. The CareOps integrator
+owns a subsequent pin update and merge once qualification passes.
+
+## Qualified Kairos GPU successor — 1 December 2026
+
+The authorized [GPU backport](https://github.com/edithatogo/kairos/commit/7426bd7386b5ad885f8406e13dd9323de9ed2768)
+validates all DES event targets before mutating the fallback or persistent
+session. The original persistent regression and a fallback rollback regression
+both passed on Linux x86-64 and macOS ARM64 in the
+[exact owner run](https://github.com/edithatogo/kairos/actions/runs/46440991733). The owner workflow is
+`518f47a` and tested runtime `7426bd7` with Python 3.15.1.
+The [previous owner receipt](https://github.com/edithatogo/kairos/actions/runs/44997526290)
+and the historical ED receipts remain tied to their original revisions.
+
+All 40 consumed ED runtime inputs match the recorded source fingerprint.
+The actual gitlink advances to `7426bd7` and the ED native v2 source
+label remains `44261eb`. CareOps parity, E6.1, the broader ED suite and both
+locked HHS Spatial commands must pass before merging the candidate.
+
+## CareOps successor verification — 1 December 2026
+
+The [successor receipt](../../evidence/kairos-gpu-atomicity-20261201/qualified-source.json)
+binds CareOps `d37902f`, Kairos `7426bd7`, 26 frozen ED cases and
+their native v2 manifests to the owner run. The ED suites passed, including
+the unchanged E6.1 oracle, both independent native readers and core allocation
+conformance. HHS Spatial passed its locked check and all 12 tests. The
+reconstructed HHS fixtures are synthetic. Linux `/dev/full` remains a
+hosted CareOps check.
+
+The outgoing privacy audit against GitHub main found 81 legacy findings,
+including private workstation paths, symlink entries and an unreviewed archive.
+The public merge remains blocked by the privacy gate and required hosted
+checks. Generic ED stays in progress.

@@ -735,6 +735,20 @@ class CurrentRuntimeSuccessorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'immutable current runtime'):
                 gate.verify_binding(ROOT, self.join)
 
+    def test_gpu_successor_rejects_changed_receipt_and_owner(self):
+        gate.verify_binding(ROOT, self.join)
+        original = Path.read_bytes
+        for name, message in (
+            (gate.GPU_RECEIPT, 'immutable GPU successor'),
+            (gate.OWNER_CONTRACT, 'GPU successor source or exact owner evidence'),
+        ):
+            def changed(path):
+                data = original(path)
+                return data + b' ' if path == ROOT / name else data
+            with self.subTest(name=name), mock.patch.object(Path, 'read_bytes', changed):
+                with self.assertRaisesRegex(ValueError, message):
+                    gate.verify_binding(ROOT, self.join)
+
     def test_unqualified_runtime_is_not_accepted(self):
         original = gate.subprocess.check_output
         command = ['git', '-C', str(ROOT / 'libs/kairos'), 'rev-parse', 'HEAD']
