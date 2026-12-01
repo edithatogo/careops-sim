@@ -651,7 +651,8 @@ class CurrentRuntimeSuccessorTests(unittest.TestCase):
 
     def test_all_qualified_live_sources_reject_drift(self):
         paths = gate._current_source_paths(ROOT)
-        self.assertEqual(len(paths), 110)
+        self.assertEqual(len(self.receipt['source_sha256']), 110)
+        self.assertEqual(len(paths), 117)
         gate.validate_current_sources(ROOT, self.receipt)
         original = Path.read_bytes
         for path in paths:
@@ -661,6 +662,19 @@ class CurrentRuntimeSuccessorTests(unittest.TestCase):
             with self.subTest(path=path), mock.patch.object(Path, 'read_bytes', changed):
                 with self.assertRaisesRegex(ValueError, 'exact binding mismatch'):
                     gate.validate_current_sources(ROOT, self.receipt)
+
+    def test_readable_replay_and_original_parquet_hashes_are_bound(self):
+        read = Path.read_bytes
+        def changed(path):
+            data = read(path)
+            return data + b' ' if path == ROOT / gate.READABLE_REPLAY else data
+        with mock.patch.object(Path, 'read_bytes', changed), self.assertRaisesRegex(ValueError, 'immutable readable'):
+            gate.validate_current_sources(ROOT, self.receipt)
+
+        value = copy.deepcopy(self.receipt)
+        value['source_sha256'][f'{gate.PRE_FIX_FIXTURE}/patients-00000.parquet'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'original runtime source/profile'):
+            gate.validate_current_sources(ROOT, value)
 
     def test_source_and_receipt_codrift_cannot_rebind_checkpoint(self):
         path = 'crates/careops-ed/src/native_output.rs'

@@ -261,3 +261,5 @@ clone can retrieve the earlier public ED evidence with
 Use a merge commit for this integration to preserve the two source checkpoints.
 
 [Public source record](../../evidence/kairos-gpu-atomicity-20261201/public-projection.json)
+
+The [readable-source replay](../../evidence/kairos-gpu-atomicity-20261201/readable-source-replay.json) binds `f825762` to 26 frozen inputs, exit codes and summaries. Across 222 Parquet parts, the schema and simulated values agree. Each build records its own model-contract fingerprint. The new reader converted a saved GPU-era dataset with its original fingerprint and runtime revision.

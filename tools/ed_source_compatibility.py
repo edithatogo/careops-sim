@@ -131,6 +131,10 @@ GPU_SOURCE_COMMIT = 'c8f5e236f23025e5cf93eece3333ed4c842ad987'
 GPU_RECORDED_SOURCE = ('d37902f3dce0a82b00c3083fa3e20e155aa50bd4', 'd92e32b8f3310f0c7435e87165095f19f12f284a')
 GPU_RECEIPT = 'conductor/evidence/kairos-gpu-atomicity-20261201/qualified-source.json'
 GPU_RECEIPT_SHA256 = '40dd9edba49ecdbb4558cc833b1c7f0049def6c2f8c39721186f3f881a6431aa'
+READABLE_SOURCE_COMMIT = 'f825762bd1db82f123f40a58f224a7bdf1048107'
+READABLE_REPLAY = 'conductor/evidence/kairos-gpu-atomicity-20261201/readable-source-replay.json'
+READABLE_REPLAY_SHA256 = '75d5815b419ed73621bfaafafe8e6e56c950c817f12323eca3048bfb1c130443'
+PRE_FIX_FIXTURE = 'crates/careops-ed/tests/fixtures/native-v2-pre-fix'
 CURRENT_SOURCE_DIRS = ('crates/careops-core/src', 'crates/careops-ed/src', 'crates/careops-ed-cli/src')
 CURRENT_EXTRA_SOURCES = (
     'fuzz/Cargo.toml', 'crates/careops-core/tests/allocation_kairos_conformance.rs',
@@ -138,9 +142,7 @@ CURRENT_EXTRA_SOURCES = (
     'crates/careops-ed/tests/r131_native_files.rs', 'crates/careops-ed/tests/r132_native_reader.rs',
     'crates/careops-ed/tests/r132_native_output.rs', 'requirements-native-readers.txt',
     'crates/careops-birthing-cli/requirements-reader.txt',
-    *(f'crates/careops-ed/tests/fixtures/native-v2-pre-fix/{name}' for name in (
-        'README.md', 'manifest.json', 'metrics-00000.parquet', 'patients-00000.parquet',
-        'replications-00000.parquet')),
+    f'{PRE_FIX_FIXTURE}/README.md', f'{PRE_FIX_FIXTURE}/manifest.json',
 )
 PROPTEST_SOURCES = tuple(sorted(set(THISERROR_SOURCES) | {
     'crates/careops-core/tests/r60_proptest_contract.rs',
@@ -969,14 +971,21 @@ def verify_shared_promotion(root, join, bindings, reference):
     verify_proptest_successor(root, expected, current)
 
 
+def _protected_paths(root, checkpoint, directories):
+    tracked = subprocess.check_output(
+        ['git', 'ls-tree', '-r', '--name-only', checkpoint, '--', *directories],
+        cwd=root, text=True).splitlines()
+    return set(tracked).union(CURRENT_EXTRA_SOURCES, SHARED_SOURCES, SHA2_SOURCES, PROPTEST_SOURCES,
+                              DRIVERS, NATIVE_SOURCES, CLI_DRIVERS, (SOURCE, REFERENCE))
+
+
 def _current_source_paths(root):
-    """Keep all previous protected inputs and the tested native source tree."""
+    """Require the complete qualified source tree and the saved, readable fixture."""
     root = Path(root)
+    directories = (*CURRENT_SOURCE_DIRS, PRE_FIX_FIXTURE)
     try:
-        tracked = set(subprocess.check_output(
-            ['git', 'ls-tree', '-r', '--name-only', CURRENT_SOURCE_COMMIT, '--', *CURRENT_SOURCE_DIRS],
-            cwd=root, text=True).splitlines())
-        for directory in CURRENT_SOURCE_DIRS:
+        tracked = _protected_paths(root, READABLE_SOURCE_COMMIT, directories)
+        for directory in directories:
             live = set()
             source_dir = root / directory
             if source_dir.is_symlink() or not source_dir.is_dir():
@@ -992,9 +1001,7 @@ def _current_source_paths(root):
                 raise ValueError('data promotion scope or exact binding mismatch: source tree')
     except (OSError, subprocess.CalledProcessError) as error:
         raise ValueError('required current source checkpoint unavailable') from error
-    return sorted(tracked | set(CURRENT_EXTRA_SOURCES) | set(SHARED_SOURCES) | set(SHA2_SOURCES)
-                  | set(PROPTEST_SOURCES) | set(DRIVERS) | set(NATIVE_SOURCES) | set(CLI_DRIVERS)
-                  | {SOURCE, REFERENCE})
+    return sorted(tracked)
 
 
 def _runtime_source_fingerprint(root):
@@ -1037,17 +1044,44 @@ def _is_sha256(value):
 
 @_with_blob_batch
 def validate_current_sources(root, receipt):
-    """Check the live bytes and the receipt against every frozen source blob."""
+    """Check both the original 110 inputs and the exact qualified successor."""
     root = Path(root)
+    original = {path: digest(git_blob(root, CURRENT_SOURCE_COMMIT, path))
+                for path in _protected_paths(root, CURRENT_SOURCE_COMMIT, CURRENT_SOURCE_DIRS)}
+    # R132 reconstructs these three original files and checks every part against this manifest.
+    manifest = json.loads(git_blob(root, CURRENT_SOURCE_COMMIT, f'{PRE_FIX_FIXTURE}/manifest.json'))
+    original.update({f"{PRE_FIX_FIXTURE}/{part['file']}": part['sha256']
+                     for table in manifest['tables'] for part in table['parts']})
+    if not strict_equal(receipt.get('source_sha256'), original):
+        raise ValueError('data promotion scope or exact binding mismatch: original runtime source/profile')
+
+    raw_replay = (root / READABLE_REPLAY).read_bytes()
+    if digest(raw_replay) != READABLE_REPLAY_SHA256:
+        raise ValueError('immutable readable-source replay changed')
+    replay = json.loads(raw_replay)
+    source_tree = subprocess.check_output(['git', 'rev-parse', READABLE_SOURCE_COMMIT + '^{tree}'],
+                                          cwd=root, text=True).strip()
+    verify_runtime_checkpoint(root, READABLE_SOURCE_COMMIT, GPU_RUNTIME, replay,
+                              (READABLE_SOURCE_COMMIT, source_tree))
+    gpu_bytes = git_blob(root, GPU_SOURCE_COMMIT, GPU_RECEIPT)
+    cases = [[row[key] for key in ('case', 'repeat', 'kind', 'input_sha256', 'current_summary_sha256', 'exit_code')]
+             for row in json.loads(gpu_bytes)['cases']]
+    if (replay['prior_gpu_receipt_sha256'] != digest(gpu_bytes) or digest(gpu_bytes) != GPU_RECEIPT_SHA256
+            or replay['cases'] != len(cases) or replay['runtime_commit'] != GPU_RUNTIME
+            or replay['runtime_source_revision'] != CURRENT_RUNTIME
+            or replay['input_summary_exit_sha256'] != digest(json.dumps(cases, separators=(',', ':')).encode())):
+        raise ValueError('readable-source replay differs from the qualified GPU cases')
     paths = _current_source_paths(root)
-    checkpoint = {path: digest(git_blob(root, CURRENT_SOURCE_COMMIT, path)) for path in paths}
+    checkpoint = {path: digest(git_blob(root, READABLE_SOURCE_COMMIT, path)) for path in paths}
     actual = {}
     for path in paths:
         source = root / path
         if source.is_symlink() or not source.is_file():
             raise ValueError('data promotion scope or exact binding mismatch: source file')
         actual[path] = digest(source.read_bytes())
-    if not strict_equal(receipt.get('source_sha256'), checkpoint) or not strict_equal(actual, checkpoint):
+    if (replay['protected_sources'] != len(checkpoint)
+            or replay['protected_sources_sha256'] != digest(json.dumps(checkpoint, sort_keys=True).encode())
+            or not strict_equal(actual, checkpoint)):
         raise ValueError('data promotion scope or exact binding mismatch: current runtime source/profile')
 
 
