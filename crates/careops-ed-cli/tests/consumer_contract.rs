@@ -188,7 +188,7 @@ fn native_compare_rejects_different_runtime_revisions_even_with_same_model() {
     let old = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .unwrap()
-        .join("careops-ed/tests/fixtures/native-v2-pre-fix");
+        .join("careops-ed/tests/fixtures/native-v2-pre-fix/csv");
     let original = read_native_dataset(&old).unwrap();
     let csv = temp.0.path().join("legacy-csv");
     invoke(&[
