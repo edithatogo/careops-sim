@@ -111,7 +111,11 @@ impl SpaceRegistry {
         self.spaces
             .values()
             .filter(|space| {
-                let current = self.active_occupancy.get(&space.space_id).copied().unwrap_or(0);
+                let current = self
+                    .active_occupancy
+                    .get(&space.space_id)
+                    .copied()
+                    .unwrap_or(0);
                 current < space.capacity && space.capabilities.satisfies(required)
             })
             .collect()
@@ -165,7 +169,12 @@ mod tests {
             .with_equipment("ventilator");
 
         reg.register(SpaceProfile::new("LDR_1", "Birthing Suite 1", 1, ldr_caps));
-        reg.register(SpaceProfile::new("OT_1", "Acute Theatre 1", 1, theatre_caps));
+        reg.register(SpaceProfile::new(
+            "OT_1",
+            "Acute Theatre 1",
+            1,
+            theatre_caps,
+        ));
 
         let birth_need = CapabilitySet::new()
             .with_space("birthing")

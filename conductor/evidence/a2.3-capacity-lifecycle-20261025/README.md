@@ -1,6 +1,6 @@
 # A2.3 capacity lifecycle implementation — 25 October 2026
 
-The original run logs and command receipts under `.artifacts/` are retained with the local source checkpoint.
+The [public source record](../kairos-gpu-atomicity-20261201/public-projection.json) lists the SHA-256 hashes of the original run logs and command receipts. The files are retained with the local source checkpoint.
 
 ## Decision and scope
 
@@ -14,8 +14,8 @@ Executed in `${PRIVATE_HOME}/.codex/worktrees/a13-policy-clocks/careops-sim`, so
 
 | Command | Result | Evidence |
 |---|---|---|
-| `rustup run 1.99.1 cargo test --locked -p careops-core --test capacity_lifecycle_tests --target-dir .artifacts/a2.3-capacity-lifecycle/target` | PASS; 5 focused tests | [Focused log](../../../.artifacts/a2.3-capacity-lifecycle/focused-tests.log), SHA-256 `4a7673e5d9a28dd8406507e24e104d4f61e235ec8a8752b57abe6f87e9d2208c` |
-| `rustup run 1.99.1 cargo test --locked -p careops-core -p careops-ed --target-dir .artifacts/a2.3-capacity-lifecycle/target` | PASS; 298 passed, 0 failed/ignored across 45 suite result rows | [Full log](../../../.artifacts/a2.3-capacity-lifecycle/package-test.log), SHA-256 `4730cd88169d52f444818e77fcad0ee4b79c542b8aff7366d0535beb8b08a322` |
+| `rustup run 1.99.1 cargo test --locked -p careops-core --test capacity_lifecycle_tests --target-dir .artifacts/a2.3-capacity-lifecycle/target` | PASS; 5 focused tests | `.artifacts/a2.3-capacity-lifecycle/focused-tests.log`, SHA-256 `4a7673e5d9a28dd8406507e24e104d4f61e235ec8a8752b57abe6f87e9d2208c` |
+| `rustup run 1.99.1 cargo test --locked -p careops-core -p careops-ed --target-dir .artifacts/a2.3-capacity-lifecycle/target` | PASS; 298 passed, 0 failed/ignored across 45 suite result rows | `.artifacts/a2.3-capacity-lifecycle/package-test.log`, SHA-256 `4730cd88169d52f444818e77fcad0ee4b79c542b8aff7366d0535beb8b08a322` |
 | `rustup run 1.99.1 rustfmt --edition 2024 --config skip_children=true --check crates/careops-core/src/capacity.rs crates/careops-core/tests/capacity_lifecycle_tests.rs` | PASS | Command receipt in `.artifacts/a2.3-capacity-lifecycle/result.json` |
 | `git diff --check` | PASS | Command receipt in `.artifacts/a2.3-capacity-lifecycle/result.json` |
 

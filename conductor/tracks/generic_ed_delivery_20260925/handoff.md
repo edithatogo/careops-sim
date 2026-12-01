@@ -245,3 +245,19 @@ The outgoing privacy audit against GitHub main found 81 legacy findings,
 including private workstation paths, symlink entries and an unreviewed archive.
 The public merge remains blocked by the privacy gate and required hosted
 checks. Generic ED stays in progress.
+
+## Public source reconciliation — 2 December 2026
+
+CareOps checkpoints `09ba7f3` and `c8f5e23` carry the two qualified Kairos pins.
+The two checkpoints preserve both owner contracts and original parity receipts.
+Of the 110 protected inputs, 107 are stored as Git blobs and the saved manifest
+binds the other three Parquet files. R132 reconstructs those original bytes
+from the readable synthetic CSV tables before checking conversion. The benchmark
+archive is retained locally. The public source record gives its original hash.
+
+The source verifier requires both public checkpoints in its history. A single-branch
+clone can retrieve the earlier public ED evidence with
+`git fetch --no-recurse-submodules --no-tags origin c62d53a21d158d459f4997869ca1058719384c64`.
+Use a merge commit for this integration to preserve the two source checkpoints.
+
+[Public source record](../../evidence/kairos-gpu-atomicity-20261201/public-projection.json)

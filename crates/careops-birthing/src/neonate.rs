@@ -22,6 +22,10 @@ pub struct NeonatePatient {
 
 impl NeonatePatient {
     /// Instantiate a new neonate entity upon delivery.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Preserve the public delivery API used by existing simulations"
+    )]
     pub fn spawn_at_delivery(
         mother_id: &str,
         delivery_index: u32,
@@ -74,16 +78,8 @@ mod tests {
 
     #[test]
     fn test_neonate_dynamic_spawning() {
-        let (baby, record) = NeonatePatient::spawn_at_delivery(
-            "maternal_101",
-            1,
-            32000,
-            9,
-            10,
-            3450,
-            false,
-            false,
-        );
+        let (baby, record) =
+            NeonatePatient::spawn_at_delivery("maternal_101", 1, 32000, 9, 10, 3450, false, false);
 
         assert_eq!(baby.neonate_id, "maternal_101_infant_1");
         assert_eq!(baby.mother_id, "maternal_101");

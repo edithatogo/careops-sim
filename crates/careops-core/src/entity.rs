@@ -78,6 +78,10 @@ pub struct NeonatalBirthRecord {
 }
 
 impl NeonatalBirthRecord {
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Preserve the public birth-record constructor used by existing simulations"
+    )]
     pub fn new(
         mother_id: impl Into<String>,
         neonate_id: impl Into<String>,

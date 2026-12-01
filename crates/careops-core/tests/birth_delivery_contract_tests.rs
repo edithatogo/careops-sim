@@ -1,10 +1,10 @@
-use careops_core::identity::{
+use careops_core::registry::identity::{
     BirthMessageId, BirthRoute, IdentityError, PersonEpisodeRegistry, PersonId, PersonSeed,
     ServiceEpisodeId, ServiceEpisodeKind,
 };
-use careops_core::transfer::{
-    ApplyOutcome, TRANSFER_ENVELOPE_VERSION, TransferBook, TransferEnvelope, TransferEvent,
-    TransferState,
+use careops_core::registry::transfer::{
+    ApplyOutcome, TransferBook, TransferEnvelope, TransferEvent, TransferState,
+    TRANSFER_ENVELOPE_VERSION,
 };
 
 fn person(value: &str) -> PersonId {

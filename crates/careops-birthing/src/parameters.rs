@@ -72,23 +72,39 @@ pub struct PerinatalParameters {
 
 impl PerinatalParameters {
     pub fn load_from_file(path: impl AsRef<Path>) -> Result<Self, String> {
-        let content = fs::read_to_string(path.as_ref())
-            .map_err(|e| format!("Failed to read perinatal parameters {}: {}", path.as_ref().display(), e))?;
-        serde_json::from_str(&content)
-            .map_err(|e| format!("Failed to parse perinatal parameters JSON {}: {}", path.as_ref().display(), e))
+        let content = fs::read_to_string(path.as_ref()).map_err(|e| {
+            format!(
+                "Failed to read perinatal parameters {}: {}",
+                path.as_ref().display(),
+                e
+            )
+        })?;
+        serde_json::from_str(&content).map_err(|e| {
+            format!(
+                "Failed to parse perinatal parameters JSON {}: {}",
+                path.as_ref().display(),
+                e
+            )
+        })
     }
 
     pub fn validate(&self) -> Result<(), String> {
         let p_sum = self.parity_split.primiparous_prob + self.parity_split.multiparous_prob;
         if (p_sum - 1.0).abs() > 0.01 {
-            return Err(format!("Parity probabilities must sum to 1.0, got {}", p_sum));
+            return Err(format!(
+                "Parity probabilities must sum to 1.0, got {}",
+                p_sum
+            ));
         }
 
         let m_sum = self.presentation_modes.spontaneous_labor_prob
             + self.presentation_modes.induction_of_labor_prob
             + self.presentation_modes.elective_caesarean_prob;
         if (m_sum - 1.0).abs() > 0.01 {
-            return Err(format!("Presentation mode probabilities must sum to 1.0, got {}", m_sum));
+            return Err(format!(
+                "Presentation mode probabilities must sum to 1.0, got {}",
+                m_sum
+            ));
         }
 
         Ok(())
@@ -108,6 +124,9 @@ mod tests {
         let params = PerinatalParameters::load_from_file(&root).expect("load perinatal params");
         assert!(params.validate().is_ok());
         assert_eq!(params.parity_split.primiparous_prob, 0.42);
-        assert_eq!(params.stage_durations.primiparous.active_first_stage_ticks, 21600);
+        assert_eq!(
+            params.stage_durations.primiparous.active_first_stage_ticks,
+            21600
+        );
     }
 }

@@ -5,7 +5,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use careops_core::capacity::{
+use careops_core::registry::capacity::{
     Capability, CapacityErrorKind, CapacityResource, CapacitySnapshot, ResourceId, ResourceState,
     StaffPool, StaffPoolId,
 };
@@ -303,7 +303,7 @@ fn snapshot_rejects_duplicate_ids_and_zero_staff_is_valid() {
 
 #[test]
 fn identifiers_and_staff_unit_aggregation_fail_closed() {
-    let overflowing_counts = careops_core::capacity::ResourceStateCounts {
+    let overflowing_counts = careops_core::registry::capacity::ResourceStateCounts {
         physical_resources: usize::MAX,
         open: usize::MAX,
         reserved: 1,

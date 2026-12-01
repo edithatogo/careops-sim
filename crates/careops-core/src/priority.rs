@@ -125,9 +125,30 @@ mod tests {
 
     #[test]
     fn test_priority_ordering_and_preemption() {
-        let p1 = PriorityRecord::new("ATS1", DomainPriorityCategory::Emergency, "Resus", 5, 0, 10.0);
-        let p2 = PriorityRecord::new("ATS2", DomainPriorityCategory::Emergency, "Emergency", 4, 600, 5.0);
-        let p3 = PriorityRecord::new("ATS3", DomainPriorityCategory::Emergency, "Urgent", 3, 1800, 2.0);
+        let p1 = PriorityRecord::new(
+            "ATS1",
+            DomainPriorityCategory::Emergency,
+            "Resus",
+            5,
+            0,
+            10.0,
+        );
+        let p2 = PriorityRecord::new(
+            "ATS2",
+            DomainPriorityCategory::Emergency,
+            "Emergency",
+            4,
+            600,
+            5.0,
+        );
+        let p3 = PriorityRecord::new(
+            "ATS3",
+            DomainPriorityCategory::Emergency,
+            "Urgent",
+            3,
+            1800,
+            2.0,
+        );
 
         assert!(p1.preempts(&p2));
         assert!(p2.preempts(&p3));
@@ -139,7 +160,14 @@ mod tests {
 
     #[test]
     fn test_breach_penalty_calculation() {
-        let p = PriorityRecord::new("Cat2", DomainPriorityCategory::AcuteTheatre, "Urgent Theatre", 4, 100, 2.5);
+        let p = PriorityRecord::new(
+            "Cat2",
+            DomainPriorityCategory::AcuteTheatre,
+            "Urgent Theatre",
+            4,
+            100,
+            2.5,
+        );
 
         assert_eq!(p.calculate_breach_penalty(50), 0.0);
         assert_eq!(p.calculate_breach_penalty(100), 0.0);

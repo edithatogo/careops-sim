@@ -8,3 +8,5 @@ produced these bytes or that the latter has inherited a historical qualification
 
 The exact `manifest.json` SHA-256 is
 `cc2c7290ece2796d3d6dfc4afe3a9876468a1d043c4867bd4877a96f82d51426`.
+
+The checked-in CSV tables and their conversion receipt preserve the five saved synthetic records. R132 reconstructs the original Parquet parts and verifies their bytes against the saved manifest before converting to IPC.

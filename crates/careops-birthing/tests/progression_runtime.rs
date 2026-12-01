@@ -1,9 +1,10 @@
 use std::collections::HashMap;
 
+use careops_birthing::trajectory::{PatientState, ServiceState};
 use careops_birthing::{
     draw_hazard_threshold, evaluate_observation, resolve_competing_window, run_bounded_trajectory,
-    CompetingCandidate, EpisodeState, EventKind, HazardClock, PatientState, ProgressionError,
-    ServiceState, TrajectoryStopReason,
+    CompetingCandidate, EpisodeState, EventKind, HazardClock, ProgressionError,
+    TrajectoryStopReason,
 };
 use careops_core::pathway::{HazardRate, PathwayRngStreams, ScheduledEvent};
 use serde::Deserialize;

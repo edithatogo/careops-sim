@@ -11,6 +11,8 @@
 use careops_core::capacity::{Calendar, CapabilitySet, CapacitySnapshot};
 use std::collections::BTreeMap;
 
+pub use crate::room_occupancy::{BirthingSpaceTracker, RoomOccupancyStatus};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SpaceKind {
     Ldr,

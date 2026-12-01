@@ -65,10 +65,7 @@ pub enum EgressOutcome {
     /// Patient accepted into target unit; scheduled to arrive at `arrival_tick`.
     Accepted { arrival_tick: u64 },
     /// Target unit has zero capacity / backpressure; patient must board in source unit.
-    BoardingHold {
-        reason: String,
-        retry_at_tick: u64,
-    },
+    BoardingHold { reason: String, retry_at_tick: u64 },
     /// Transfer permanently rejected (e.g. referral criteria unmet).
     Rejected { reason: String },
 }
@@ -176,7 +173,10 @@ impl EgressSink for CapacityConstrainedEgressSink {
         } else {
             self.boarding_holds += 1;
             EgressOutcome::BoardingHold {
-                reason: format!("{}: bed capacity exhausted ({}/{})", self.name, self.current_occupancy, self.capacity),
+                reason: format!(
+                    "{}: bed capacity exhausted ({}/{})",
+                    self.name, self.current_occupancy, self.capacity
+                ),
                 retry_at_tick: current_tick + 300, // Retry in 5 minutes (300 ticks)
             }
         }

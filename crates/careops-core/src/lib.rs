@@ -3,6 +3,7 @@
 
 pub mod allocation;
 pub mod birth;
+pub mod boundary;
 pub mod capacity;
 pub mod egress;
 pub mod entity;
@@ -13,6 +14,7 @@ pub mod pathway;
 pub mod priority;
 #[path = "profile/mod.rs"]
 pub mod profile;
+pub mod registry;
 pub mod space;
 pub mod staffing;
 mod staffing_legacy;

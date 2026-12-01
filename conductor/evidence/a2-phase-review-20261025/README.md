@@ -1,6 +1,6 @@
 # A2 phase review — 25 October 2026
 
-The original run logs and command receipts under `.artifacts/` are retained with the local source checkpoint.
+The [public source record](../kairos-gpu-atomicity-20261201/public-projection.json) lists the SHA-256 hashes of the original run logs and command receipts. The files are retained with the local source checkpoint.
 
 ## Decision
 
@@ -18,13 +18,13 @@ The current integrated A2.3 source was tested at commit `ca60d0bd2e54e7a1018fffd
 
 | Check | Result | Evidence |
 |---|---|---|
-| `rustup run 1.99.1 cargo test --locked -p careops-core -p careops-ed --target-dir .artifacts/a2.3-capacity-lifecycle/target` | PASS; 298 passed, 0 failed/ignored across 45 suite result rows, including A2.1 and A2.3 integration tests | [Package log](../../../.artifacts/a2.3-capacity-lifecycle/package-test.log), SHA-256 `4730cd88169d52f444818e77fcad0ee4b79c542b8aff7366d0535beb8b08a322` |
-| `rustup run 1.99.1 rustfmt --edition 2024 --config skip_children=true --check crates/careops-core/src/capacity.rs crates/careops-core/tests/capacity_lifecycle_tests.rs` | PASS | [A2.3 result](../../../.artifacts/a2.3-capacity-lifecycle/result.json) |
+| `rustup run 1.99.1 cargo test --locked -p careops-core -p careops-ed --target-dir .artifacts/a2.3-capacity-lifecycle/target` | PASS; 298 passed, 0 failed/ignored across 45 suite result rows, including A2.1 and A2.3 integration tests | `.artifacts/a2.3-capacity-lifecycle/package-test.log`, SHA-256 `4730cd88169d52f444818e77fcad0ee4b79c542b8aff7366d0535beb8b08a322` |
+| `rustup run 1.99.1 rustfmt --edition 2024 --config skip_children=true --check crates/careops-core/src/capacity.rs crates/careops-core/tests/capacity_lifecycle_tests.rs` | PASS | `.artifacts/a2.3-capacity-lifecycle/result.json` |
 | `git diff --check` | PASS | A2.3 command receipt; review checkout was clean before registry changes |
-| `.venv/bin/python tools/tasks.py build` and `tools/tasks.py check` | PASS; catalog rebuilt and all 387 tasks valid | [Build log](../../../.artifacts/a2-phase-review-20261025/tasks-build.log); [check log](../../../.artifacts/a2-phase-review-20261025/tasks-check.log) |
-| `.venv/bin/python tools/context.py check` | PASS; 24 tracks, 105 milestones, 1,907 local links, 0 errors | [Context log](../../../.artifacts/a2-phase-review-20261025/context-check.log) |
+| `.venv/bin/python tools/tasks.py build` and `tools/tasks.py check` | PASS; catalog rebuilt and all 387 tasks valid | `.artifacts/a2-phase-review-20261025/tasks-build.log`; `.artifacts/a2-phase-review-20261025/tasks-check.log` |
+| `.venv/bin/python tools/context.py check` | PASS; 24 tracks, 105 milestones, 1,907 local links, 0 errors | `.artifacts/a2-phase-review-20261025/context-check.log` |
 
-The A2.1 and A2.2 scoped implementation receipts remain linked from the [track index](../../tracks/careops_core_domain_abstractions_20261020/index.md). Current A2.3 focused tests passed 5/5, as recorded in [A2.3 evidence](../a2.3-capacity-lifecycle-20261025/README.md). A machine-readable command/result index is in [the phase result](../../../.artifacts/a2-phase-review-20261025/result.json); `git diff --check` output is [here](../../../.artifacts/a2-phase-review-20261025/diff-check.log).
+The A2.1 and A2.2 scoped implementation receipts remain linked from the [track index](../../tracks/careops_core_domain_abstractions_20261020/index.md). Current A2.3 focused tests passed 5/5, as recorded in [A2.3 evidence](../a2.3-capacity-lifecycle-20261025/README.md). A machine-readable command/result index is in `.artifacts/a2-phase-review-20261025/result.json`; `git diff --check` output is `.artifacts/a2-phase-review-20261025/diff-check.log`.
 
 ## Handoff
 

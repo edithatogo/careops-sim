@@ -1,13 +1,13 @@
 //! Production CC-01 identity, lifecycle, and relationship contract tests.
 
-use careops_core::identity::{
+use careops_core::registry::identity::{
     AdmissionId, BirthRoute, EncounterId, IdentityError, PersonEpisodeRegistry, PersonId,
     PersonLifecycle, PersonSeed, ReferralId, RelationshipKind, ServiceEpisodeId,
     ServiceEpisodeKind, TransferId,
 };
-use careops_core::transfer::{
-    ApplyOutcome, TRANSFER_ENVELOPE_VERSION, TransferBook, TransferEnvelope, TransferEvent,
-    TransferState,
+use careops_core::registry::transfer::{
+    ApplyOutcome, TransferBook, TransferEnvelope, TransferEvent, TransferState,
+    TRANSFER_ENVELOPE_VERSION,
 };
 use kairo_ecs_types::EntityId;
 
@@ -255,11 +255,9 @@ fn vaginal_and_operative_multiple_births_create_distinct_linked_people() {
                 registry.person(&infant).unwrap().lifecycle(),
                 PersonLifecycle::Active
             );
-            assert!(
-                registry
-                    .relationships()
-                    .any(|edge| edge.from() == &parent && edge.to() == &infant)
-            );
+            assert!(registry
+                .relationships()
+                .any(|edge| edge.from() == &parent && edge.to() == &infant));
         }
     }
 }

@@ -3,9 +3,9 @@
 //! Clinical readiness is an explicit input. This fixture models no clinical
 //! policy, site eligibility or observed operational performance.
 
-use crate::transfer::{
-    ApplyOutcome, TRANSFER_ENVELOPE_VERSION, TransferBook, TransferEnvelope, TransferError,
-    TransferEvent, TransferLocation, TransferState,
+use crate::registry::transfer::{
+    ApplyOutcome, TransferBook, TransferEnvelope, TransferError, TransferEvent, TransferLocation,
+    TransferState, TRANSFER_ENVELOPE_VERSION,
 };
 
 #[derive(Clone, Debug, PartialEq, Eq)]

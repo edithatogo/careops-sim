@@ -1,5 +1,5 @@
-use careops_core::capacity::Capability;
-use careops_core::staffing::{
+use careops_core::registry::capacity::Capability;
+use careops_core::registry::staffing::{
     AssignmentId, AssignmentProtection, InterruptionDecision, StaffAvailability, StaffErrorKind,
     StaffUnit, StaffUnitId, StaffWindow, TaskId, TickInterval,
 };
@@ -34,26 +34,18 @@ fn schedule_and_break_intervals_are_half_open_and_explicit() {
         vec![interval(20, 30)],
     )]);
     let n1 = StaffUnitId::new("n1").unwrap();
-    assert!(
-        calendar
-            .eligible_for(&n1, &[cap("nurse")], interval(10, 20))
-            .unwrap()
-    );
-    assert!(
-        !calendar
-            .eligible_for(&n1, &[cap("nurse")], interval(20, 21))
-            .unwrap()
-    );
-    assert!(
-        calendar
-            .eligible_for(&n1, &[cap("nurse")], interval(30, 40))
-            .unwrap()
-    );
-    assert!(
-        !calendar
-            .eligible_for(&n1, &[cap("nurse")], interval(39, 41))
-            .unwrap()
-    );
+    assert!(calendar
+        .eligible_for(&n1, &[cap("nurse")], interval(10, 20))
+        .unwrap());
+    assert!(!calendar
+        .eligible_for(&n1, &[cap("nurse")], interval(20, 21))
+        .unwrap());
+    assert!(calendar
+        .eligible_for(&n1, &[cap("nurse")], interval(30, 40))
+        .unwrap());
+    assert!(!calendar
+        .eligible_for(&n1, &[cap("nurse")], interval(39, 41))
+        .unwrap());
     assert_eq!(calendar.assignments().count(), 0);
 }
 
@@ -120,16 +112,12 @@ fn on_call_response_latency_is_applied_from_each_window_start() {
         vec![],
     )]);
     let staff = StaffUnitId::new("oncall").unwrap();
-    assert!(
-        !calendar
-            .eligible_for(&staff, &[cap("nurse")], interval(14, 20))
-            .unwrap()
-    );
-    assert!(
-        calendar
-            .eligible_for(&staff, &[cap("nurse")], interval(15, 20))
-            .unwrap()
-    );
+    assert!(!calendar
+        .eligible_for(&staff, &[cap("nurse")], interval(14, 20))
+        .unwrap());
+    assert!(calendar
+        .eligible_for(&staff, &[cap("nurse")], interval(15, 20))
+        .unwrap());
     calendar
         .claim(
             AssignmentId::new("late-call").unwrap(),

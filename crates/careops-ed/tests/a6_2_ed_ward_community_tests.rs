@@ -297,7 +297,7 @@ fn deterministic_ed_ward_community_flow_preserves_transfer_and_censoring_contrac
     );
     let expired = compute_endpoints(
         &expired_pathways,
-        &[expired_patient.clone()],
+        std::slice::from_ref(&expired_patient),
         &expired_intents,
         &[BedOffer {
             offer_id: "expired-ward-offer".into(),

@@ -28,14 +28,28 @@ pub struct JurisdictionProfile {
 impl JurisdictionProfile {
     /// Load a jurisdiction profile from a JSON file.
     pub fn load_from_file(path: impl AsRef<Path>) -> Result<Self, String> {
-        let content = fs::read_to_string(path.as_ref())
-            .map_err(|e| format!("Failed to read jurisdiction profile {}: {}", path.as_ref().display(), e))?;
-        serde_json::from_str(&content)
-            .map_err(|e| format!("Failed to parse jurisdiction profile JSON {}: {}", path.as_ref().display(), e))
+        let content = fs::read_to_string(path.as_ref()).map_err(|e| {
+            format!(
+                "Failed to read jurisdiction profile {}: {}",
+                path.as_ref().display(),
+                e
+            )
+        })?;
+        serde_json::from_str(&content).map_err(|e| {
+            format!(
+                "Failed to parse jurisdiction profile JSON {}: {}",
+                path.as_ref().display(),
+                e
+            )
+        })
     }
 
     /// Retrieve priority record for a given setting and code.
-    pub fn get_priority(&self, setting: &DomainPriorityCategory, code: &str) -> Option<&PriorityRecord> {
+    pub fn get_priority(
+        &self,
+        setting: &DomainPriorityCategory,
+        code: &str,
+    ) -> Option<&PriorityRecord> {
         self.priority_schemes
             .get(setting)?
             .iter()
@@ -62,10 +76,20 @@ pub struct SiteProfile {
 impl SiteProfile {
     /// Load a site profile from a JSON file.
     pub fn load_from_file(path: impl AsRef<Path>) -> Result<Self, String> {
-        let content = fs::read_to_string(path.as_ref())
-            .map_err(|e| format!("Failed to read site profile {}: {}", path.as_ref().display(), e))?;
-        serde_json::from_str(&content)
-            .map_err(|e| format!("Failed to parse site profile JSON {}: {}", path.as_ref().display(), e))
+        let content = fs::read_to_string(path.as_ref()).map_err(|e| {
+            format!(
+                "Failed to read site profile {}: {}",
+                path.as_ref().display(),
+                e
+            )
+        })?;
+        serde_json::from_str(&content).map_err(|e| {
+            format!(
+                "Failed to parse site profile JSON {}: {}",
+                path.as_ref().display(),
+                e
+            )
+        })
     }
 }
 
@@ -79,8 +103,22 @@ mod tests {
         schemes.insert(
             DomainPriorityCategory::Emergency,
             vec![
-                PriorityRecord::new("ATS1", DomainPriorityCategory::Emergency, "Resuscitation", 5, 0, 10.0),
-                PriorityRecord::new("ATS2", DomainPriorityCategory::Emergency, "Emergency", 4, 600, 5.0),
+                PriorityRecord::new(
+                    "ATS1",
+                    DomainPriorityCategory::Emergency,
+                    "Resuscitation",
+                    5,
+                    0,
+                    10.0,
+                ),
+                PriorityRecord::new(
+                    "ATS2",
+                    DomainPriorityCategory::Emergency,
+                    "Emergency",
+                    4,
+                    600,
+                    5.0,
+                ),
             ],
         );
 

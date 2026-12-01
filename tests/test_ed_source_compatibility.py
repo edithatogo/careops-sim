@@ -735,6 +735,18 @@ class CurrentRuntimeSuccessorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'immutable current runtime'):
                 gate.verify_binding(ROOT, self.join)
 
+    def test_public_checkpoint_requires_recorded_source_ancestry_and_gitlink(self):
+        receipt = json.loads((ROOT / gate.GPU_RECEIPT).read_bytes())
+        verify = gate.verify_runtime_checkpoint
+        verify(ROOT, gate.GPU_SOURCE_COMMIT, gate.GPU_RUNTIME, receipt, gate.GPU_RECORDED_SOURCE)
+        with self.assertRaisesRegex(ValueError, 'source commitment'):
+            verify(ROOT, gate.GPU_SOURCE_COMMIT, gate.GPU_RUNTIME,
+                   {**receipt, 'source_tree': '0' * 40}, gate.GPU_RECORDED_SOURCE)
+        with self.assertRaisesRegex(ValueError, 'outside this history'):
+            verify(ROOT, '0' * 40, gate.GPU_RUNTIME, receipt, gate.GPU_RECORDED_SOURCE)
+        with self.assertRaisesRegex(ValueError, 'gitlink mismatch'):
+            verify(ROOT, gate.CURRENT_SOURCE_COMMIT, gate.GPU_RUNTIME, receipt, gate.GPU_RECORDED_SOURCE)
+
     def test_gpu_successor_rejects_changed_receipt_and_owner(self):
         gate.verify_binding(ROOT, self.join)
         original = Path.read_bytes

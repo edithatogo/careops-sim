@@ -10,10 +10,32 @@ use careops_core::pathway::{
 use std::collections::{HashMap, HashSet};
 
 pub mod delivery;
+pub mod engine;
+pub mod escalation;
+pub mod neonate;
+pub mod parameters;
+pub mod progression;
+mod room_occupancy;
 pub mod spaces;
+pub mod staffing;
 pub mod team;
 pub mod theatre;
+pub mod trajectory;
 pub mod transfers;
+
+pub use engine::{BirthingScenarioConfig, BirthingSimulationEngine, BirthingSimulationSummary};
+pub use escalation::{AcuteEscalationRecord, CAT1_DECISION_TO_DELIVERY_TARGET_TICKS};
+pub use neonate::NeonatePatient;
+pub use parameters::PerinatalParameters;
+pub use progression::{LaborInterventions, LaborStage, MaternalPatient, Parity};
+pub use room_occupancy::{BirthingSpaceTracker, RoomOccupancyStatus};
+pub use staffing::{BirthingStaffCoordinator, MidwifeAssignment};
+pub use trajectory::{
+    draw_hazard_threshold, effective_cause_rate, evaluate_observation, observed_state,
+    resolve_competing_window, run_bounded_trajectory, BoundedTrajectory, CompetingCandidate,
+    DrawOwner, EpisodeState, EventKind, HazardClock, PolicyDecision, PolicyObservation,
+    ProgressionError, TrajectoryStopReason, WindowOutcome,
+};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PatientState {

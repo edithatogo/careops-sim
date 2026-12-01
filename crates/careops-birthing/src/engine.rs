@@ -70,12 +70,33 @@ impl BirthingSimulationEngine {
             spaces.register_room(space.clone());
         }
 
-        let midwives = config.site.staffing_pools.get("midwife").copied().unwrap_or(8);
-        let obstetricians = config.site.staffing_pools.get("consultant_obstetrician").copied().unwrap_or(2);
-        let anaesthetists = config.site.staffing_pools.get("consultant_anaesthetist").copied().unwrap_or(2);
-        let pediatricians = config.site.staffing_pools.get("consultant_pediatrician").copied().unwrap_or(2);
+        let midwives = config
+            .site
+            .staffing_pools
+            .get("midwife")
+            .copied()
+            .unwrap_or(8);
+        let obstetricians = config
+            .site
+            .staffing_pools
+            .get("consultant_obstetrician")
+            .copied()
+            .unwrap_or(2);
+        let anaesthetists = config
+            .site
+            .staffing_pools
+            .get("consultant_anaesthetist")
+            .copied()
+            .unwrap_or(2);
+        let pediatricians = config
+            .site
+            .staffing_pools
+            .get("consultant_pediatrician")
+            .copied()
+            .unwrap_or(2);
 
-        let staff = BirthingStaffCoordinator::new(midwives, obstetricians, anaesthetists, pediatricians);
+        let staff =
+            BirthingStaffCoordinator::new(midwives, obstetricians, anaesthetists, pediatricians);
 
         Self {
             config,
@@ -127,8 +148,20 @@ impl BirthingSimulationEngine {
                 }
                 LaborStage::LatentOrInduction => {
                     let latent_duration = match mother.parity {
-                        Parity::Primiparous => self.config.parameters.stage_durations.primiparous.latent_phase_ticks,
-                        Parity::Multiparous => self.config.parameters.stage_durations.multiparous.latent_phase_ticks,
+                        Parity::Primiparous => {
+                            self.config
+                                .parameters
+                                .stage_durations
+                                .primiparous
+                                .latent_phase_ticks
+                        }
+                        Parity::Multiparous => {
+                            self.config
+                                .parameters
+                                .stage_durations
+                                .multiparous
+                                .latent_phase_ticks
+                        }
                     };
                     if elapsed_in_stage >= latent_duration {
                         mother.transition_to(LaborStage::ActiveFirstStage, self.current_tick);
@@ -137,17 +170,35 @@ impl BirthingSimulationEngine {
                 LaborStage::ActiveFirstStage => {
                     // Requires 1:1 midwife
                     if mother.allocated_midwife_id.is_none() {
-                        if let Some(midwife_id) = self.staff.allocate_active_labor_midwife(&mother.patient_id, self.current_tick) {
+                        if let Some(midwife_id) = self
+                            .staff
+                            .allocate_active_labor_midwife(&mother.patient_id, self.current_tick)
+                        {
                             mother.allocated_midwife_id = Some(midwife_id);
-                            if self.staff.active_one_to_one_count() > self.summary.peak_midwives_in_1to1_care {
-                                self.summary.peak_midwives_in_1to1_care = self.staff.active_one_to_one_count();
+                            if self.staff.active_one_to_one_count()
+                                > self.summary.peak_midwives_in_1to1_care
+                            {
+                                self.summary.peak_midwives_in_1to1_care =
+                                    self.staff.active_one_to_one_count();
                             }
                         }
                     }
 
                     let target_duration = match mother.parity {
-                        Parity::Primiparous => self.config.parameters.stage_durations.primiparous.active_first_stage_ticks,
-                        Parity::Multiparous => self.config.parameters.stage_durations.multiparous.active_first_stage_ticks,
+                        Parity::Primiparous => {
+                            self.config
+                                .parameters
+                                .stage_durations
+                                .primiparous
+                                .active_first_stage_ticks
+                        }
+                        Parity::Multiparous => {
+                            self.config
+                                .parameters
+                                .stage_durations
+                                .multiparous
+                                .active_first_stage_ticks
+                        }
                     };
 
                     if elapsed_in_stage >= target_duration {
@@ -156,8 +207,20 @@ impl BirthingSimulationEngine {
                 }
                 LaborStage::SecondStageDelivery => {
                     let target_duration = match mother.parity {
-                        Parity::Primiparous => self.config.parameters.stage_durations.primiparous.second_stage_pushing_ticks,
-                        Parity::Multiparous => self.config.parameters.stage_durations.multiparous.second_stage_pushing_ticks,
+                        Parity::Primiparous => {
+                            self.config
+                                .parameters
+                                .stage_durations
+                                .primiparous
+                                .second_stage_pushing_ticks
+                        }
+                        Parity::Multiparous => {
+                            self.config
+                                .parameters
+                                .stage_durations
+                                .multiparous
+                                .second_stage_pushing_ticks
+                        }
                     };
 
                     if elapsed_in_stage >= target_duration {
@@ -183,8 +246,20 @@ impl BirthingSimulationEngine {
                 }
                 LaborStage::ThirdStageRecovery => {
                     let target_duration = match mother.parity {
-                        Parity::Primiparous => self.config.parameters.stage_durations.primiparous.third_stage_placenta_ticks,
-                        Parity::Multiparous => self.config.parameters.stage_durations.multiparous.third_stage_placenta_ticks,
+                        Parity::Primiparous => {
+                            self.config
+                                .parameters
+                                .stage_durations
+                                .primiparous
+                                .third_stage_placenta_ticks
+                        }
+                        Parity::Multiparous => {
+                            self.config
+                                .parameters
+                                .stage_durations
+                                .multiparous
+                                .third_stage_placenta_ticks
+                        }
                     };
 
                     if elapsed_in_stage >= target_duration {
@@ -209,7 +284,10 @@ impl BirthingSimulationEngine {
                                 if let Some(space_id) = &mother.allocated_space_id {
                                     self.spaces.vacate_room(space_id, self.current_tick);
                                 }
-                                mother.transition_to(LaborStage::DischargedOrTransferred, self.current_tick);
+                                mother.transition_to(
+                                    LaborStage::DischargedOrTransferred,
+                                    self.current_tick,
+                                );
                                 self.summary.total_postnatal_transfers += 1;
                                 completed_indices.push(i);
                             }
@@ -230,7 +308,9 @@ impl BirthingSimulationEngine {
 
         // Remove completed mothers in reverse order
         for idx in completed_indices.into_iter().rev() {
-            if idx < self.active_mothers.len() && self.active_mothers[idx].current_stage == LaborStage::DischargedOrTransferred {
+            if idx < self.active_mothers.len()
+                && self.active_mothers[idx].current_stage == LaborStage::DischargedOrTransferred
+            {
                 self.active_mothers.remove(idx);
             }
         }
@@ -252,7 +332,10 @@ impl BirthingSimulationEngine {
 
     /// Trigger an acute Category 1 Emergency Caesarean escalation.
     pub fn trigger_cat1_escalation(&mut self, patient_id: &str) -> Option<&AcuteEscalationRecord> {
-        let mother = self.active_mothers.iter_mut().find(|m| m.patient_id == patient_id)?;
+        let mother = self
+            .active_mothers
+            .iter_mut()
+            .find(|m| m.patient_id == patient_id)?;
         mother.interventions.acute_cs_cat1_escalated = true;
         mother.transition_to(LaborStage::AcuteOperativeDelivery, self.current_tick);
 
@@ -268,7 +351,9 @@ impl BirthingSimulationEngine {
             clinical_summary: "Crash Category 1 Emergency Caesarean".into(),
         };
 
-        if let EgressOutcome::Accepted { arrival_tick } = self.theatre_sink.admit(&handover, self.current_tick) {
+        if let EgressOutcome::Accepted { arrival_tick } =
+            self.theatre_sink.admit(&handover, self.current_tick)
+        {
             rec.arrival_in_theatre_tick = Some(arrival_tick);
             rec.complete_delivery(arrival_tick + 900); // 15 min incision to delivery
             if rec.breached {

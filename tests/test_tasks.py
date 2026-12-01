@@ -408,13 +408,15 @@ class ExplicitDependencyTests(unittest.TestCase):
                         destination = root/evidence
                         destination.parent.mkdir(parents=True, exist_ok=True)
                         destination.write_bytes((tasks.ROOT/evidence).read_bytes())
-            path = root/'conductor/tracks/empirical_calibration_20260925/metadata.json'
+            task = next(t for t in tasks.derive(root)['tasks'] if t['id'] == 'C2.3')
+            path = (root / task['source']['path']).with_name('metadata.json')
             baseline = json.loads(path.read_text())
             for override in ({'C9.9':['C2.0']}, {'C2.3':['C9.9']}, {'C2.3':['C2.1']}, {'C2.3':'C2.0'}):
                 meta = copy.deepcopy(baseline)
                 meta['task_dependency_overrides'].update(override)
                 path.write_text(json.dumps(meta))
-                with self.assertRaises(ValueError): tasks.derive(root)
+                with self.subTest(override=override), self.assertRaises(ValueError):
+                    tasks.derive(root)
 
     def test_malformed_override_containers_fail_deliberately(self):
         with tempfile.TemporaryDirectory() as folder:

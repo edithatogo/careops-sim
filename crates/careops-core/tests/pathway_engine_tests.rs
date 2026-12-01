@@ -69,9 +69,14 @@ fn test_dynamic_pathway_execution_and_branching() {
 
     // Verify stage navigation
     let triage = graph.get_stage(&StageId("stage_triage".into())).unwrap();
-    assert_eq!(triage.transition, TransitionRule::Next("stage_assessment".into()));
+    assert_eq!(
+        triage.transition,
+        TransitionRule::Next("stage_assessment".into())
+    );
 
-    let assessment = graph.get_stage(&StageId("stage_assessment".into())).unwrap();
+    let assessment = graph
+        .get_stage(&StageId("stage_assessment".into()))
+        .unwrap();
     match &assessment.transition {
         TransitionRule::Branch(branches) => {
             assert_eq!(branches.len(), 2);

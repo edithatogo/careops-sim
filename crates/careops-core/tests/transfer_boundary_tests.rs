@@ -1,5 +1,5 @@
-use careops_core::boundary::{BoundaryError, BoundaryScenario, simulate_ward_community_boundary};
-use careops_core::transfer::{TransferLocation, TransferState};
+use careops_core::boundary::{simulate_ward_community_boundary, BoundaryError, BoundaryScenario};
+use careops_core::registry::transfer::{TransferLocation, TransferState};
 
 fn scenario(
     operation_id: &str,

@@ -1,4 +1,4 @@
-use careops_ed::{PatientStatus, parse_scenario_json, run_scenario};
+use careops_ed::{parse_scenario_json, run_scenario, PatientStatus};
 
 #[test]
 fn v1_identity_adapter_fixtures_keep_their_legacy_patient_ids_in_run_results() {

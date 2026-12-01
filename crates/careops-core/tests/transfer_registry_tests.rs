@@ -1,6 +1,6 @@
-use careops_core::transfer::{
-    ApplyOutcome, TRANSFER_ENVELOPE_VERSION, TransferBook, TransferEnvelope, TransferError,
-    TransferEvent, TransferLocation, TransferState,
+use careops_core::registry::transfer::{
+    ApplyOutcome, TransferBook, TransferEnvelope, TransferError, TransferEvent, TransferLocation,
+    TransferState, TRANSFER_ENVELOPE_VERSION,
 };
 
 fn envelope(

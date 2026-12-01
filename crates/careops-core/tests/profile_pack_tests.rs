@@ -39,6 +39,7 @@ fn test_load_real_site_profiles() {
     assert!(!site.egress_destinations.is_empty());
 
     let regional_path = root.join("generic_regional_hospital_v1.json");
-    let regional_site = SiteProfile::load_from_file(&regional_path).expect("load generic_regional_hospital_v1.json");
+    let regional_site = SiteProfile::load_from_file(&regional_path)
+        .expect("load generic_regional_hospital_v1.json");
     assert_eq!(regional_site.site_id, "generic_regional_hospital");
 }

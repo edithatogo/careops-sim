@@ -7,7 +7,8 @@ use std::path::PathBuf;
 fn load_test_config(seed: u64, horizon_ticks: u64) -> BirthingScenarioConfig {
     let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let site_path = manifest_dir.join("../../profiles/sites/cairns_hospital_v1.json");
-    let params_path = manifest_dir.join("../../model-inputs/birthing/parameters/aus_perinatal_baseline_v1.json");
+    let params_path =
+        manifest_dir.join("../../model-inputs/birthing/parameters/aus_perinatal_baseline_v1.json");
 
     let site = SiteProfile::load_from_file(site_path).expect("load site profile");
     let parameters = PerinatalParameters::load_from_file(params_path).expect("load parameters");
@@ -35,7 +36,10 @@ fn test_birthing_suite_nominal_execution_and_neonate_spawning() {
     assert_eq!(summary.total_maternal_admissions, 2);
     // Multiparous mother delivers within 24 hours (10.8h first stage + 40m second stage + 20m third stage = ~12h)
     assert!(summary.total_births_delivered >= 1);
-    assert_eq!(summary.total_births_delivered, summary.total_neonates_spawned);
+    assert_eq!(
+        summary.total_births_delivered,
+        summary.total_neonates_spawned
+    );
 
     // Verify neonate records
     let births = engine.birth_records();
@@ -55,7 +59,9 @@ fn test_acute_cat1_caesarean_escalation_protocol() {
     engine.step(900);
 
     // Acute fetal distress triggers Category 1 Emergency Caesarean
-    let escalation = engine.trigger_cat1_escalation("mother_distress").expect("trigger cat1");
+    let escalation = engine
+        .trigger_cat1_escalation("mother_distress")
+        .expect("trigger cat1");
     assert_eq!(escalation.patient_id, "mother_distress");
     assert_eq!(escalation.target_window_ticks, 1800);
     assert!(escalation.delivery_tick.is_some());

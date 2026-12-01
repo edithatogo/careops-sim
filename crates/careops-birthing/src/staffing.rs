@@ -23,7 +23,12 @@ pub struct BirthingStaffCoordinator {
 }
 
 impl BirthingStaffCoordinator {
-    pub fn new(total_midwives: u32, obstetricians: u32, anaesthetists: u32, pediatricians: u32) -> Self {
+    pub fn new(
+        total_midwives: u32,
+        obstetricians: u32,
+        anaesthetists: u32,
+        pediatricians: u32,
+    ) -> Self {
         let mut pool = StaffRosterPool::new();
         pool.set_capacity("midwife", total_midwives);
         pool.set_capacity("obstetrician", obstetricians);
@@ -38,14 +43,22 @@ impl BirthingStaffCoordinator {
     }
 
     /// Try to allocate dedicated 1:1 midwife for active labor.
-    pub fn allocate_active_labor_midwife(&mut self, patient_id: &str, current_tick: u64) -> Option<String> {
+    pub fn allocate_active_labor_midwife(
+        &mut self,
+        patient_id: &str,
+        current_tick: u64,
+    ) -> Option<String> {
         let midwife_role = TeamRole("midwife".into());
         if self.pool.available(&midwife_role) > 0 {
-            let spec = ProcedureSpec::new("one_to_one_care", "1:1 Active Labor Midwife", 0, vec![
-                StaffRequirement::new("midwife", 1),
-            ]);
+            let spec = ProcedureSpec::new(
+                "one_to_one_care",
+                "1:1 Active Labor Midwife",
+                0,
+                vec![StaffRequirement::new("midwife", 1)],
+            );
             if self.pool.allocate_procedure(&spec) {
-                let midwife_id = format!("midwife_{}", self.active_one_to_one_assignments.len() + 1);
+                let midwife_id =
+                    format!("midwife_{}", self.active_one_to_one_assignments.len() + 1);
                 self.active_one_to_one_assignments.push(MidwifeAssignment {
                     midwife_id: midwife_id.clone(),
                     patient_id: patient_id.to_string(),
@@ -59,11 +72,18 @@ impl BirthingStaffCoordinator {
 
     /// Release 1:1 midwife upon completion of active labor or transfer.
     pub fn release_active_labor_midwife(&mut self, patient_id: &str) -> bool {
-        if let Some(pos) = self.active_one_to_one_assignments.iter().position(|a| a.patient_id == patient_id) {
+        if let Some(pos) = self
+            .active_one_to_one_assignments
+            .iter()
+            .position(|a| a.patient_id == patient_id)
+        {
             self.active_one_to_one_assignments.remove(pos);
-            let spec = ProcedureSpec::new("one_to_one_care", "1:1 Active Labor Midwife", 0, vec![
-                StaffRequirement::new("midwife", 1),
-            ]);
+            let spec = ProcedureSpec::new(
+                "one_to_one_care",
+                "1:1 Active Labor Midwife",
+                0,
+                vec![StaffRequirement::new("midwife", 1)],
+            );
             self.pool.release_procedure(&spec);
             true
         } else {
@@ -97,17 +117,23 @@ mod tests {
         assert_eq!(coordinator.available_midwives(), 2);
 
         // Assign midwife to mother 1
-        let _m1 = coordinator.allocate_active_labor_midwife("mother_01", 100).expect("assign m1");
+        let _m1 = coordinator
+            .allocate_active_labor_midwife("mother_01", 100)
+            .expect("assign m1");
         assert_eq!(coordinator.available_midwives(), 1);
         assert_eq!(coordinator.active_one_to_one_count(), 1);
 
         // Assign midwife to mother 2
-        let _m2 = coordinator.allocate_active_labor_midwife("mother_02", 200).expect("assign m2");
+        let _m2 = coordinator
+            .allocate_active_labor_midwife("mother_02", 200)
+            .expect("assign m2");
         assert_eq!(coordinator.available_midwives(), 0);
         assert_eq!(coordinator.active_one_to_one_count(), 2);
 
         // Mother 3 cannot get a dedicated midwife because pool is exhausted
-        assert!(coordinator.allocate_active_labor_midwife("mother_03", 300).is_none());
+        assert!(coordinator
+            .allocate_active_labor_midwife("mother_03", 300)
+            .is_none());
 
         // Release mother 1
         assert!(coordinator.release_active_labor_midwife("mother_01"));
@@ -115,6 +141,8 @@ mod tests {
         assert_eq!(coordinator.active_one_to_one_count(), 1);
 
         // Mother 3 can now receive a midwife
-        assert!(coordinator.allocate_active_labor_midwife("mother_03", 400).is_some());
+        assert!(coordinator
+            .allocate_active_labor_midwife("mother_03", 400)
+            .is_some());
     }
 }

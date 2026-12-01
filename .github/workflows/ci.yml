@@ -352,6 +352,10 @@ jobs:
           python-version: '3.15.1'
       - name: Verify repository-local Python 3.15.1
         run: python tools/python_runtime.py --github
+      - name: Make the historical ED evidence available
+        env:
+          ED_HISTORY: c62d53a21d158d459f4997869ca1058719384c64
+        run: git cat-file -e "$ED_HISTORY^{commit}" || git fetch --no-recurse-submodules --no-tags origin "$ED_HISTORY"
       - name: Check Conductor context and exact Kairos contract
         run: |
           "$CAREOPS_PYTHON" tools/check_kairos_pin.py

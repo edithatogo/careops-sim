@@ -49,7 +49,7 @@ fn batch_config(batch_id: &str, workers: usize, checkpoint_interval: Option<usiz
     BatchConfig {
         batch_id: batch_id.into(),
         scenario_id: "nominal-mvp-a6-3".into(),
-        base_seed: 0xA6_03_2026,
+        base_seed: 0xA603_2026,
         replications: 4,
         num_workers: workers,
         horizon_override: Some(200),
@@ -172,7 +172,7 @@ fn ed_replications_conserve_work_and_recover_identically_across_workers() {
         None,
     )
     .unwrap();
-    let expected_batch_seeds = allocate_replication_seeds(0xA6_03_2026, 4);
+    let expected_batch_seeds = allocate_replication_seeds(0xA603_2026, 4);
 
     for result in [&one_worker, &two_workers, &four_workers] {
         assert_eq!(result.replications.len(), 4);

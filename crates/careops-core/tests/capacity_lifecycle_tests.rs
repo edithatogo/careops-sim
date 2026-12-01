@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use careops_core::capacity::{
+use careops_core::registry::capacity::{
     CalendarErrorKind, Capability, CapacityCalendar, CapacityResource, CapacitySnapshot,
     CapacityWindow, ExplicitOffsetInstant, ResourceId, ResourceState, ScheduledAvailability,
     StaffPool, StaffPoolId,

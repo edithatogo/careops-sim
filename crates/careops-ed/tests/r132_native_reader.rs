@@ -54,11 +54,30 @@ fn same_tables(left: &NativeDataset, right: &NativeDataset) {
     }
 }
 
+fn saved_pre_fix_parquet() -> tempfile::TempDir {
+    let fixture =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/native-v2-pre-fix");
+    let csv = read_native_dataset(&fixture.join("csv")).unwrap();
+    let root = tempfile::tempdir().unwrap();
+    convert_native_dataset(
+        &csv,
+        root.path(),
+        NativeFormat::Parquet,
+        ExportLimits::default(),
+    )
+    .unwrap();
+    // The original manifest binds every Parquet part's name, size and SHA-256.
+    assert_eq!(
+        std::fs::read(root.path().join("manifest.json")).unwrap(),
+        include_bytes!("fixtures/native-v2-pre-fix/manifest.json").as_slice()
+    );
+    root
+}
+
 #[test]
 fn pre_fix_parquet_preserves_provenance_when_converted_to_ipc() {
-    let root =
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/native-v2-pre-fix");
-    let dataset = read_native_dataset(&root).unwrap();
+    let root = saved_pre_fix_parquet();
+    let dataset = read_native_dataset(root.path()).unwrap();
     assert_eq!(dataset.manifest().runtime_revision, LEGACY_RUNTIME_REVISION);
     assert_eq!(dataset.patients().height(), 5);
     assert_eq!(dataset.replications().height(), 1);
@@ -91,17 +110,7 @@ fn pre_fix_parquet_preserves_provenance_when_converted_to_ipc() {
 
 #[test]
 fn pre_fix_native_output_rejects_unknown_or_relabelled_runtime() {
-    let fixture =
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/native-v2-pre-fix");
-    let root = tempfile::tempdir().unwrap();
-    for name in [
-        "manifest.json",
-        "patients-00000.parquet",
-        "replications-00000.parquet",
-        "metrics-00000.parquet",
-    ] {
-        std::fs::copy(fixture.join(name), root.path().join(name)).unwrap();
-    }
+    let root = saved_pre_fix_parquet();
     let path = root.path().join("manifest.json");
     let mut manifest: NativeManifest =
         serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
