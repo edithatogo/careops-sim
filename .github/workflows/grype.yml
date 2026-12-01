@@ -42,12 +42,18 @@ jobs:
         with:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
+      - name: Select the qualified inventory runtime
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.15.1'
+      - name: Verify repository-local Python 3.15.1
+        run: python tools/python_runtime.py --github
       - name: Record the exact source being scanned
         id: source
         shell: bash
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Generate full Cargo.lock resolution inventory
-        uses: edithatogo/repository-standards/.github/actions/cargo-lock-sbom@bc76f1fbe0fa87a1371eadc06b08f54b48c623f7
+        uses: edithatogo/repository-standards/.github/actions/cargo-lock-sbom@255b6da927354332ffc0af81993928d4f5400c37
         with:
           lockfile: Cargo.lock
           output: .grype/careops-sim.dependencies.cdx.json
