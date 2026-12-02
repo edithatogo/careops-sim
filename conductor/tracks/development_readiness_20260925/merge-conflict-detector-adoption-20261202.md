@@ -1,16 +1,18 @@
-# Central merge-conflict detector: bounded adoption draft
+# Central merge-conflict detector: scoped adoption
 
 ## Scope and source
 
-This local draft starts from CareOps main
-`b858a6fe70f3f1e69e14357242c8794470cb7ee1`. It adds only
-`.github/workflows/merge-conflict-reconcile.yml` and this note. The caller is the
-exact output of repository-standards `scripts/merge_conflict_enroll.py` for the
-`main` default branch.
+This adoption starts from CareOps main
+`b858a6fe70f3f1e69e14357242c8794470cb7ee1`. It adds
+`.github/workflows/merge-conflict-reconcile.yml` and this note, and records exactly
+those two paths in the existing security inventory. The parsed caller matches
+repository-standards `scripts/merge_conflict_enroll.py` for the `main` default
+branch. Its only repository-specific rendering change is an explanatory comment
+for the existing read-only PR permission.
 
 Both the reusable-workflow reference and `standards_revision` pin central
-candidate `aeacff32cb94f989d5bd8a6b71ae4721b1fbaac1`. Its source increment is
-`ffee77c33b18f5fd728e0ce6c7f1c56ae244816c`; acceptance is pending in
+candidate `815472862ddc38564816363f1d7d98a9a83306dd`. Its source increment is
+`521a9fdce31ffec7995f66caf545c18e4e472024`; acceptance is pending in
 [repository-standards PR #270](https://github.com/edithatogo/repository-standards/pull/270).
 This consumer must not merge until that exact central implementation is accepted
 and its own required checks are assessed. This draft does not claim a CareOps
@@ -160,14 +162,69 @@ runtime, fixtures and submodule identities support the existing 71-test receipt;
 no unchanged native gate was rerun or reclassified. Final central and consumer
 hosted acceptance, then observed event delivery, remain required.
 
-Actionlint and zizmor executables are unavailable locally; those checks remain
-unverified here. No unrelated native build or full scientific suite was run.
+Actionlint and Zizmor were unavailable during the initial preparation. The P8
+correction below supplies their exact pinned tools and executes both checks.
+No unrelated native build or full scientific suite was run.
 The new workflow path selects the existing CI policy's broader hosted lanes;
 this local scope does not waive those checks. Existing tests, source workflows,
 toolchain selectors, dependency locks and acceptance thresholds are unchanged.
 
+## PR #222 CI correction and shared inventory coordination
+
+The correction starts from the actual published PR head
+`c6c7bf9e97640775d41eae6f5097867a6c126927`, whose tree is
+`155bcdecc1ce8996b443ea49d4036ede751f7731`. It updates both central pins to the
+P8 candidate in this note's scope section. Central acceptance is still pending;
+this local repair does not promote an unqualified implementation.
+
+Fresh changed-file inspection covered all 17 open CareOps PRs. Only #222 owns the
+new caller and adoption note. The inventory file is also changed in #217 and the
+frozen #203, #202, #201, #200, #198, #197 and #191 branches. Root, the integration
+coordinator, assigned this worker only an additive inventory maintenance delta
+for the two #222 paths against the current main/PR inventory. Every existing
+entry is preserved; those other branches and their own additions retain their
+owners and acceptance requirements. The fresh advisory claim covers exactly the
+caller, this note and `.careops-security/inventory.json`; no active conflicting
+claim was present. This local check does not prove absence of unrelated sessions.
+A later main-inventory change requires rebuilding this union before publication.
+
+The inventory contains 3,014 unique sorted paths, up from 3,012. Its only added
+entries are the caller and this note; no entry is removed. The inventory remains
+a tracked-path continuity baseline, not content/privacy approval. The scanner,
+security policy and reviewed-artifact approvals are unchanged.
+
+The exact local privacy command reproduced both hosted `inventory-mismatch`
+findings before the update and reported zero afterwards:
+
+```sh
+.venv/bin/python -I .careops-security/check.py --base b858a6fe70f3f1e69e14357242c8794470cb7ee1
+```
+
+The pinned Zizmor 1.31.1 command likewise reproduced the caller's
+`undocumented-permissions` finding with exit 12 before the change and passed with
+exit 0 afterwards. An inline explanation states that `pull-requests: read` is
+for PR metadata and head/base reconciliation. It adds no suppression and grants
+no additional permission. The full workflows directory was checked:
+
+```sh
+zizmor --offline --persona pedantic --format plain .github/workflows
+actionlint
+.venv/bin/python -I -m unittest discover -s .careops-security -p test_check.py -v
+```
+
+Actionlint 1.7.12 passed, and all 13 existing privacy regression tests passed with
+no skips. The external Zizmor installation used the unchanged hash-locked
+CareOps requirement. The Actionlint release archive matched the existing shared
+workflow checksum. These tools live outside the repository environment; no
+repository dependency declaration or lock changed. Parsed YAML equality with
+the exact remote P8 renderer passed under CareOps CPython 3.15.1 using the
+existing central PyYAML 6.0.3 tooling. Both matching pins, the single reusable job,
+read-only permissions and the two existing narrow trigger annotations remain.
+Original failing and passing logs are retained with the local handoff. Fresh
+hosted central/consumer checks and receiving-main event evidence remain required.
+
 Before operational adoption, review the final qualified pin in both fields and
-the exact two-file diff, observe receiving-main execution, and retain the
+the exact three-file diff with its two-entry inventory delta, observe receiving-main execution, and retain the
 original bounded artifact with caller/central source, run, attempt and event
 identities. Candidate evidence must bind the repository, PR, exact head and live
 base while independent verification and write authority remain false. Configured
