@@ -14,11 +14,8 @@ A configurable clinical policy remains a domain policy.
 
 Reuse existing Kairos owners: 01/03/59/64 for entity/resource contracts,
 21/22/66 for experiments and observation mathematics, 04/62 for interoperable
-outputs and 25 for compatibility. Parallel readback found Tracks 67–69 registered in local Kairos commit
-`0157d0cb60932b3cda86761954e1d0d9efebd55c`: linked entities (67),
-boundary channels (68), competing risks (69). Reuse these pending owners with
-01/03/59/64/21 review; registration is not delivered runtime. Resolve exact
-source and owner status at dispatch.
+outputs and 25 for compatibility. Earlier roadmap references to Tracks 67–69
+were prospective, not verified registered dependencies; resolve IDs at dispatch.
 Require a neutral fixture and two concrete consumers before extraction. Preserve
 the ED adapter while extracting small contracts; a universal workflow framework
 is not a prerequisite.

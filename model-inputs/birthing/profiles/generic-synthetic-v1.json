@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "profile_id": "careops.birthing.generic-synthetic",
+  "profile_version": "1.0.0",
+  "profile_kind": "synthetic_software_verification_fixture",
+  "created_on": "2026-10-25",
+  "applicability": {
+    "jurisdiction": null,
+    "site": null,
+    "population_scope": "software verification only; not representative of any real population or facility"
+  },
+  "population": {
+    "episodes_per_replication": {
+      "value": 12,
+      "unit": "birthing episodes per replication",
+      "evidence_class": "synthetic_fixture",
+      "source_or_derivation": "Chosen solely to exercise bounded software paths in B0.2; not estimated from perinatal data.",
+      "applicability": "fixture only"
+    },
+    "composition_distributions": {
+      "status": "unknown",
+      "values": null,
+      "unit": "not established; define an attribute-specific unit and denominator before use",
+      "meaning": "composition of a selected target population; no population attributes or strata are configured",
+      "source_or_derivation": "B0.1 found public aggregate collections and summaries with differing populations/units but no selected cohort or qualified person-level distribution suitable for this generic profile.",
+      "applicability": "no target population selected"
+    }
+  },
+  "route_quotas": {
+    "values": {
+      "vaginal": 8,
+      "operative": 4
+    },
+    "unit": "birthing episodes per replication, allocated to software branches",
+    "evidence_class": "synthetic_fixture",
+    "source_or_derivation": "Deterministic branch-coverage quotas; not a route mix estimate, frequency, parity effect, or clinical recommendation.",
+    "applicability": "fixture only"
+  },
+  "staffing": {
+    "role_counts": {
+      "values": {
+        "midwife": 4,
+        "obstetrician": 2,
+        "anaesthetist": 1,
+        "neonatal_clinician": 1
+      },
+      "unit": "synthetic role instances available to one fixture replication",
+      "evidence_class": "synthetic_fixture",
+      "source_or_derivation": "Arbitrary finite resource counts selected for software contention and capability checks; not a ratio, roster, safe-staffing level, or service recommendation.",
+      "applicability": "fixture only"
+    },
+    "breaks_handover_call_in_and_shared_team_rules": {
+      "value": null,
+      "unit": null,
+      "evidence_class": "unknown",
+      "source_or_derivation": "Not established by B0.1 aggregate evidence or a selected site roster.",
+      "applicability": "not configured"
+    }
+  },
+  "pathway_eligibility": {
+    "software_paths_enabled": {
+      "values": [
+        "vaginal",
+        "operative"
+      ],
+      "unit": "software branch identifiers",
+      "evidence_class": "synthetic_fixture",
+      "source_or_derivation": "Enables both code paths for contract coverage; does not encode patient eligibility.",
+      "applicability": "fixture only"
+    },
+    "clinical_criteria": null,
+    "clinical_criteria_status": "unknown_not_modeled",
+    "clinical_criteria_unit": null,
+    "source_or_derivation": "No jurisdiction/site guideline has been selected and no patient-level eligibility source was qualified.",
+    "applicability": "not configured"
+  },
+  "policy_targets": {
+    "status": "not_selected",
+    "jurisdiction": null,
+    "site": null,
+    "targets": [],
+    "reason": "No jurisdiction or site was selected. The generic fixture has no applicable clinical or service policy target; no locality is inferred from the machine timezone.",
+    "required_provenance_before_future_use": [
+      "issuing authority",
+      "exact policy/guideline title and edition",
+      "section/table",
+      "effective date",
+      "review/access date",
+      "clock start/stop/pause/reassessment semantics",
+      "unit",
+      "jurisdiction/site applicability"
+    ]
+  },
+  "event_time_inputs": {
+    "status": "unknown",
+    "unit": "minutes when eventually specified",
+    "hazards": null,
+    "duration_distributions": null,
+    "staffing_delay_distributions": null,
+    "intervention_and_deterioration_correlations": null,
+    "source_or_derivation": "B0.1 found no publicly qualified longitudinal event-time source; aggregate counts, proportions, and policy targets are not individual hazards or duration distributions.",
+    "applicability": "not configured"
+  },
+  "provenance": {
+    "profile_authority": "CareOps Sim B0.2 synthetic software fixture",
+    "source_inventory": "conductor/evidence/b0.1-primary-perinatal-evidence-20261025/README.md",
+    "source_inventory_sha256": "b44b8130248369b8adb772d5ebda5044acd4fed63414faa0507df37bf052331c",
+    "empirical_calibration": "none",
+    "clinical_or_operational_approval": "none"
+  },
+  "limitations": {
+    "uncertainty": "All numeric values are invented fixture allocations for software verification.",
+    "unresolved_correlations": [
+      "progression with intervention",
+      "progression with deterioration",
+      "route with eligibility",
+      "staffing with service delay"
+    ],
+    "identifiability": "No person-level longitudinal records, event risk sets, censoring histories, or site rosters were accessed.",
+    "prohibited_interpretations": [
+      "population prevalence or route frequency",
+      "clinical eligibility",
+      "safe staffing recommendation",
+      "patient-level prediction",
+      "jurisdictional target",
+      "empirically calibrated hazard or duration"
+    ]
+  }
+}

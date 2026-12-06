@@ -1,0 +1,43 @@
+test_actionable_report_generation_on_detected_drift (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_actionable_report_generation_on_detected_drift)
+Injects synthetic drift, asserts drift_detected is True, is_silent is False, and report is actionable. ... ok
+test_autonomous_publication_prevention (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_autonomous_publication_prevention)
+Tests that any attempt to execute publish or push actions raises AutonomousPublicationError. ... ok
+test_cli_interface_subcommands (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_cli_interface_subcommands)
+Tests CLI subcommands via subprocess: status, pause, resume, run. ... ok
+test_dependency_groups_clean_passes (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_dependency_groups_clean_passes) ... ok
+test_dependency_groups_detects_license_drift (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_dependency_groups_detects_license_drift) ... ok
+test_dependency_groups_detects_missing_forbid_unsafe (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_dependency_groups_detects_missing_forbid_unsafe) ... ok
+test_documentation_drift_clean_passes (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_documentation_drift_clean_passes) ... ok
+test_documentation_drift_detects_missing_schema (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_documentation_drift_detects_missing_schema) ... ok
+test_extended_tests_clean_passes (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_extended_tests_clean_passes) ... ok
+test_extended_tests_detects_missing_harness (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_extended_tests_detects_missing_harness) ... ok
+test_idempotency_guarantee (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_idempotency_guarantee)
+Runs maintenance scheduler twice consecutively; asserts identical status and zero corruption. ... ok
+test_no_change_silence_on_clean_repository (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_no_change_silence_on_clean_repository)
+Runs all 4 maintenance jobs on clean repository; asserts zero drift, silence, minimal noise. ... FAIL
+test_pause_and_resume_controls (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_pause_and_resume_controls)
+Tests pause, fail-closed while paused, and resume controls. ... ok
+test_retry_ceiling_and_bounded_failure (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_retry_ceiling_and_bounded_failure)
+Configures a failing job with max_retries = 3; asserts exactly 3 retries and RetryCeilingExceededError. ... ok
+test_timeout_enforcement (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_timeout_enforcement)
+Configures a job that sleeps longer than timeout; asserts JobTimeoutError and timeout status. ... ok
+test_version_freshness_clean_passes (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_version_freshness_clean_passes) ... ok
+test_version_freshness_detects_floating_ci_action_tag (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_version_freshness_detects_floating_ci_action_tag) ... ok
+test_version_freshness_detects_submodule_drift (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_version_freshness_detects_submodule_drift) ... ok
+test_version_freshness_detects_toolchain_drift (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_version_freshness_detects_toolchain_drift) ... ok
+test_version_freshness_refuses_floating_or_malformed_toolchain (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_version_freshness_refuses_floating_or_malformed_toolchain) ... ok
+
+======================================================================
+FAIL: test_no_change_silence_on_clean_repository (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_no_change_silence_on_clean_repository)
+Runs all 4 maintenance jobs on clean repository; asserts zero drift, silence, minimal noise.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_d51_maintenance_scheduler.py", line 143, in test_no_change_silence_on_clean_repository
+    self.assertIn(job_res.status, (JobStatus.SUCCESS, "success"))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <JobStatus.FAILED: 'failed'> not found in (<JobStatus.SUCCESS: 'success'>, 'success')
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.049s
+
+FAILED (failures=1)

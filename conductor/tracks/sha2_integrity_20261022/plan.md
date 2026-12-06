@@ -1,10 +1,10 @@
 # Plan: CareOps sha2
 
-All tasks pending.
+R50 in progress; R50.1 prerequisite and consumer inventory verified. No adoption decision or phase acceptance yet.
 
 ## R50 — Evidence and scope
 
-- [ ] R50.1 Verify upstream receipt and local prerequisites; inventory direct consumers and retained/deleted paths.
+- [x] R50.1 Verify upstream receipt and local prerequisites; inventory direct consumers and retained/deleted paths.
 - [ ] R50.2 Qualify exact version/features/licence/MSRV/security, independent baseline and cost budgets; record value decision.
 - [ ] R50.3 Conductor — review and verify phase (workflow.md); apply accepted fixes and record next-phase decision.
 

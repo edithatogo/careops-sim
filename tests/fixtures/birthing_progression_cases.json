@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "evidence_class": "synthetic_software_fixture",
+  "time_unit": "simulation_tick",
+  "numeric_interpretation": "test-only deterministic ordering values; not clinical durations, targets, rates, distributions, or recommendations",
+  "profile_dependency": "none; values are authored for these tests and are not read from the generic synthetic profile",
+  "event_kinds": [
+    "progression",
+    "intervention",
+    "deterioration"
+  ],
+  "cases": [
+    {
+      "case_id": "nominal_wait_progression_wins",
+      "labour_pattern": "nominal",
+      "service_state": "waiting",
+      "events": [
+        {
+          "event_id": 11,
+          "tick": 2,
+          "kind": "progression",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 12,
+          "tick": 4,
+          "kind": "intervention",
+          "draw_owner": "service"
+        },
+        {
+          "event_id": 13,
+          "tick": 6,
+          "kind": "deterioration",
+          "draw_owner": "progression"
+        }
+      ],
+      "horizon_tick": 10,
+      "expected_winner": 11,
+      "expected_stale_siblings": [
+        12,
+        13
+      ],
+      "expected_patient_effect": "progression_event_recorded",
+      "expected_service_state": "waiting",
+      "expected_censored": false
+    },
+    {
+      "case_id": "nominal_transit_intervention_wins",
+      "labour_pattern": "nominal",
+      "service_state": "transit",
+      "events": [
+        {
+          "event_id": 21,
+          "tick": 1,
+          "kind": "intervention",
+          "draw_owner": "service"
+        },
+        {
+          "event_id": 22,
+          "tick": 3,
+          "kind": "progression",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 23,
+          "tick": 5,
+          "kind": "deterioration",
+          "draw_owner": "progression"
+        }
+      ],
+      "horizon_tick": 9,
+      "expected_winner": 21,
+      "expected_stale_siblings": [
+        22,
+        23
+      ],
+      "expected_patient_effect": "intervention_event_recorded",
+      "expected_service_state": "transit",
+      "expected_censored": false
+    },
+    {
+      "case_id": "induction_wait_deterioration_wins",
+      "labour_pattern": "induction",
+      "service_state": "waiting",
+      "events": [
+        {
+          "event_id": 31,
+          "tick": 1,
+          "kind": "deterioration",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 32,
+          "tick": 4,
+          "kind": "intervention",
+          "draw_owner": "service"
+        },
+        {
+          "event_id": 33,
+          "tick": 6,
+          "kind": "progression",
+          "draw_owner": "progression"
+        }
+      ],
+      "horizon_tick": 10,
+      "expected_winner": 31,
+      "expected_stale_siblings": [
+        32,
+        33
+      ],
+      "expected_patient_effect": "deterioration_event_recorded",
+      "expected_service_state": "waiting",
+      "expected_censored": false
+    },
+    {
+      "case_id": "induction_transit_progression_wins",
+      "labour_pattern": "induction",
+      "service_state": "transit",
+      "events": [
+        {
+          "event_id": 41,
+          "tick": 2,
+          "kind": "progression",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 42,
+          "tick": 3,
+          "kind": "intervention",
+          "draw_owner": "service"
+        },
+        {
+          "event_id": 43,
+          "tick": 7,
+          "kind": "deterioration",
+          "draw_owner": "progression"
+        }
+      ],
+      "horizon_tick": 11,
+      "expected_winner": 41,
+      "expected_stale_siblings": [
+        42,
+        43
+      ],
+      "expected_patient_effect": "progression_event_recorded",
+      "expected_service_state": "transit",
+      "expected_censored": false
+    },
+    {
+      "case_id": "protracted_wait_intervention_wins",
+      "labour_pattern": "protracted",
+      "service_state": "waiting",
+      "events": [
+        {
+          "event_id": 51,
+          "tick": 2,
+          "kind": "intervention",
+          "draw_owner": "service"
+        },
+        {
+          "event_id": 52,
+          "tick": 3,
+          "kind": "deterioration",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 53,
+          "tick": 5,
+          "kind": "progression",
+          "draw_owner": "progression"
+        }
+      ],
+      "horizon_tick": 9,
+      "expected_winner": 51,
+      "expected_stale_siblings": [
+        52,
+        53
+      ],
+      "expected_patient_effect": "intervention_event_recorded",
+      "expected_service_state": "waiting",
+      "expected_censored": false
+    },
+    {
+      "case_id": "protracted_transit_deterioration_wins",
+      "labour_pattern": "protracted",
+      "service_state": "transit",
+      "events": [
+        {
+          "event_id": 61,
+          "tick": 1,
+          "kind": "deterioration",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 62,
+          "tick": 4,
+          "kind": "progression",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 63,
+          "tick": 6,
+          "kind": "intervention",
+          "draw_owner": "service"
+        }
+      ],
+      "horizon_tick": 10,
+      "expected_winner": 61,
+      "expected_stale_siblings": [
+        62,
+        63
+      ],
+      "expected_patient_effect": "deterioration_event_recorded",
+      "expected_service_state": "transit",
+      "expected_censored": false
+    },
+    {
+      "case_id": "same_tick_stable_core_order_control",
+      "labour_pattern": "nominal",
+      "service_state": "waiting",
+      "tie_policy": "equal_priority_then_numeric_event_id; scheduler order only, not a clinical precedence rule",
+      "events": [
+        {
+          "event_id": 71,
+          "tick": 2,
+          "priority": 1,
+          "kind": "progression",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 72,
+          "tick": 2,
+          "priority": 1,
+          "kind": "intervention",
+          "draw_owner": "service"
+        },
+        {
+          "event_id": 73,
+          "tick": 2,
+          "priority": 1,
+          "kind": "deterioration",
+          "draw_owner": "progression"
+        }
+      ],
+      "horizon_tick": 8,
+      "expected_winner": 71,
+      "expected_stale_siblings": [
+        72,
+        73
+      ],
+      "expected_patient_effect": "progression_event_recorded",
+      "expected_service_state": "waiting",
+      "expected_censored": false
+    },
+    {
+      "case_id": "horizon_censors_competing_events",
+      "labour_pattern": "protracted",
+      "service_state": "transit",
+      "events": [
+        {
+          "event_id": 81,
+          "tick": 4,
+          "kind": "progression",
+          "draw_owner": "progression"
+        },
+        {
+          "event_id": 82,
+          "tick": 6,
+          "kind": "intervention",
+          "draw_owner": "service"
+        },
+        {
+          "event_id": 83,
+          "tick": 8,
+          "kind": "deterioration",
+          "draw_owner": "progression"
+        }
+      ],
+      "horizon_tick": 3,
+      "expected_winner": null,
+      "expected_stale_siblings": [],
+      "expected_patient_effect": "no_event_observed_before_horizon",
+      "expected_service_state": "transit",
+      "expected_censored": true
+    }
+  ],
+  "event_reschedule_policy": "On any accepted event that changes patient state, advance the event generation, invalidate unfired siblings, and recompute only the affected event times from updated observed state.",
+  "test_time_policy": "Fixtures supply event ticks directly and consume no random numbers; draw_owner records the production subsystem boundary to qualify in B1.2."
+}

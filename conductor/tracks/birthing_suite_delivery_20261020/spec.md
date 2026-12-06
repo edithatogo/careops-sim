@@ -26,3 +26,15 @@ circular dependency. Full theatre and postnatal models remain later work; a boun
 theatre response model is required now for decision-to-delivery metrics.
 No fixed jurisdiction-wide clinical threshold, clinical prediction or operational
 acceptance follows from synthetic tests.
+
+
+## Finite engineering uncertainty contract
+
+B-R8 retains actual per-case delay, occupied-seconds and target-breach observations.
+The supported synthetic baseline explicitly reports uncertainty as `not_estimated`:
+there is no declared sampling estimand for these case observations. The observation
+unit is `synthetic_case`; the experiment unit is `independent_replication`. This
+does not claim cases are IID, jitter is deterministic, uncertainty is zero or a
+future replication estimator is impossible. No population/batch estimate or CI
+is claimed. The versioned declaration is required in each domain manifest and
+checked by Rust readback/recovery and the independent native-file reader.

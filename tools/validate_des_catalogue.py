@@ -18,8 +18,16 @@ from collections import Counter
 from pathlib import Path, PurePosixPath
 from typing import Any, Mapping
 
-from jsonschema import Draft202012Validator
-from jsonschema.exceptions import SchemaError
+try:
+    from jsonschema import Draft202012Validator
+    from jsonschema.exceptions import SchemaError
+except ImportError:
+    try:
+        import _harness_env  # noqa: F401
+    except ImportError:
+        from tools import _harness_env  # noqa: F401
+    from jsonschema import Draft202012Validator
+    from jsonschema.exceptions import SchemaError
 
 
 ROOT = Path(__file__).resolve().parents[1]

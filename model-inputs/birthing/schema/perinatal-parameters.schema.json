@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careops.io/schemas/perinatal-parameters.schema.json",
+  "title": "PerinatalParameters",
+  "type": "object",
+  "required": [
+    "provenance",
+    "parity_split",
+    "presentation_modes",
+    "stage_durations",
+    "complications"
+  ],
+  "properties": {
+    "provenance": {
+      "type": "object",
+      "required": ["source", "version", "notes"],
+      "properties": {
+        "source": { "type": "string" },
+        "version": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "parity_split": {
+      "type": "object",
+      "required": ["primiparous_prob", "multiparous_prob"],
+      "properties": {
+        "primiparous_prob": { "type": "number", "minimum": 0, "maximum": 1 },
+        "multiparous_prob": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "presentation_modes": {
+      "type": "object",
+      "required": ["spontaneous_labor_prob", "induction_of_labor_prob", "elective_caesarean_prob"],
+      "properties": {
+        "spontaneous_labor_prob": { "type": "number", "minimum": 0, "maximum": 1 },
+        "induction_of_labor_prob": { "type": "number", "minimum": 0, "maximum": 1 },
+        "elective_caesarean_prob": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "stage_durations": {
+      "type": "object",
+      "required": ["primiparous", "multiparous"],
+      "properties": {
+        "primiparous": { "$ref": "#/$defs/parityDurations" },
+        "multiparous": { "$ref": "#/$defs/parityDurations" }
+      },
+      "additionalProperties": false
+    },
+    "complications": {
+      "type": "object",
+      "required": [
+        "epidural_rate",
+        "augmentation_rate",
+        "emergency_cs_cat1_rate",
+        "emergency_cs_cat2_rate",
+        "instrumental_delivery_rate",
+        "postpartum_hemorrhage_rate",
+        "neonatal_resuscitation_rate",
+        "special_care_nursery_admission_rate"
+      ],
+      "properties": {
+        "epidural_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "augmentation_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "emergency_cs_cat1_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "emergency_cs_cat2_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "instrumental_delivery_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "postpartum_hemorrhage_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "neonatal_resuscitation_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "special_care_nursery_admission_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "parityDurations": {
+      "type": "object",
+      "required": [
+        "latent_phase_ticks",
+        "active_first_stage_ticks",
+        "second_stage_pushing_ticks",
+        "third_stage_placenta_ticks"
+      ],
+      "properties": {
+        "latent_phase_ticks": { "type": "integer", "minimum": 0 },
+        "active_first_stage_ticks": { "type": "integer", "minimum": 0 },
+        "second_stage_pushing_ticks": { "type": "integer", "minimum": 0 },
+        "third_stage_placenta_ticks": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

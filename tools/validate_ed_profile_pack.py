@@ -9,9 +9,18 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft202012Validator
-from jsonschema.exceptions import SchemaError
-from referencing import Registry, Resource
+try:
+    from jsonschema import Draft202012Validator
+    from jsonschema.exceptions import SchemaError
+    from referencing import Registry, Resource
+except ImportError:
+    try:
+        import _harness_env  # noqa: F401
+    except ImportError:
+        from tools import _harness_env  # noqa: F401
+    from jsonschema import Draft202012Validator
+    from jsonschema.exceptions import SchemaError
+    from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "model-inputs/ed/schema/example-profile-pack.schema.json"
