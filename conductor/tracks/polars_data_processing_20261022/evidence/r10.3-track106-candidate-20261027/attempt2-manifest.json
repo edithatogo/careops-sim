@@ -1,0 +1,31 @@
+{
+  "attempt": "R10.3.compatibility.attempt2",
+  "date": "2026-10-27",
+  "parent_base": "3a257e782dd9b4be9bf2c860dbd71fac119c27e7",
+  "baseline_pin": "44261eb5cf8275f132f63a3396903d116d701dbe",
+  "candidate_pin": "b9b8448dc03c96835bfd7405385a7baff4a811d6",
+  "candidate_base": "5692e6a9ee866131262d60103a84e2544dc51e4a",
+  "toolchain": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Homebrew)",
+    "cargo 1.99.1 (5f94df478 2026-08-27) (Homebrew)"
+  ],
+  "commands": {
+    "cargo check --workspace": 0,
+    "cargo test --locked -p careops-ed --test r10_reference_tests": 0,
+    "cargo test --locked -p careops-ed --test e33_arrow_parquet_spatial_tests": 0,
+    "cargo test --locked --workspace": 101,
+    "cargo fmt --all -- --check": 0,
+    "cargo build --locked --release -p careops-ed-cli": "not run after required workspace test failure",
+    "synthetic ED benchmark": "not run after required workspace test failure"
+  },
+  "artifacts_sha256": {
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.3-track106-candidate-20261027/candidate-check.log": "99f71393b9903dca098310bb446022a4bdee195ea9996f351a787195555210a6",
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.3-track106-candidate-20261027/reference-tests.log": "7c37c0d45e2264cb7a8b0cb48773b045d95e05bde75c0e9a075cbc1cd70973d0",
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.3-track106-candidate-20261027/e33-tests.log": "d9bf7fe30f34cb1247cc08ad26185cb74c28f86efb81f953afc007fe46e4de5f",
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.3-track106-candidate-20261027/workspace-tests.log": "16ae5944cf8e4fcc777c08ee442bb7d21ff36df0a8c8ceccecb8890a7b081a0e",
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.3-track106-candidate-20261027/fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.3-track106-candidate-20261027/candidate-lock-b9.patch": "0606f1ce9147784eecd24089479dd2b28d17250133d2984ab3eab25a437a8fa1",
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.3-track106-candidate-20261027/toolchain.txt": "cf23c3dd104b3d61d18b39c667e7840ca28368369533b98b5fbe804e0c8d2c93",
+    "crates/careops-ed/tests/r10_reference_tests.rs": "f255aa34a780338a199cc667af1ab0ee05cbb30e7d07ba72ce3ef2597e519523"
+  }
+}

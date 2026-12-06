@@ -1,0 +1,49 @@
+    Checking kairo-ecs-types v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-types)
+   Compiling careops-ed v0.1.0 (<CAREOPS_WORKTREE>/crates/careops-ed)
+    Checking bitflags v2.13.2
+    Checking getrandom v0.3.4
+    Checking zerocopy v0.8.59
+    Checking regex-syntax v0.8.11
+    Checking lazy_static v1.5.1
+    Checking num-traits v0.2.19
+    Checking unarray v0.1.4
+    Checking careops-sim v0.1.0 (<CAREOPS_WORKTREE>)
+    Checking rand_core v0.9.5
+    Checking kairo-ecs-core v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-core)
+    Checking kairo-ecs-rng v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-rng)
+    Checking rand_xorshift v0.4.0
+    Checking rand v0.9.5
+    Checking careops-core v0.1.0 (<CAREOPS_WORKTREE>/crates/careops-core)
+    Checking kairo-ecs-state v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-state)
+    Checking kairo-ecs-des v0.1.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-des)
+    Checking ppv-lite86 v0.2.21
+    Checking rand_chacha v0.9.0
+    Checking proptest v1.8.0
+    Checking careops-birthing v0.1.0 (<CAREOPS_WORKTREE>/crates/careops-birthing)
+error: useless use of `vec!`
+   --> crates/careops-birthing/tests/runtime_conformance.rs:152:24
+    |
+152 |       let mut shuffled = vec![
+    |  ________________________^
+153 | |         event(8, 10, 1, 5),
+154 | |         event(8, 10, 1, 3),
+155 | |         event(7, 10, 1, 9),
+156 | |         event(20, 10, 0, 50),
+157 | |         event(1, 9, 9, 1),
+158 | |     ];
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#useless_vec
+    = note: `-D clippy::useless-vec` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::useless_vec)]`
+help: you can use an array directly
+    |
+152 ~     let mut shuffled = [event(8, 10, 1, 5),
+153 +         event(8, 10, 1, 3),
+154 +         event(7, 10, 1, 9),
+155 +         event(20, 10, 0, 50),
+156 ~         event(1, 9, 9, 1)];
+    |
+
+error: could not compile `careops-birthing` (test "runtime_conformance") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

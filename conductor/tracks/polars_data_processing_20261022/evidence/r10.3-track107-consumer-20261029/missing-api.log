@@ -1,0 +1,71 @@
+    Updating crates.io index
+     Locking 13 packages to highest compatible versions
+      Adding chacha20 v0.10.2
+      Adding core_detect v1.0.0
+    Updating getrandom v0.3.4 -> v0.4.3
+      Adding libm v0.2.16
+    Updating proptest v1.8.0 -> v1.12.0
+    Updating r-efi v5.3.0 -> v6.0.0
+    Updating rand v0.9.5 -> v0.10.3
+    Updating rand_chacha v0.9.0 -> v0.10.0
+    Updating rand_core v0.9.5 -> v0.10.1
+      Adding rand_distr v0.6.0
+    Updating rand_xorshift v0.4.0 -> v0.5.0
+    Updating thiserror v2.0.20 -> v2.0.21
+    Updating thiserror-impl v2.0.20 -> v2.0.21
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling libm v0.2.16
+   Compiling serde_core v1.0.229
+   Compiling zerocopy v0.8.59
+   Compiling autocfg v1.5.1
+   Compiling rand_core v0.10.1
+   Compiling typenum v1.20.1
+   Compiling serde v1.0.229
+   Compiling kairo-ecs-types v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-types)
+   Compiling libc v0.2.189
+   Compiling thiserror v2.0.21
+   Compiling num-traits v0.2.19
+   Compiling hybrid-array v0.4.15
+   Compiling rand v0.10.3
+   Compiling zmij v1.0.23
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling kairo-ecs-core v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-core)
+   Compiling const-oid v0.10.2
+   Compiling serde_json v1.0.151
+   Compiling cpufeatures v0.3.1
+   Compiling memchr v2.8.3
+   Compiling syn v3.0.6
+   Compiling digest v0.11.3
+   Compiling itoa v1.0.18
+   Compiling cfg-if v1.0.5
+   Compiling kairo-ecs-state v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-state)
+   Compiling sha2 v0.11.1
+   Compiling rand_distr v0.6.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.10.0
+   Compiling kairo-ecs-rng v0.0.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-rng)
+   Compiling kairo-ecs-des v0.1.0 (<CAREOPS_WORKTREE>/libs/kairos/crates/kairo-ecs-des)
+   Compiling careops-core v0.1.0 (<CAREOPS_WORKTREE>/crates/careops-core)
+error[E0432]: unresolved imports `kairo_ecs_des::FlowRuntime`, `kairo_ecs_des::RequestId`, `kairo_ecs_des::RequestState`, `kairo_ecs_des::ResourceId`
+ --> crates/careops-core/tests/allocation_kairos_conformance.rs:5:21
+  |
+5 | use kairo_ecs_des::{FlowRuntime, RequestId, RequestState, ResourceId};
+  |                     ^^^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^ no `ResourceId` in the root
+  |                     |            |          |
+  |                     |            |          no `RequestState` in the root
+  |                     |            no `RequestId` in the root
+  |                     no `FlowRuntime` in the root
+  |
+help: a similar name exists in the module
+  |
+5 - use kairo_ecs_des::{FlowRuntime, RequestId, RequestState, ResourceId};
+5 + use kairo_ecs_des::{FlowRuntime, RequestId, RequestState, Resource};
+  |
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `careops-core` (test "allocation_kairos_conformance") due to 1 previous error
