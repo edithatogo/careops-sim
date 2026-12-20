@@ -136,6 +136,12 @@ PRIOR_READABLE_REPLAY = 'conductor/evidence/kairos-gpu-atomicity-20261201/readab
 PRIOR_READABLE_REPLAY_SHA256 = '75d5815b419ed73621bfaafafe8e6e56c950c817f12323eca3048bfb1c130443'
 READABLE_REPLAY = 'conductor/evidence/kairos-gpu-atomicity-20261201/url-source-replay.json'
 READABLE_REPLAY_SHA256 = 'f5688cfde46d9e8c50f98dc3465e33e2daa6b88da3a3b15f4859f511fed7a817'
+# Additive Linux CPU replay of the exact dependency-only source successor.
+# Historical qualification bytes and their source checkpoints remain immutable.
+DEPENDENCY_SOURCE_COMMIT = '6b0554b5c2a85aa54aa0b18023145c6a1e3f5de0'
+DEPENDENCY_SOURCE_TREE = '9c48bac2e5e589a58333c0e9b1c7cff6ac5a570c'
+DEPENDENCY_REPLAY = 'conductor/evidence/dependency-refresh-20261220/native-source-replay.json'
+DEPENDENCY_REPLAY_SHA256 = 'ca6619f30614872d6815737a1d99f782d9a57a6820c7a2da98fa6a1e7410d6a1'
 PRE_FIX_FIXTURE = 'crates/careops-ed/tests/fixtures/native-v2-pre-fix'
 CURRENT_SOURCE_DIRS = ('crates/careops-core/src', 'crates/careops-ed/src', 'crates/careops-ed-cli/src')
 CURRENT_EXTRA_SOURCES = (
@@ -1044,6 +1050,71 @@ def _is_sha256(value):
             and all(character in '0123456789abcdef' for character in value))
 
 
+def validate_dependency_source_successor(root, previous, actual, cases):
+    """Admit only the published dependency checkpoint and its actual Linux replay."""
+    root = Path(root)
+    try:
+        raw = (root / DEPENDENCY_REPLAY).read_bytes()
+    except OSError as error:
+        raise ValueError('dependency successor needs immutable replay evidence') from error
+    if digest(raw) != DEPENDENCY_REPLAY_SHA256:
+        raise ValueError('immutable dependency successor replay changed')
+    replay = json.loads(raw)
+    verify_runtime_checkpoint(root, DEPENDENCY_SOURCE_COMMIT, GPU_RUNTIME, replay,
+                              (DEPENDENCY_SOURCE_COMMIT, DEPENDENCY_SOURCE_TREE))
+    source_tree = subprocess.check_output(
+        ['git', 'rev-parse', DEPENDENCY_SOURCE_COMMIT + '^{tree}'], cwd=root, text=True).strip()
+    checkpoint = {path: digest(git_blob(root, DEPENDENCY_SOURCE_COMMIT, path))
+                  for path in previous}
+    changed = {path: {'before_sha256': previous[path], 'after_sha256': checkpoint[path]}
+               for path in previous if previous[path] != checkpoint[path]}
+    try:
+        run, build = replay['replay'], replay['native_build']
+        checks = run['adversarial_checks']
+        expected_rejections = [
+            'batch-control-hash', 'invocation-model-binding', 'duplicate-control-key',
+            'float-seed', 'float-horizon', 'float-seed-list', 'float-table-rows',
+            'part-hash', 'row-offset', 'boolean-requiredness-alias',
+            'float-provenance-self-declared', 'float-provenance-physical',
+            'wrong-sequence-rehashed', 'wrong-patient-rehashed',
+        ]
+        if (source_tree != DEPENDENCY_SOURCE_TREE
+                or set(changed) != {'Cargo.lock', 'fuzz/Cargo.lock', 'fuzz/Cargo.toml'}
+                or not strict_equal(actual, checkpoint)
+                or not strict_equal(replay['changed_protected_sources'], changed)
+                or replay['prior_readable_replay_sha256'] != READABLE_REPLAY_SHA256
+                or replay['scope'] != 'native_ed_dependency_source_successor_only'
+                or type(replay['schema_version']) is not int or replay['schema_version'] != 1
+                or replay['renewed_a7_acceptance'] is not False
+                or replay['runtime_commit'] != GPU_RUNTIME
+                or replay['runtime_source_revision'] != CURRENT_RUNTIME
+                or replay['runtime_source_sha256'] != CURRENT_RUNTIME_SOURCE_SHA256
+                or type(replay['protected_sources']) is not int
+                or replay['protected_sources'] != len(checkpoint)
+                or replay['protected_sources_sha256'] != digest(json.dumps(checkpoint, sort_keys=True).encode())
+                or build['source_tree'] != source_tree
+                or build['binary_sha256'] != 'e739850787b3b1fd145f887d043e1f6192bd68d575551490a0334d20302b3c46'
+                or run['host'] != 'x86_64-unknown-linux-gnu'
+                or run['python'] != '3.15.1' or run['pyarrow'] != '26.0.0' or run['polars'] != '2.1.0'
+                or type(run['polars_threads']) is not int or run['polars_threads'] != 1
+                or run['source_dirty'] is not False or type(run['exit_code']) is not int or run['exit_code'] != 0
+                or type(run['cases']) is not int or run['cases'] != len(cases)
+                or not strict_equal(run['input_summary_exit_rows'], cases)
+                or run['input_summary_exit_sha256'] != digest(json.dumps(cases, separators=(',', ':')).encode())
+                or run['reference_sha256'] != digest((root / REFERENCE).read_bytes())
+                or run['driver_sha256'] != checkpoint['tools/ed_native_benchmarks.py']
+                or not strict_equal(run['budgets'], {'max_wall_seconds': 10.0,
+                    'max_rss_bytes': 256 * 1024 * 1024, 'max_output_bytes': 8 * 1024 * 1024})
+                or not strict_equal(checks['rejected'], expected_rejections)
+                or checks['original_bytes_restored'] is not True
+                or any(checks[key] != 'pass' for key in ('zero_work', 'oversized_input_preflight', 'dev_full'))
+                or any(checks[key]['status'] != 'pass'
+                       for key in ('slow_stdout_consumer', 'blocked_child_termination'))):
+            raise ValueError('data promotion scope or exact binding mismatch: dependency successor source/profile')
+    except (KeyError, TypeError) as error:
+        raise ValueError('dependency successor needs complete replay evidence') from error
+
+
 @_with_blob_batch
 def validate_current_sources(root, receipt):
     """Check both the original 110 inputs and the exact qualified successor."""
@@ -1085,9 +1156,9 @@ def validate_current_sources(root, receipt):
             raise ValueError('data promotion scope or exact binding mismatch: source file')
         actual[path] = digest(source.read_bytes())
     if (replay['protected_sources'] != len(checkpoint)
-            or replay['protected_sources_sha256'] != digest(json.dumps(checkpoint, sort_keys=True).encode())
-            or not strict_equal(actual, checkpoint)):
-        raise ValueError('data promotion scope or exact binding mismatch: current runtime source/profile')
+            or replay['protected_sources_sha256'] != digest(json.dumps(checkpoint, sort_keys=True).encode())):
+        raise ValueError('data promotion scope or exact binding mismatch: readable runtime source/profile')
+    validate_dependency_source_successor(root, checkpoint, actual, cases)
 
 
 def validate_current_cases(receipt, prior, reference):
