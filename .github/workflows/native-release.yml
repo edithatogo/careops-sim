@@ -32,7 +32,7 @@ jobs:
       - name: Install the qualified independent native reader
         run: |
           "$CAREOPS_PYTHON" -m pip install -r crates/careops-birthing-cli/requirements-reader.txt
-          "$CAREOPS_PYTHON" -c 'import sys, pyarrow; assert sys.version_info[:3] == (3, 15, 1); assert pyarrow.__version__ == "26.0.0"'
+          "$CAREOPS_PYTHON" -c 'import sys, pyarrow; assert sys.version_info[:3] == (3, 15, 1); assert pyarrow.__version__ == "26.0.1"'
       - name: Compile once using the canonical locked Rust lane
         run: |
           toolchain=$("$CAREOPS_PYTHON" -c 'import tomllib; print(tomllib.load(open("rust-toolchain.toml", "rb"))["toolchain"]["channel"])')
