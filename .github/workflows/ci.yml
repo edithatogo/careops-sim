@@ -186,7 +186,7 @@ jobs:
           POLARS_MAX_THREADS: '1'
         run: |
           set -euo pipefail
-          "$CAREOPS_PYTHON" -c 'import sys, polars as pl, pyarrow as pa; assert sys.version_info[:3] == (3, 15, 1); assert pl.__version__ == "2.1.0"; assert pa.__version__ == "26.0.0"; assert pl.get_index_type() == pl.UInt32; assert pl.thread_pool_size() == 1; print(sys.version, pl.__version__, pa.__version__, pl.get_index_type(), pl.thread_pool_size())'
+          "$CAREOPS_PYTHON" -c 'import sys, polars as pl, pyarrow as pa; assert sys.version_info[:3] == (3, 15, 1); assert pl.__version__ == "2.1.0"; assert pa.__version__ == "26.0.1"; assert pl.get_index_type() == pl.UInt32; assert pl.thread_pool_size() == 1; print(sys.version, pl.__version__, pa.__version__, pl.get_index_type(), pl.thread_pool_size())'
           "$CAREOPS_PYTHON" -m pip check
           test ! -e .artifacts/ci/native-files
           CAREOPS_R131_FILES_DESTINATION="$PWD/.artifacts/ci/native-files" cargo test --locked --package careops-ed --test r131_native_files actual_native_domain_fixture_is_published_only_to_explicit_fresh_destination -- --exact 2>&1 | tee .artifacts/ci/nextest/native-files-fixture.log
