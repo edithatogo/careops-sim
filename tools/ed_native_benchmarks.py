@@ -103,7 +103,7 @@ def _tick(row, prefix):
 def native_summary(output, raw, input_path, count):
     import pyarrow as pa
     import pyarrow.parquet as pq
-    if pa.__version__ != "26.0.0": raise BenchmarkError("qualified PyArrow26.0.0 required")
+    if pa.__version__ != "26.0.1": raise BenchmarkError("qualified PyArrow26.0.1 required")
     output = Path(output)
     completion = load(output/'manifest.json'); integer_control_tree(completion)
     if completion.get('schema') != 'careops.ed.cli-artifacts.v1' or completion.get('status') != 'complete':
