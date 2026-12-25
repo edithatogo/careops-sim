@@ -439,7 +439,7 @@ class CiWorkflowTests(unittest.TestCase):
         self.assertIn("[workspace]", fuzz_manifest)
         self.assertIn('libfuzzer-sys = "=0.4.13"', fuzz_manifest)
         self.assertIn('careops-ed = { default-features = false, path = "../crates/careops-ed", version = "=0.1.0" }', fuzz_manifest)
-        self.assertIn('serde_json = "=1.0.151"', fuzz_manifest)
+        self.assertIn('serde_json = "=1.0.157"', fuzz_manifest)
         import tomllib
         production = tomllib.loads((WORKFLOW.parents[2] / 'crates/careops-ed/Cargo.toml').read_text())
         self.assertEqual(production['features']['default'], ['native-data'])

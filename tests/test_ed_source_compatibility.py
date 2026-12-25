@@ -697,6 +697,81 @@ class CurrentRuntimeSuccessorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'exact binding mismatch'):
                 gate.validate_current_sources(ROOT, value)
 
+    def test_dependency_successor_requires_immutable_receipt(self):
+        with mock.patch.object(gate, 'DEPENDENCY_REPLAY', 'missing-dependency-replay.json'):
+            with self.assertRaisesRegex(ValueError, 'dependency successor needs immutable'):
+                gate.validate_current_sources(ROOT, self.receipt)
+        original = Path.read_bytes
+        selected = ROOT / gate.DEPENDENCY_REPLAY
+        def changed(path):
+            data = original(path)
+            return data + b' ' if path == selected else data
+        with mock.patch.object(Path, 'read_bytes', changed):
+            with self.assertRaisesRegex(ValueError, 'immutable dependency successor'):
+                gate.validate_current_sources(ROOT, self.receipt)
+
+    def test_dependency_successor_rejects_invalid_scope_source_and_replay(self):
+        original = Path.read_bytes
+        selected = ROOT / gate.DEPENDENCY_REPLAY
+        receipt = json.loads(original(selected))
+        changes = [
+            lambda value: value.__setitem__('source_commit', '0' * 40),
+            lambda value: value.__setitem__('source_tree', '0' * 40),
+            lambda value: value.__setitem__('renewed_a7_acceptance', True),
+            lambda value: value.__setitem__('prior_readable_replay_sha256', '0' * 64),
+            lambda value: value['changed_protected_sources'].pop('fuzz/Cargo.toml'),
+            lambda value: value['replay'].__setitem__('host', 'aarch64-apple-darwin'),
+            lambda value: value['replay'].__setitem__('source_dirty', True),
+            lambda value: value['replay'].__setitem__('exit_code', False),
+            lambda value: value['replay'].__setitem__('polars_threads', True),
+            lambda value: value['replay'].__setitem__('pyarrow', 'unknown'),
+            lambda value: value['replay']['input_summary_exit_rows'].pop(),
+            lambda value: value['replay']['input_summary_exit_rows'][0].__setitem__(5, False),
+            lambda value: value['replay']['budgets'].__setitem__('max_rss_bytes', 512 * 1024 * 1024),
+            lambda value: value['replay']['adversarial_checks'].__setitem__('dev_full', 'unverified'),
+            lambda value: value['replay']['adversarial_checks']['rejected'].pop(),
+        ]
+        for change in changes:
+            value = copy.deepcopy(receipt)
+            change(value)
+            raw = json.dumps(value).encode()
+            def changed(path):
+                return raw if path == selected else original(path)
+            # Exercise semantic validation independently of the immutable-byte guard.
+            with self.subTest(change=change), mock.patch.object(Path, 'read_bytes', changed), \
+                    mock.patch.object(gate, 'DEPENDENCY_REPLAY_SHA256', gate.digest(raw)):
+                with self.assertRaises(ValueError):
+                    gate.validate_current_sources(ROOT, self.receipt)
+
+    def test_dependency_successor_does_not_admit_unreviewed_checkpoint_sources(self):
+        original = gate.git_blob
+        def changed(root, commit, path):
+            raw = original(root, commit, path)
+            return raw + b'\n' if (commit, path) == (gate.DEPENDENCY_SOURCE_COMMIT, gate.SOURCE) else raw
+        with mock.patch.object(gate, 'git_blob', changed):
+            with self.assertRaisesRegex(ValueError, 'exact binding mismatch'):
+                gate.validate_current_sources(ROOT, self.receipt)
+
+    def test_dependency_lock_and_receipt_codrift_cannot_rebind_public_source(self):
+        original = Path.read_bytes
+        selected = ROOT / gate.DEPENDENCY_REPLAY
+        lock = ROOT / 'Cargo.lock'
+        changed_lock = original(lock) + b'\n'
+        value = json.loads(original(selected))
+        source_hashes = {path: gate.digest(original(ROOT / path)) for path in gate._current_source_paths(ROOT)}
+        source_hashes['Cargo.lock'] = gate.digest(changed_lock)
+        value['protected_sources_sha256'] = gate.digest(json.dumps(source_hashes, sort_keys=True).encode())
+        value['changed_protected_sources']['Cargo.lock']['after_sha256'] = gate.digest(changed_lock)
+        changed_receipt = json.dumps(value).encode()
+        def changed(path):
+            if path == lock:
+                return changed_lock
+            return changed_receipt if path == selected else original(path)
+        with mock.patch.object(Path, 'read_bytes', changed), \
+                mock.patch.object(gate, 'DEPENDENCY_REPLAY_SHA256', gate.digest(changed_receipt)):
+            with self.assertRaisesRegex(ValueError, 'exact binding mismatch'):
+                gate.validate_current_sources(ROOT, self.receipt)
+
     def test_current_case_rows_require_exact_types_hashes_and_all_cases(self):
         gate.validate_current_cases(self.receipt, self.prior, self.reference)
         changes = [
