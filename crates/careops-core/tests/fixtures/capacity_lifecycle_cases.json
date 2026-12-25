@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic A2.3 lifecycle and calendar qualification; absolute ticks only.",
+  "resource_cases": [
+    {
+      "case_id": "closure.active_work_is_not_evicted",
+      "resource_id": "space.occupied",
+      "state": "occupied",
+      "required_capabilities": ["monitoring"],
+      "tick": 15,
+      "expected_calendar": "closed",
+      "expected_available": false,
+      "expected_state_after_query": "occupied"
+    },
+    {
+      "case_id": "maintenance.blocks_new_work",
+      "resource_id": "space.maintenance",
+      "state": "open",
+      "required_capabilities": ["monitoring"],
+      "tick": 15,
+      "expected_calendar": "closed",
+      "expected_available": false,
+      "expected_state_after_query": "open"
+    },
+    {
+      "case_id": "cleaning_is_not_open_capacity",
+      "resource_id": "space.cleaning",
+      "state": "cleaning",
+      "required_capabilities": ["monitoring"],
+      "tick": 5,
+      "expected_calendar": "open",
+      "expected_available": false,
+      "expected_state_after_query": "cleaning"
+    },
+    {
+      "case_id": "scheduled_open_and_capability_match",
+      "resource_id": "space.open",
+      "state": "open",
+      "required_capabilities": ["monitoring"],
+      "tick": 5,
+      "expected_calendar": "open",
+      "expected_available": true,
+      "expected_state_after_query": "open"
+    },
+    {
+      "case_id": "unknown_gap_is_not_open",
+      "resource_id": "space.gap",
+      "state": "open",
+      "required_capabilities": ["monitoring"],
+      "tick": 15,
+      "expected_calendar": "unknown",
+      "expected_available": false,
+      "expected_state_after_query": "open"
+    }
+  ],
+  "windows": [
+    {"resource_id": "space.occupied", "start": 0, "end": 10, "status": "open"},
+    {"resource_id": "space.occupied", "start": 10, "end": 20, "status": "closed", "reason": "scheduled closure"},
+    {"resource_id": "space.occupied", "start": 20, "end": 30, "status": "open"},
+    {"resource_id": "space.maintenance", "start": 0, "end": 10, "status": "open"},
+    {"resource_id": "space.maintenance", "start": 10, "end": 20, "status": "closed", "reason": "maintenance"},
+    {"resource_id": "space.cleaning", "start": 0, "end": 20, "status": "open"},
+    {"resource_id": "space.open", "start": 0, "end": 10, "status": "open"},
+    {"resource_id": "space.open", "start": 10, "end": 20, "status": "closed", "reason": "planned closure"},
+    {"resource_id": "space.open", "start": 20, "end": 30, "status": "open"},
+    {"resource_id": "space.gap", "start": 0, "end": 10, "status": "open"},
+    {"resource_id": "space.gap", "start": 20, "end": 30, "status": "open"}
+  ],
+  "boundary_cases": [
+    {"resource_id": "space.open", "tick": 9, "expected": "open"},
+    {"resource_id": "space.open", "tick": 10, "expected": "closed"},
+    {"resource_id": "space.open", "tick": 20, "expected": "open"},
+    {"resource_id": "space.open", "tick": 30, "expected": "unknown"},
+    {"resource_id": "missing.schedule", "tick": 5, "expected": "unknown"}
+  ],
+  "demand_case": {
+    "case_id": "availability.is_not_zero_demand",
+    "demand_units": 0,
+    "resource_id": "space.unavailable",
+    "state": "unavailable",
+    "expected_open_capacity": 0,
+    "expected_unavailable_capacity": 1
+  },
+  "invalid_cases": [
+    {"case_id": "calendar.empty_interval", "start": 4, "end": 4},
+    {"case_id": "calendar.overlap", "resource_id": "space.overlap", "windows": [[0, 10], [9, 20]]},
+    {"case_id": "calendar.closed_requires_reason", "start": 0, "end": 5, "status": "closed"},
+    {"case_id": "calendar.unknown_requires_reason", "start": 0, "end": 5, "status": "unknown"}
+  ]
+}

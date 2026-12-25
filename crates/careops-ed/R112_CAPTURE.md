@@ -1,8 +1,10 @@
 # R11.2 native capture candidate
 
-This implementation is locally tested, not accepted for integration. The pinned
-Kairos/Polars dependency chain fails the parent dependency policy. No exceptions
-or advisory suppressions were added. See the track handoff for exact gates.
+Retained implementation candidate integrated from PR191 exact4b0a264 onto the
+combined ED/core/birthing source. No phase acceptance is inferred. Native data
+uses the already qualified Git4134/Polars964 chain while simulation remains on
+the unchanged path074 runtime. Current workspace advisory/bans/license/source
+checks pass without new exemptions; the older blockers below remain history.
 
 ## Data path
 
@@ -75,7 +77,7 @@ and Kairos's bookkeeping-only thread-budget accessor is not treated as pool setu
 Minimal core remains free of Polars. ED summary-only builds can disable default
 features; native export then fails explicitly.
 
-## Current acceptance evidence and blocker
+## Historical candidate evidence and former dependency blocker
 
 The original invocation tests are green for 1/2/4 workers. Production tests cover
 real Parquet/Zstd types, original-row/override parity, actual cancellation/resume,
@@ -97,3 +99,57 @@ is not a security waiver. Resolution requires an accepted compatible upstream
 Kairos/Polars codec dependency update plus parent policy review; do not patch or
 suppress this locally to claim acceptance. Source rollback is the parent commit
 rollback with a fresh output directory; never reinterpret old output silently.
+
+## Integration qualification — 3 November 2026
+
+The exact prior PR191 source passed hosted gates at4b0a264. This integration
+retains current workspace members, E9 CPU/backend guards, existing B7 dependency
+decisions and runtime074. ED native data consumes exact Git4134/Polars964,
+matching the accepted B7 chain; no Kairos file/pin or other owner checkout changes.
+Current locked policy and pin contracts pass. Integrated targets:43EDlibrary,
+5E9,10capture-boundary and11production-capture tests passed.
+
+R11.3 remains unaccepted: initial/control checkpoint sync, pending orphan attempt
+recovery, capture-manifest/final-document crash window, compiled-model binding and
+full checkpoint-envelope validation need real fault/process controls. R12–R14
+remain separate processing/output/performance/removal phases.
+
+## R11.3 durability candidate — 3 November 2026
+
+Capture control is now schema version2, `careops.ed.capture-boundary.v2`. Old
+unacceptedv1capture directories remain preserved and reject rather than being
+reinterpreted. The ED coordinator persists an initial checkpoint before workers,
+then serializes each completed-replication acknowledgment through file sync, atomic
+replacement and directory sync. It reuses the generic independent-seed runner
+without its best-effort checkpoint writer; generic core/engine code is unchanged.
+
+Recovery validates the full control envelope, represented index coverage and every
+acknowledged part before mutation. Known pending replication parts are moved to
+exclusive `recovery/attempt-*` directories on explicit resume; bytes are preserved.
+Unknown namespaces and corrupt/missing acknowledged data reject. A complete valid
+capture manifest can finalize a missing batch document without republishing parts
+or rerunning completed work. Repeated capture recovery is idempotent; an already
+published batch document remains protected from overwrite.
+
+The compiled model contract hashes owned core/ED/CLI implementation and manifests,
+actual consumed path-runtime source, root lock, build script, actual rustc/target/
+profile/flags/features. It is stored in checkpoint metadata, replication records
+and typed Parquet parts. Execution recovery requires the current build identity;
+read-only analysis validates internally consistent recorded producer identity.
+The original actual-compiler metadata is retained. This is an implementation
+binding, not a binary signature, clinical validation or cross-platform restart
+claim. Source/pin rollback uses its own compatible output, never mixed artifacts.
+
+New native controls cover24actual child-process kills across8publication windows
+and1/2/4recovery workers; exact serial row/count/seed coverage, preserved acknowledged
+bytes and pending-attempt bytes, call counts and idempotence. File and directory
+sync failures are separately injected at the real control publication boundary.
+A controlled omission of model binding fails the intended refusal assertion; exact
+source is restored before green verification. Seven recovery targets (including
+the child fixture), retained21capture targets and5E9controls pass locally, with
+Clippy warnings denied. Independent committed review, parser-fuzz build-dependency
+lock qualification and full combined R11phase/hosted gates remain pending.
+
+These results establish local-filesystem process-crash/completed-replication
+recovery only. Codec/model/control metadata memory and actual platform/power-loss
+limitations remain explicit; there is no within-replication simulation checkpoint.

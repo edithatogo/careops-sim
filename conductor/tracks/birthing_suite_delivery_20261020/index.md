@@ -1,6 +1,10 @@
 # Generic birthing suite simulation delivery
 
-Status: proposed.
+Status: B0–B7 bounded synthetic engineering accepted at154ba1a; A7 composition
+join accepted at ef613be. Current B8 closes the explicit observation-uncertainty
+contract gap in B-R8. Earlier intermediate pending-aggregate/B6-next statements
+are historical. Clinical/site/operational acceptance is separate from generic
+engineering completion; see [current handoff](handoff.md).
 
 - [Specification](spec.md)
 - [Plan](plan.md)

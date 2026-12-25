@@ -1,0 +1,36 @@
+{
+  "site_id": "generic_regional_hospital",
+  "name": "Generic Regional Base Hospital",
+  "jurisdiction_id": "qld_health",
+  "version": "1.0.0",
+  "spaces": [
+    {
+      "space_id": "reg_ed_bay_01",
+      "name": "Regional ED Assessment Bay 1",
+      "capacity": 1,
+      "capabilities": {
+        "spaces": ["emergency_care", "acute_monitoring"],
+        "equipment": ["cardiac_monitor"]
+      }
+    },
+    {
+      "space_id": "reg_birthing_01",
+      "name": "Regional Birthing Room 1",
+      "capacity": 1,
+      "capabilities": {
+        "spaces": ["labour_delivery", "fetal_monitoring"],
+        "equipment": ["cardiotocograph", "infant_resuscitaire"]
+      }
+    }
+  ],
+  "staffing_pools": {
+    "midwife": 4,
+    "registered_nurse": 8,
+    "resident_medical_officer": 2
+  },
+  "egress_destinations": [
+    "cairns_hospital_escalation",
+    "routine_discharge_home",
+    "general_inpatient_ward"
+  ]
+}

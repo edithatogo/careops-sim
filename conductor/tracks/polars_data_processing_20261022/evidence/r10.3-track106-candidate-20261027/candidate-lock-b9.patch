@@ -1,0 +1,47 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 687038f..518faef 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -157,7 +157,6 @@ dependencies = [
+  "kairo-ecs-rng",
+  "kairo-ecs-state",
+  "kairo-ecs-types",
+- "thiserror",
+ ]
+
+ [[package]]
+@@ -171,6 +170,7 @@ dependencies = [
+ name = "kairo-ecs-state"
+ version = "0.0.0"
+ dependencies = [
++ "kairo-ecs-core",
+  "kairo-ecs-types",
+ ]
+
+@@ -374,26 +374,6 @@ dependencies = [
+  "unicode-ident",
+ ]
+
+-[[package]]
+-name = "thiserror"
+-version = "2.0.20"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec86235f5fcc2a73650310756d2ac5b138a5780bbbdfae3eeccec992c435ba4f"
+-dependencies = [
+- "thiserror-impl",
+-]
+-
+-[[package]]
+-name = "thiserror-impl"
+-version = "2.0.20"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bc04cd3e1236dd4a98afca4569f2deb3f120e5422a4023be2cb683f8486292af"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 3.0.6",
+-]
+-
+ [[package]]
+ name = "typenum"
+ version = "1.20.1"

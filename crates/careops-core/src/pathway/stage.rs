@@ -6,8 +6,14 @@ use std::collections::{HashMap, HashSet};
 use super::error::{PathwayError, PathwayErrorKind};
 
 /// Unique identifier for a clinical pathway stage.
-#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub struct StageId(pub String);
+
+impl<T: Into<String>> From<T> for StageId {
+    fn from(id: T) -> Self {
+        Self(id.into())
+    }
+}
 
 impl StageId {
     pub fn new(id: impl Into<String>) -> Self {

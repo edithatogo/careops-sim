@@ -34,6 +34,14 @@ contains its exact objective, source plan/phase, prerequisite tasks, conservativ
 write reservations, required context and phase acceptance text. Plan checkboxes
 remain the accepted task-status source; a worker report does not check them off.
 
+Register each track ID at one canonical directory. Keep unfinished tracks in
+`conductor/tracks` and completed archives in `conductor/archive`. A compatibility
+link may point to the same ID in the other directory. A dated copy that must
+stay readable can declare its counterpart in `metadata.json` as `superseded_by`,
+using the repo-relative directory. Both checks omit these aliases and snapshots
+from dispatch, verify that the canonical counterpart exists, and reject any
+other duplicate registration.
+
 Refresh the catalog with `python3 tools/tasks.py build` after editing a plan or
 phase metadata. Review the generated diff. `python3 tools/tasks.py check` fails if
 catalog content diverges from the plans, required edges are missing, or a cycle
@@ -176,3 +184,14 @@ The [Luna MVP workpack](execution/mvp/README.md) covers all 82 MVP parent tasks 
 bounded leaves and explicit joins. Run `python3 tools/mvp.py check`; bind reviewed
 context/commands just before dispatch. No autonomous execution or model
 qualification is claimed.
+
+## Proportional execution amendment — 7 November 2026
+
+For the new domain-contract workstream, the plan leaf plus bound context is the
+single work instruction. Reuse this repository's existing preparation/lease
+system; do not add a second packet approval or review panel. A routine leaf needs
+a diff and focused results. Batch review at coherent public-interface,
+numerical/replay and integration milestones; update status only when it changes.
+Use specialist review for unresolved scientific/design choices, not another human
+approval for already authorized reversible work. Keep actual consumer/release
+checks at their relevant milestone and retain meaningful failure evidence.

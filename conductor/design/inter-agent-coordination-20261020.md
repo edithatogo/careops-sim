@@ -80,3 +80,18 @@ listed in [the packet](../evidence/pr191-context-recovery-20261102/packet.json).
 The accepted main packet is imported intact through a normal merge. Next dispatch
 operation is exact-head publication, independent review and hosted qualification;
 no R11.2 phase acceptance or PR191 merge follows automatically.
+## Core A7 prerequisite integration — 2 November 2026
+
+Chat `01a19b9f-69e7-7353-9b75-445d5653feb4` owns branch
+`codex/core-a7-prerequisites` in its existing isolated `<PR194_REPAIR_WORKTREE>`.
+Main integration base is `672d3e8`. The scope is retained birthing B0/B1
+source/evidence reconciliation followed by bounded generic synthetic B2–B7
+prerequisites and the A7 join. No native object/authentication scope is involved.
+Original compatibility checkout `f568909`, core checkout `0320767` and Polars
+checkout `96e8cc8` retain their files, branches and private bindings.
+The committed B0/B1 packet is read from immutable `f568909`; its original checkout
+is read-only. The separate PR191 remains open draft at `4b0a264` with all required
+checks passing; its source and runtime/data promotion remain separate.
+One coordinator owns shared Conductor/catalog/manifests in this integration lane.
+Each bounded commit uses a fresh advisory claim and review; no accepted source
+check is rerun merely because a new receipt is written.

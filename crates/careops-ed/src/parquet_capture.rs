@@ -16,7 +16,11 @@ use crate::capture::{
 use crate::{PatientResult, PatientStatus};
 
 pub const PATIENT_SCHEMA: &str = "careops.ed.patient-result.v2";
-pub const CODEC: &str = "careops.ed.patient-result.v2/parquet-zstd/polars-96439685";
+pub const CODEC: &str = "careops.ed.patient-result.v2/parquet-zstd/provenance-v1/polars-96439685";
+// Qualified producer for this codec, independent of a future reader's package
+// version. New writer versions need explicit codec qualification; reading old
+// files never compares their producer against the current build version.
+const CODEC_PRODUCER: &str = "careops-ed/0.1.0";
 pub const DEFAULT_LIMITS: CaptureLimits = CaptureLimits {
     max_rows: 256,
     max_bytes: 4 * 1024 * 1024,
@@ -27,6 +31,36 @@ fn invalid(e: impl std::fmt::Display) -> ExperimentError {
 }
 fn io(e: impl std::fmt::Display) -> ExperimentError {
     ExperimentError::new(ExperimentErrorKind::OutputWriteFailed, e.to_string())
+}
+
+// File provenance is part of this codec contract. It binds declared historical
+// model identity, not the model compiled into a future reader. Resume performs
+// its separate current-model compatibility check in capture.rs.
+fn file_provenance(b: &CaptureBatch) -> Vec<(String, String)> {
+    [
+        ("schema", PATIENT_SCHEMA.to_owned()),
+        ("codec", CODEC.to_owned()),
+        ("run_id", b.run_id.clone()),
+        ("effective_input_sha256", b.input_sha256.clone()),
+        (
+            "input_hash_basis",
+            "normalized-effective-scenario".to_owned(),
+        ),
+        ("model_contract_sha256", b.model_contract_sha256.clone()),
+        ("time_unit", b.time_unit.clone()),
+        ("replication_index", b.replication_index.to_string()),
+        ("seed", b.seed.to_string()),
+        ("first_sequence", b.first_sequence.to_string()),
+        ("rows", b.rows.len().to_string()),
+        ("producer", CODEC_PRODUCER.to_owned()),
+        (
+            "polars_revision",
+            "96439685eb2f95108f51087d2b76091917f2593c".to_owned(),
+        ),
+    ]
+    .into_iter()
+    .map(|(key, value)| (format!("careops.{key}"), value))
+    .collect()
 }
 
 /// Temporary runs live as long as their returned document (or clones). Serialized
@@ -129,8 +163,13 @@ impl ParquetPartStore {
         }
         Ok(m.replications)
     }
-    fn dataframe(&self, b: &CaptureBatch) -> Result<DataFrame> {
-        if b.rows.is_empty()
+    pub(crate) fn dataframe(&self, b: &CaptureBatch) -> Result<DataFrame> {
+        if b.schema != crate::capture::SCHEMA
+            || b.model_contract_sha256.len() != 64
+            || !b
+                .model_contract_sha256
+                .bytes()
+                .all(|v| v.is_ascii_digit() || (b'a'..=b'f').contains(&v))
             || b.rows.len() > self.limits.max_rows
             || b.rows
                 .iter()
@@ -145,6 +184,11 @@ impl ParquetPartStore {
             Series::new("capture_schema".into(), vec![b.schema.as_str(); n]).into(),
             Series::new("run_id".into(), vec![b.run_id.as_str(); n]).into(),
             Series::new("input_sha256".into(), vec![b.input_sha256.as_str(); n]).into(),
+            Series::new(
+                "model_contract_sha256".into(),
+                vec![b.model_contract_sha256.as_str(); n],
+            )
+            .into(),
             Series::new(
                 "replication_index".into(),
                 vec![b.replication_index as u64; n],
@@ -221,7 +265,20 @@ impl PartStore for ParquetPartStore {
         CODEC
     }
     fn encode_part(&self, b: &CaptureBatch, w: &mut dyn Write) -> Result<()> {
-        kairo_ecs_arrow::polars_interop::write_parquet_zstd(&mut self.dataframe(b)?, w).map_err(io)
+        if b.rows.is_empty() {
+            return Err(invalid("empty physical capture part"));
+        }
+        if format!("careops-ed/{}", env!("CARGO_PKG_VERSION")) != CODEC_PRODUCER {
+            return Err(invalid(
+                "producer version requires capture codec qualification",
+            ));
+        }
+        ParquetWriter::new(w)
+            .with_compression(ParquetCompression::Zstd(None))
+            .with_key_value_metadata(Some(KeyValueMetadata::from_static(file_provenance(b))))
+            .finish(&mut self.dataframe(b)?)
+            .map(|_| ())
+            .map_err(io)
     }
     fn write_part(&self, name: &str, b: &CaptureBatch, max: usize) -> Result<()> {
         if self.is_complete()? {
@@ -270,9 +327,19 @@ impl PartStore for ParquetPartStore {
         if md.num_rows == 0 || md.num_rows > self.limits.max_rows || decoded > cap {
             return Err(invalid("decoded part exceeds bounds"));
         }
-        let df =
-            kairo_ecs_arrow::polars_interop::read_parquet(Cursor::new(bytes)).map_err(invalid)?;
-        if df.width() != 22 {
+        let provenance: Vec<_> = md
+            .key_value_metadata
+            .as_deref()
+            .unwrap_or_default()
+            .iter()
+            .filter(|kv| kv.key.starts_with("careops."))
+            .map(|kv| (kv.key.clone(), kv.value.clone()))
+            .collect();
+        // Retain the vector until validation: converting to a map first could
+        // silently collapse duplicate reserved keys. Standard Arrow metadata
+        // remains the library's responsibility.
+        let df = reader.finish().map_err(invalid)?;
+        if df.width() != 23 {
             return Err(invalid("unexpected patient schema columns"));
         }
         let string = |name: &str, i: usize| -> Result<String> {
@@ -317,17 +384,28 @@ impl PartStore for ParquetPartStore {
             schema: string("capture_schema", 0)?,
             run_id: string("run_id", 0)?,
             input_sha256: string("input_sha256", 0)?,
+            model_contract_sha256: string("model_contract_sha256", 0)?,
             replication_index: usize::try_from(number("replication_index", 0)?).map_err(invalid)?,
             seed: number("seed", 0)?,
             first_sequence: usize::try_from(number("sequence", 0)?).map_err(invalid)?,
             rows: Vec::new(),
         };
+        if b.schema != crate::capture::SCHEMA
+            || b.model_contract_sha256.len() != 64
+            || !b
+                .model_contract_sha256
+                .bytes()
+                .all(|v| v.is_ascii_digit() || (b'a'..=b'f').contains(&v))
+        {
+            return Err(invalid("unsupported capture schema or model identity"));
+        }
         for i in 0..df.height() {
             if string("time_unit", i)? != b.time_unit
                 || string("schema", i)? != PATIENT_SCHEMA
                 || string("capture_schema", i)? != b.schema
                 || string("run_id", i)? != b.run_id
                 || string("input_sha256", i)? != b.input_sha256
+                || string("model_contract_sha256", i)? != b.model_contract_sha256
                 || number("replication_index", i)? != b.replication_index as u64
                 || number("seed", i)? != b.seed
                 || number("sequence", i)?
@@ -356,6 +434,19 @@ impl PartStore for ParquetPartStore {
                 },
             });
         }
+        let expected = file_provenance(&b);
+        if provenance.len() != expected.len()
+            || expected.iter().any(|(key, value)| {
+                provenance.iter().filter(|(k, _)| k == key).count() != 1
+                    || !provenance
+                        .iter()
+                        .any(|(k, v)| k == key && v.as_ref() == Some(value))
+            })
+        {
+            return Err(invalid(
+                "missing, duplicate or inconsistent capture file provenance",
+            ));
+        }
         Ok(b)
     }
     fn part_names(&self) -> Result<Vec<String>> {
@@ -376,6 +467,63 @@ impl PartStore for ParquetPartStore {
     }
     fn is_complete(&self) -> Result<bool> {
         Ok(self.path("manifest.json")?.exists())
+    }
+    fn prepare_recovery(&self, pending: &[usize]) -> Result<()> {
+        let orphaned: Vec<_> = self
+            .part_names()?
+            .into_iter()
+            .filter(|name| {
+                crate::capture::parse_part_name(name)
+                    .is_some_and(|(index, _)| pending.contains(&index))
+            })
+            .collect();
+        if orphaned.is_empty() {
+            return Ok(());
+        }
+        let recovery = self.root.join("recovery");
+        if recovery.exists() {
+            let metadata = fs::symlink_metadata(&recovery).map_err(io)?;
+            if !metadata.is_dir() || metadata.file_type().is_symlink() {
+                return Err(invalid("recovery path must be a real directory"));
+            }
+        } else {
+            fs::create_dir(&recovery).map_err(io)?;
+        }
+        File::open(&self.root)
+            .and_then(|f| f.sync_all())
+            .map_err(io)?;
+        let mut destination = None;
+        for index in 0..1_000_000 {
+            let attempt = recovery.join(format!("attempt-{index:08}"));
+            match fs::create_dir(&attempt) {
+                Ok(()) => {
+                    destination = Some(attempt);
+                    break;
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
+                Err(error) => return Err(io(error)),
+            }
+        }
+        let destination = destination.ok_or_else(|| invalid("too many preserved attempts"))?;
+        File::open(&recovery)
+            .and_then(|f| f.sync_all())
+            .map_err(io)?;
+        for name in orphaned {
+            fs::rename(self.path(&name)?, destination.join(name)).map_err(io)?;
+        }
+        File::open(&destination)
+            .and_then(|f| f.sync_all())
+            .map_err(io)?;
+        File::open(&self.root)
+            .and_then(|f| f.sync_all())
+            .map_err(io)?;
+        Ok(())
+    }
+    fn verify_complete(&self, reps: &[CapturedReplication]) -> Result<()> {
+        if self.completed_replications()? != reps {
+            return Err(invalid("completed capture/manifest mismatch"));
+        }
+        Ok(())
     }
     fn complete(&self, reps: &[CapturedReplication]) -> Result<()> {
         let bytes = serde_json::to_vec(&Manifest {

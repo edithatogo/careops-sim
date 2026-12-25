@@ -282,3 +282,46 @@ fn test_unsupported_multi_role_rejection_and_composite_team() {
     assert!(validate_procedure_staffing(ProcedureKind::Resuscitation, true).is_ok());
     assert!(validate_procedure_staffing(ProcedureKind::AssistedTransfer, true).is_ok());
 }
+
+#[test]
+fn failed_phased_claim_restores_available_and_reserved_bays() {
+    let eligibilities = sample_eligibilities();
+    for reserved in [false, true] {
+        for (staff_count, role, expected) in [
+            (0, "role.ed_doctor", OperationalError::Unavailable),
+            (1, "not.eligible", OperationalError::Ineligible),
+        ] {
+            let mut bay = TreatmentBay::available();
+            if reserved {
+                bay.reserve(u64::MAX).unwrap();
+            }
+            let previous_bay = bay.clone();
+            let mut shift = StaffShift::new(staff_count);
+            let previous_shift = shift.clone();
+            let result = execute_phased_claim(
+                &mut bay,
+                u64::MAX,
+                &mut shift,
+                &eligibilities,
+                TaskClaimTarget {
+                    role_id: role,
+                    task_class_id: "task.clinical_assessment",
+                    zone_id: "zone.acute",
+                    location_id: "bay_1",
+                },
+            );
+            assert_eq!(result, Err(expected));
+            assert_eq!(bay, previous_bay, "failed claim changed bay state");
+            assert_eq!(shift, previous_shift, "failed claim changed staff state");
+        }
+    }
+}
+
+#[test]
+fn rejected_break_preserves_empty_roster_regression() {
+    // Minimal counterexample from the fixed-seed rollback mutation control.
+    let mut shift = StaffShift::new(0);
+    let before = shift.clone();
+    assert_eq!(shift.begin_break(1), Err(OperationalError::CapacityInUse));
+    assert_eq!(shift, before);
+}

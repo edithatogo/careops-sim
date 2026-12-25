@@ -1,16 +1,16 @@
 # Handoff
 
 ## Summary
-R10 entry/reference phase accepted on 30 October 2026 for merged remote source e65570b and Kairos 0741026. R11.1 preparation is next; runtime Polars replacement remains pending. See [phase review](review-report.md#r10-phase-review-and-acceptance--30-october-2026).
+Planning registered; no runtime implementation or acceptance. User choices incorporated; library versions remain candidates until qualification.
 
 ## Follow-up issues
-Bind and qualify the exact source/dependency/feature matrix during each affected R11/R12 packet. Any unsupported interchange or memory requirement blocks affected replacement; no invented fallback engine.
+Resolve exact source/dependency/feature matrix in first phase. Any unsupported interchange or memory requirement blocks affected replacement; no invented fallback engine.
 
 ## Integration notes
 Kairos delivery precedes parent CareOps pin and processing migration. Both planning changes must be integrated into their repositories; worktree commits are not main-branch integration. No release/push authority inferred.
 
 ## Phase closeout evidence
-R10 is accepted as scoped in the dated phase review. Remaining phases must record `$conductor-review`, accepted fixes, rejected findings, command/cwd/toolchain/seed/input hashes, exit statuses and artifacts, commit SHA, pushed ref or explicit blocker, and next-phase decision. Run `pwsh -NoProfile -File scripts/validate_conductor_git_closeout.ps1 -RequireCleanWorkingTree` in Kairos; use parent harness and clean-tree verification for CareOps. Planning validation is not runtime proof.
+Implementation phases are pending. Each must record `$conductor-review`, accepted fixes, rejected findings, command/cwd/toolchain/seed/input hashes, exit statuses and artifacts, commit SHA, pushed ref or explicit blocker, and next-phase decision. Run `pwsh -NoProfile -File scripts/validate_conductor_git_closeout.ps1 -RequireCleanWorkingTree` in Kairos; use parent harness and clean-tree verification for CareOps. Planning validation is not runtime proof.
 
 Planning-only validation and refinements: [review report](review-report.md). R11–R14 remain pending; the original planning review is historical.
 
@@ -78,3 +78,4 @@ The newer qualified dependency graph passes local workspace/fuzz policy; earlier
 Zstd/version/licence blockers above remain historical receipts. R11.1 stays a
 scoped test-deliverable acceptance; this repair does not check off R11.2–R11.4
 or authorize duplicate work in the original checkout.
+Planning-only validation and refinements: [review report](review-report.md). All implementation phases remain pending.

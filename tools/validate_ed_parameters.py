@@ -9,8 +9,16 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft202012Validator
-from jsonschema.exceptions import SchemaError
+try:
+    from jsonschema import Draft202012Validator
+    from jsonschema.exceptions import SchemaError
+except ImportError:
+    try:
+        import _harness_env  # noqa: F401
+    except ImportError:
+        from tools import _harness_env  # noqa: F401
+    from jsonschema import Draft202012Validator
+    from jsonschema.exceptions import SchemaError
 
 
 def _read_json(path: Path, label: str) -> Any:

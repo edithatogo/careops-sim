@@ -128,15 +128,27 @@ class MaintenanceSchedulerTests(unittest.TestCase):
 
     def test_no_change_silence_on_clean_repository(self) -> None:
         """Runs all 4 maintenance jobs on clean repository; asserts zero drift, silence, minimal noise."""
-        repo_root = Path(__file__).resolve().parents[1]
+        repo_root = self.root
+        (repo_root / "tests/test_clean.py").write_text(
+            "import unittest\nfrom pathlib import Path\n"
+            "class CleanFixture(unittest.TestCase):\n"
+            "    def test_executes(self):\n"
+            "        Path('extended-test-executed').write_text('passed')\n"
+            "        self.assertEqual(2 + 2, 4)\n",
+            encoding="utf-8",
+        )
         state_file = self.root / "clean-repo-state.json"
         scheduler = MaintenanceScheduler(root=repo_root, state_file=state_file)
 
         f_stdout = io.StringIO()
         f_stderr = io.StringIO()
         with patch("sys.stdout", f_stdout), patch("sys.stderr", f_stderr):
+            extended_result = run_extended_tests(repo_root)
             report = scheduler.run(silent_on_clean=True, verbose=False)
 
+        self.assertEqual(extended_result.status, JobStatus.SUCCESS)
+        self.assertEqual(extended_result.exit_code, 0)
+        self.assertEqual((repo_root / "extended-test-executed").read_text(), "passed")
         # Asserts all 4 jobs pass
         self.assertEqual(len(report.results), 4)
         for job_res in report.results:

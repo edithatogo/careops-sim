@@ -3,6 +3,8 @@
 pub mod error;
 pub mod jurisdiction;
 pub mod layered;
+#[path = "../profile.rs"]
+pub mod pack;
 pub mod provenance;
 pub mod site;
 

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic implementation-neutral acceptance oracle for A2.2; no clinical defaults or production timezone database.",
+  "capability_cases": [
+    {
+      "case_id": "capability.required_subset_matches",
+      "required": ["resuscitation", "monitoring"],
+      "available": ["monitoring", "resuscitation", "negative_pressure"],
+      "matches": true
+    },
+    {
+      "case_id": "capability.missing_required_fails",
+      "required": ["resuscitation", "monitoring"],
+      "available": ["monitoring"],
+      "matches": false
+    },
+    {
+      "case_id": "capability.extra_available_is_allowed",
+      "required": ["monitoring"],
+      "available": ["monitoring", "negative_pressure"],
+      "matches": true
+    }
+  ],
+  "resource_snapshots": [
+    {
+      "case_id": "capacity.conserve_physical_assets_at_each_snapshot",
+      "physical_count": 3,
+      "equipment_overlay_count": 2,
+      "staff_pool_count": 1,
+      "assets": [
+        {"asset_id": "space-a", "state": "occupied", "equipment": ["monitoring"]},
+        {"asset_id": "space-b", "state": "open", "equipment": []},
+        {"asset_id": "space-c", "state": "cleaning", "equipment": ["monitoring"]}
+      ]
+    },
+    {
+      "case_id": "capacity.state_counts_are_disjoint_but_qualification_is_an_overlay",
+      "physical_count": 3,
+      "equipment_overlay_count": 2,
+      "staff_pool_count": 1,
+      "assets": [
+        {"asset_id": "space-a", "state": "cleaning", "equipment": ["monitoring"]},
+        {"asset_id": "space-b", "state": "reserved", "equipment": []},
+        {"asset_id": "space-c", "state": "unavailable", "equipment": ["monitoring"]}
+      ]
+    }
+  ],
+  "shared_pool_cases": [
+    {
+      "case_id": "shared_staff.distinct_rooms_share_one_pool",
+      "pool_id": "staff.acute-nurse",
+      "pool_capacity": 1,
+      "simultaneous_requests": [
+        {"request_id": "request.a", "room_id": "space-a", "start": 0, "end": 5},
+        {"request_id": "request.b", "room_id": "space-b", "start": 0, "end": 5}
+      ],
+      "valid_grant_schedules": [
+        [
+          {"request_id": "request.a", "room_id": "space-a", "start": 0, "end": 5},
+          {"request_id": "request.b", "room_id": "space-b", "start": 5, "end": 10}
+        ],
+        [
+          {"request_id": "request.b", "room_id": "space-b", "start": 0, "end": 5},
+          {"request_id": "request.a", "room_id": "space-a", "start": 5, "end": 10}
+        ]
+      ],
+      "expected_peak_claims": 1
+    }
+  ],
+  "calendar_cases": [
+    {
+      "case_id": "calendar.synthetic_spring_forward_gap",
+      "transition": "offset changes from -300 to -240 minutes",
+      "samples": [
+        {"utc_minute": 419, "offset_minutes": -300, "expected_local_minute": 119},
+        {"utc_minute": 420, "offset_minutes": -240, "expected_local_minute": 180}
+      ],
+      "expected_wall_gap": [120, 179]
+    },
+    {
+      "case_id": "calendar.synthetic_fall_back_repeated_wall_minute",
+      "transition": "offset changes from -240 to -300 minutes",
+      "samples": [
+        {"utc_minute": 330, "offset_minutes": -240, "expected_local_minute": 90},
+        {"utc_minute": 390, "offset_minutes": -300, "expected_local_minute": 90}
+      ],
+      "expected_distinct_utc_instants": true
+    }
+  ]
+}

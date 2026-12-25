@@ -3,7 +3,11 @@ import json
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+try:
+    from jsonschema import Draft202012Validator
+except ImportError:
+    import tools._harness_env  # noqa: F401
+    from jsonschema import Draft202012Validator
 
 from tools.validate_abm_catalogue import validate_catalogues, validate_family
 

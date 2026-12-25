@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "packet_id": "R10.1.acceptance",
+  "task_id": "R10.1",
+  "target_repo": ".",
+  "base_commit": "1d82db5d377584c7bff9b55b4cb42e966f1421b7",
+  "model_role": "coordinator",
+  "model_candidate": "gpt-6.1-sol",
+  "objective": "Accept the verified Kairos Track 70 Phase 4 external gate using the corrected canonical closeout receipt, exact PR head checks and passing receipt-reconciliation validation; retain the stale handoff SHA as a caveat and do not change the CareOps pin.",
+  "context_paths": [
+    ".gitmodules",
+    "conductor/tracks/polars_data_processing_20261022/packets/R10.1.external-gate.json",
+    "conductor/tracks/birthing_suite_delivery_20261020/packets/B1.4.acceptance.json"
+  ],
+  "input_hashes": {
+    ".gitmodules": "75e474293e157b8f5d6a73b7f0cac46ed68d340b18080ed34f94028af1f8af6d",
+    "conductor/tracks/polars_data_processing_20261022/packets/R10.1.external-gate.json": "5a891fbd534e3821455c2eb39bfa8f7c9a4904a8b88e5023fe07c337b5eaa9b6",
+    "conductor/tracks/birthing_suite_delivery_20261020/packets/B1.4.acceptance.json": "729db1aec2ec70b574ed39215ffca48c0bfa46f9c6483e5204ce9c3751301877"
+  },
+  "write_paths": [
+    "conductor/tracks/polars_data_processing_20261022/packets/R10.1.acceptance.json",
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.1-upstream-gate-20261027/README.md",
+    "conductor/tracks/polars_data_processing_20261022/plan.md",
+    "conductor/tracks/polars_data_processing_20261022/index.md",
+    "conductor/tracks.md",
+    "conductor/current-state.json",
+    "conductor/execution/tasks.json"
+  ],
+  "protected_paths": [
+    ".git",
+    "Cargo.toml",
+    "Cargo.lock",
+    "crates",
+    "libs/kairos",
+    "tests",
+    "model-inputs"
+  ],
+  "leaf_dependencies": [
+    "R3.4"
+  ],
+  "interface_contract": "conductor/tracks/polars_data_processing_20261022/spec.md#Dependencies; plan.md#R10; packet R10.1.external-gate and evidence receipt reviewed at exact candidate 1d82db5.",
+  "steps": [
+    "Verify the receipt records the reviewer-agent no-findings determination on candidate 1d82db5 and the exact external evidence.",
+    "Mark R10.1 accepted with the stale handoff SHA caveat and evidence link; update index and registry.",
+    "Set the next serial task to R10.2 inventory; preserve the existing Kairos pin and all birthing state.",
+    "Rebuild task catalog and run task/context checks and git diff --check."
+  ],
+  "verification": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/tasks.py",
+        "build"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Generated catalog reflects R10.1 accepted and keeps R10.2 available."
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/tasks.py",
+        "check"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Task graph and dependency edges are valid."
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/context.py",
+        "check"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "Track links and phase structure are valid."
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": ".",
+      "expected_exit": 0,
+      "oracle": "No whitespace errors."
+    }
+  ],
+  "acceptance": [
+    "R10.1 is marked accepted only after reviewed exact evidence.",
+    "Canonical commit 5692e6a is identified; PR304 head checks and PR306 reconciliation validation are recorded.",
+    "The nonexistent dc35ce9 handoff reference remains disclosed as a stale caveat.",
+    "Parent pin remains 44261eb; next action is R10.2 inventory."
+  ],
+  "result_path": "conductor/tracks/polars_data_processing_20261022/evidence/r10.1-upstream-gate-20261027/README.md",
+  "stop_conditions": [
+    "Any reviewer finding contradicts the acceptance rationale",
+    "Any input/preimage drift occurs",
+    "Any edit changes libs/kairos or the parent pin",
+    "Task/context validation fails."
+  ],
+  "size_exception": "Coordinator gate acceptance synchronizes six bounded documentation/state outputs including generated task catalog; no runtime or submodule source is changed.",
+  "status": "prepared",
+  "output_preimage_hashes": {
+    "conductor/tracks/polars_data_processing_20261022/evidence/r10.1-upstream-gate-20261027/README.md": "39e29b7d3afdec96c2946639e6b2882fd07f2ba8085a31c17a102f5c63d18b85",
+    "conductor/tracks/polars_data_processing_20261022/plan.md": "894a7f5b1271fd556b37aa00ee6a345026f2aeb16d42fa322826455437d0b5f3",
+    "conductor/tracks/polars_data_processing_20261022/index.md": "d64bfa05e530bb5db3ec87b95bd9399e1e7c9daae1d7270a4c4178990b4bc9b6",
+    "conductor/tracks.md": "f8e2a4d7bb82b754b9d9cc684c8d27bd75db99df6a704848655cd7a81efa8bb3",
+    "conductor/current-state.json": "59be795821051731da0616658a034cb23b7d6af1145dcb8d3c2cc70b55ee6c7e",
+    "conductor/execution/tasks.json": "b92b09b10bf9978bb796b8aa864783bf6cf9bdca82906db54522fa7c6cbf3472"
+  }
+}

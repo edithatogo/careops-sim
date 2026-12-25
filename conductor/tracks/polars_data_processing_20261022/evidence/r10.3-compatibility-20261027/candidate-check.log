@@ -1,0 +1,22 @@
+    Checking kairo-ecs-core v0.0.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/libs/kairos/crates/kairo-ecs-core)
+    Checking kairo-ecs-rng v0.0.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/libs/kairos/crates/kairo-ecs-rng)
+    Checking careops-sim v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim)
+    Checking careops-core v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/crates/careops-core)
+    Checking kairo-ecs-state v0.0.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/libs/kairos/crates/kairo-ecs-state)
+    Checking kairo-ecs-des v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/libs/kairos/crates/kairo-ecs-des)
+    Checking careops-ed v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/crates/careops-ed)
+    Checking careops-birthing v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/crates/careops-birthing)
+error[E0599]: no method named `peek_next` found for struct `Scheduler` in the current scope
+   --> crates/careops-ed/src/pathway.rs:269:38
+    |
+269 |     while let Some(next) = scheduler.peek_next() {
+    |                                      ^^^^^^^^^ method not found in `Scheduler`
+
+error[E0599]: no method named `peek_next` found for struct `Scheduler` in the current scope
+   --> crates/careops-ed/src/pathway.rs:274:45
+    |
+274 |         while let Some(preview) = scheduler.peek_next() {
+    |                                             ^^^^^^^^^ method not found in `Scheduler`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `careops-ed` (lib) due to 2 previous errors

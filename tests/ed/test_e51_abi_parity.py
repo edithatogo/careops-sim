@@ -26,7 +26,12 @@ try:
     import jsonschema
     HAS_JSONSCHEMA = True
 except ImportError:
-    HAS_JSONSCHEMA = False
+    try:
+        import tools._harness_env  # noqa: F401
+        import jsonschema
+        HAS_JSONSCHEMA = True
+    except ImportError:
+        HAS_JSONSCHEMA = False
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CONTRACTS_DIR = REPO_ROOT / "apps" / "dashboard" / "contracts"

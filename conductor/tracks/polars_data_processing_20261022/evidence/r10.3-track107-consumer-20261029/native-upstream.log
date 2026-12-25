@@ -1,0 +1,234 @@
+   Compiling kairo-ecs-types v0.0.0 (<KAIROS_WORKTREE>/crates/kairo-ecs-types)
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling rand_core v0.10.1
+   Compiling libc v0.2.186
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.4
+   Compiling getrandom v0.4.3
+   Compiling autocfg v1.5.0
+   Compiling zmij v1.0.21
+   Compiling kairo-ecs-rng v0.0.0 (<KAIROS_WORKTREE>/crates/kairo-ecs-rng)
+   Compiling kairo-ecs-core v0.0.0 (<KAIROS_WORKTREE>/crates/kairo-ecs-core)
+   Compiling serde v1.0.229
+   Compiling num-traits v0.2.19
+   Compiling kairo-ecs-state v0.0.0 (<KAIROS_WORKTREE>/crates/kairo-ecs-state)
+   Compiling serde_json v1.0.154
+   Compiling kairo-ecs-des v0.1.0 (<KAIROS_WORKTREE>/crates/kairo-ecs-des)
+   Compiling rand_xorshift v0.5.0
+   Compiling chacha20 v0.10.2
+   Compiling unarray v0.1.4
+   Compiling memchr v2.8.0
+   Compiling regex-syntax v0.8.10
+   Compiling itoa v1.0.18
+   Compiling rand v0.10.3
+   Compiling bitflags v2.13.2
+   Compiling core_detect v1.0.0
+   Compiling syn v3.0.6
+   Compiling proptest v1.12.0
+   Compiling serde_derive v1.0.229
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.42s
+     Running unittests src/lib.rs (.artifacts/r10.3-backport/target/debug/deps/kairo_ecs_core-2659b798b4e84162)
+
+running 25 tests
+test linked_entity::tests::test_lifecycle_policy_codes ... ok
+test linked_entity::tests::test_model_entity_id_and_display ... ok
+test linked_entity::tests::test_telemetry_batch_empty_and_methods ... ok
+test linked_entity::tests::test_linked_entity_error_display ... ok
+test linked_entity::tests::test_parent_child_binding_and_spawn_relationship ... ok
+test linked_entity::tests::test_relationship_kind_codes ... ok
+test linked_entity::tests::test_relationship_lifecycle_event_variants ... ok
+test tests::cancellation_rejects_unknown_and_dispatched_events ... ok
+test linked_entity::tests::test_parse_ndjson_line_errors ... ok
+test tests::cancellation_skips_event_without_reordering_rest ... ok
+test tests::cancelled_future_event_does_not_force_limit_after_active_events_finish ... ok
+test tests::core_status_codes_match_the_ffi_contract ... ok
+test tests::dispatches_by_time_priority_then_sequence ... ok
+test tests::facade_exposes_scheduler_stats_snapshot ... ok
+test tests::facade_maps_cancellation_and_limit_statuses ... ok
+test tests::facade_reports_invalid_priority_without_scheduling ... ok
+test tests::facade_schedules_steps_and_exposes_status_codes ... ok
+test tests::recording_scheduler_exposes_cancel_run_and_state ... ok
+test tests::run_for_is_bounded ... ok
+test tests::run_for_with_zero_limit_reports_limit_reached ... ok
+test tests::run_until_or_for_does_not_dispatch_past_time_limit_with_remaining_budget ... ok
+test tests::run_until_or_for_reports_limit_reached_when_event_budget_is_exhausted_first ... ok
+test tests::run_until_or_for_stops_on_bounds ... ok
+test tests::run_until_stops_at_time_limit ... ok
+test tests::scheduler_stats_track_scheduled_cancelled_dispatched_and_pending ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/conformance_fixtures.rs (.artifacts/r10.3-backport/target/debug/deps/conformance_fixtures-521496b17b31f4aa)
+
+running 4 tests
+test conformance_deterministic_ordering ... ok
+test conformance_cancellation ... ok
+test conformance_rng_replay ... ok
+test conformance_zero_delay_guard ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (.artifacts/r10.3-backport/target/debug/deps/integration-cb20a33ca2b52f41)
+
+running 8 tests
+test test_cancel_then_schedule ... ok
+test test_deterministic_replay ... ok
+test test_empty_scheduler ... ok
+test test_run_for_bounds ... ok
+test test_run_until_bounds ... ok
+test test_trace_recorder ... ok
+test test_zero_delay_guard ... ok
+test test_large_event_count ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/relationship_telemetry_export.rs (.artifacts/r10.3-backport/target/debug/deps/relationship_telemetry_export-e8ef7f08c0b17578)
+
+running 4 tests
+test test_relationship_telemetry_self_cycle_rejection ... ok
+test test_relationship_telemetry_schema_version_validation ... ok
+test test_relationship_telemetry_duplicate_attached_link_rejection ... ok
+test test_relationship_telemetry_batch_roundtrip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scheduler_properties.rs (.artifacts/r10.3-backport/target/debug/deps/scheduler_properties-0201516cd8458a3e)
+
+running 3 tests
+test repeated_equal_priority_events_keep_their_insertion_sequence ... ok
+test generated_events_follow_time_priority_and_insertion_order ... ok
+test generated_cancellations_remove_only_selected_events ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/track106_scheduler_preview.rs (.artifacts/r10.3-backport/target/debug/deps/track106_scheduler_preview-05484d4b0464c58d)
+
+running 3 tests
+test peek_on_an_empty_scheduler_returns_none_without_dispatch ... ok
+test peek_keeps_live_events_cancellable_and_returns_none_when_only_cancelled_events_remain ... ok
+test peek_returns_the_next_live_event_without_changing_observable_state ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (.artifacts/r10.3-backport/target/debug/deps/kairo_ecs_des-2b5de5e01d14ad3d)
+
+running 6 tests
+test tests::schedule_and_step ... ok
+test tests::resource_request_blocks ... ok
+test tests::des_context_creates ... ok
+test tests::des_resource_preemption_reneging_simpy_parity ... ok
+test tests::trajectory_reports_event_budget_limit ... ok
+test tests::trajectory_records_scheduler_order ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boundary_channel_transit_delay.rs (.artifacts/r10.3-backport/target/debug/deps/boundary_channel_transit_delay-329472c3c4d7cb7c)
+
+running 4 tests
+test test_uniform_and_exponential_transit_distributions_replay_deterministically ... ok
+test test_boundary_channel_expiry_and_cancellation ... ok
+test test_boundary_channel_bounded_capacity_backpressure ... ok
+test test_fixed_transit_delay_preserves_ticks_and_tie_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/careops_staged_allocation_compatibility.rs (.artifacts/r10.3-backport/target/debug/deps/careops_staged_allocation_compatibility-aa42f63b2acac7b6)
+
+running 4 tests
+test invalid_times_and_zero_capacity_are_rejected_without_mutation ... ok
+test handles_from_another_runtime_cannot_alias_local_ids ... ok
+test capacity_one_contention_promotes_fifo_request_after_scheduled_release ... ok
+test large_capacity_is_preserved_without_narrowing ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/des_integration.rs (.artifacts/r10.3-backport/target/debug/deps/des_integration-98de66d837ef6a33)
+
+running 4 tests
+test parallel_resources ... ok
+test resource_queue_fifo ... ok
+test resource_not_found ... ok
+test factory_bottleneck_smoke ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/des_resource_queue_v1.rs (.artifacts/r10.3-backport/target/debug/deps/des_resource_queue_v1-b143d95939841521)
+
+running 2 tests
+test des_resource_queue_v1_preserves_fifo_admission ... ok
+test des_resource_queue_v1_replays_fixed_tick_trajectory_order ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/egress_sink_backpressure.rs (.artifacts/r10.3-backport/target/debug/deps/egress_sink_backpressure-43c9974c4d1318b3)
+
+running 2 tests
+test test_egress_sink_compensation_promotes_waiting_boarding_holds ... ok
+test test_egress_sink_reservation_vs_occupancy_accounting ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/independent_stream_rng_reproducibility.rs (.artifacts/r10.3-backport/target/debug/deps/independent_stream_rng_reproducibility-33b0b4f987ab32a3)
+
+running 2 tests
+test test_multithreaded_or_worker_stream_domain_noninterference ... ok
+test test_independent_entity_stream_isolation_and_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/inter_unit_entity_conservation.rs (.artifacts/r10.3-backport/target/debug/deps/inter_unit_entity_conservation-8c41baf08b3fcea9)
+
+running 1 test
+test test_two_depot_inter_unit_entity_conservation_and_idempotency ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/non_markovian_survival_clock_oracle.rs (.artifacts/r10.3-backport/target/debug/deps/non_markovian_survival_clock_oracle-ad5ab634186a52b9)
+
+running 3 tests
+test test_weibull_and_gompertz_age_dependent_hazard_progression ... ok
+test test_transport_pause_and_resume_preserves_integrated_hazard ... ok
+test test_covariate_update_with_residual_hazard_retention ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (.artifacts/r10.3-backport/target/debug/deps/kairo_ecs_rng-16b1885f1dc865fb)
+
+running 5 tests
+test tests::different_run_seeds_diverge ... ok
+test tests::distinct_entity_inputs_diverge ... ok
+test tests::entity_seed_is_reproducible ... ok
+test tests::entity_stream_replays_exactly ... ok
+test tests::stream_replays_from_run_seed ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/competing_hazards_sampling_invariance.rs (.artifacts/r10.3-backport/target/debug/deps/competing_hazards_sampling_invariance-e114d003643e8494)
+
+running 4 tests
+test test_tie_breaking_order_policies ... ok
+test test_piecewise_constant_and_zero_hazard_invariance ... ok
+test test_right_censoring_boundary_behavior ... ok
+test test_analytic_exponential_cause_specific_incidence ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests kairo_ecs_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kairo_ecs_des
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kairo_ecs_rng
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -30,7 +30,7 @@ fn finish(
     output: Option<&Path>,
 ) -> Result<BatchRunDocument, ValidationError> {
     let summaries: Vec<_> = results.into_iter().map(|r| r.summary).collect();
-    let (mean, se, completion) = compute_batch_aggregates(&summaries);
+    let (mean, se, completion) = compute_batch_aggregates(&summaries)?;
     let doc = BatchRunDocument {
         schema_version: 2,
         batch_id: config.batch_id.clone(),
@@ -74,6 +74,7 @@ pub(crate) fn run(
     cancel: Option<&CancellationToken>,
     progress: Option<&(dyn Fn(BatchProgress) + Send + Sync)>,
 ) -> Result<BatchRunDocument, ValidationError> {
+    capture::validate_config(config).map_err(error)?;
     if cancel.is_some_and(|token| token.is_cancelled()) {
         return Err(ValidationError::new(
             ExitCodeDef::Interrupted,
@@ -125,10 +126,23 @@ pub(crate) fn run(
     .map_err(error);
     if let Err(e) = &results {
         if let Some(root) = output {
+            // Report only durably acknowledged progress. If the journal cannot
+            // be validated, preserve the original failure and do not fabricate
+            // a zero-completion marker.
+            let checkpoint = capture::read_checkpoint(&source.directory.join("checkpoint.json"))
+                .map_err(|cause| {
+                    ValidationError::new(
+                        e.code,
+                        format!("{}; durable progress unavailable: {cause}", e.message),
+                    )
+                })?;
+            let expected =
+                capture::metadata(scenario, config, source.limits, &store).map_err(error)?;
+            capture::check_binding(&checkpoint, &expected).map_err(error)?;
             let marker = crate::disposition::batch_runner::PartialBatchMarker {
                 status: "incomplete".into(),
                 batch_id: config.batch_id.clone(),
-                completed_replications: 0,
+                completed_replications: checkpoint.completed_replications.len(),
                 total_replications: config.replications,
                 error: e.message.clone(),
             };
@@ -200,9 +214,13 @@ pub(crate) fn export_source(
     let store = ParquetPartStore::open(&source.directory, source.limits).map_err(error)?;
     let checkpoint =
         capture::read_checkpoint(&source.directory.join("checkpoint.json")).map_err(error)?;
-    let meta = checkpoint.metadata;
-    let expected =
+    let meta = checkpoint.metadata.clone();
+    let mut expected =
         capture::metadata(scenario, &meta.config, source.limits, &store).map_err(error)?;
+    // Read-only analysis checks the recorded producer identity; only execution
+    // recovery requires this reader's current compiled model identity.
+    expected.model_contract_sha256 = meta.model_contract_sha256.clone();
+    capture::check_binding(&checkpoint, &expected).map_err(error)?;
     let reps = store.completed_replications().map_err(error)?;
     if meta != expected
         || doc.status != "complete"
@@ -219,7 +237,7 @@ pub(crate) fn export_source(
             "capture/document binding mismatch",
         ));
     }
-    let (mean, se, rate) = compute_batch_aggregates(&doc.replications);
+    let (mean, se, rate) = compute_batch_aggregates(&doc.replications)?;
     if (
         doc.aggregate_mean_wait,
         doc.aggregate_std_error,

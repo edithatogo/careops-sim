@@ -6,7 +6,14 @@ import json
 import sys
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
+try:
+    from jsonschema import Draft202012Validator, FormatChecker
+except ImportError:
+    try:
+        import _harness_env  # noqa: F401
+    except ImportError:
+        from tools import _harness_env  # noqa: F401
+    from jsonschema import Draft202012Validator, FormatChecker
 
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / "model-inputs/ed/schema/source-verification-record.schema.json"

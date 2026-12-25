@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "parent_base": "87439c391d5f677da10abbfaa2724f43766d5b52",
+  "upstream_base": "5692e6a9ee866131262d60103a84e2544dc51e4a",
+  "upstream_compatibility_commit": "7e304c9c59874cd63e7ed6667a99cfb5c617f52e",
+  "owner_chat": "01a1876f-9b26-71e0-b55c-daeb9d9a1335",
+  "status": "local_compatibility_verified_full_R10.3_acceptance_pending",
+  "toolchains": {
+    "rust": "1.99.1",
+    "cargo": "1.99.1",
+    "parent_python": "3.15.1",
+    "upstream_harness_python": "3.15.2"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--workspace"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 0,
+      "passed": 562,
+      "ignored": 0
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--release",
+        "-p",
+        "careops-ed-cli"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/ed_benchmarks.py",
+        "--binary",
+        ".artifacts/r10.3-track107/target/release/careops-ed",
+        "--output",
+        ".artifacts/r10.3-track107/benchmark.json"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 0,
+      "measurements": 26,
+      "seed": 7,
+      "summary_parity": true
+    },
+    {
+      "argv": [
+        "cargo",
+        "audit",
+        "--json"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 0,
+      "vulnerabilities": 0,
+      "warnings": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 1,
+      "run": 747,
+      "failures": 4,
+      "errors": 3,
+      "baseline_reproduced": true
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 101,
+      "failure": "Existing useless_vec in unchanged crates/careops-birthing/tests/runtime_conformance.rs:152"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "-p",
+        "careops-core",
+        "--test",
+        "allocation_kairos_conformance",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "tools/context.py",
+        "check"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 0,
+      "historical_links_retargeted_to_original_pin": 14
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "fix(compat): qualify staged Kairos API without RNG drift"
+      ],
+      "cwd": "<CAREOPS_WORKTREE>",
+      "exit_code": 1,
+      "blocker": "Existing privacy hook requires worktree registration; supported additive installer not found. No hook or registry bypass."
+    }
+  ],
+  "baseline_python_failures": [
+    "test_accepts_full_bound_baseline_and_exact_equivalence_boundaries (test_quality_mutations.MutationGateTests.test_accepts_full_bound_baseline_and_exact_equivalence_boundaries)",
+    "test_accepts_single_locked_argument_in_recorded_commands (test_quality_mutations.MutationGateTests.test_accepts_single_locked_argument_in_recorded_commands)",
+    "test_cli_validates_json_and_writes_report_or_stderr_failure (test_quality_mutations.MutationGateTests.test_cli_validates_json_and_writes_report_or_stderr_failure)",
+    "test_exact_runtime_resolved_cargo_path_must_be_supplied (test_quality_mutations.MutationGateTests.test_exact_runtime_resolved_cargo_path_must_be_supplied)",
+    "test_no_change_silence_on_clean_repository (test_d51_maintenance_scheduler.MaintenanceSchedulerTests.test_no_change_silence_on_clean_repository)",
+    "test_rejects_historical_catalog_for_current_binding (test_quality_mutations.MutationGateTests.test_rejects_historical_catalog_for_current_binding)",
+    "test_rejects_historical_source_binding (test_quality_mutations.MutationGateTests.test_rejects_historical_source_binding)"
+  ],
+  "logs": {
+    "missing-api.log": {
+      "raw_sha256": "773ee4401241eeb8169b74012b9524c0ad47ede00aaedb734943acd1adc3a3b6",
+      "retained_sha256": "1b48da1f68b14e7406a5acaefb5188efda0ec6bafbb224352282a76d66f65275"
+    },
+    "rejected-main-workspace.log": {
+      "raw_sha256": "44bde2777d596cc86cd3f4bf6e8869cde72caf435ffa44b517aa54e873253ee6",
+      "retained_sha256": "89b9d6fa5488f719af2391b821b5c74c1a2dc4937c9a1b2a947a2782745bf52f"
+    },
+    "native-workspace.log": {
+      "raw_sha256": "fd884424fd621d85446041a0ce5912a9255b2e9a9129d5f43a0bd2e7b6925d29",
+      "retained_sha256": "086800f6b6cc6b7c85e0cdc35ce11fb0db14699fde65741db1ad7d6624f75cb9"
+    },
+    "native-upstream.log": {
+      "raw_sha256": "cd7c8cb5b4415e504d31264c71e967b23797bff5f57a3f3565d708b7655b19f0",
+      "retained_sha256": "12fd1f0d3f792440c694ccb4183634283e710690fa712e9409a533ccdf3c8a21"
+    },
+    "baseline-mutation-tests.log": {
+      "raw_sha256": "35a0dff2aef76ea725c9d7aeeafb1a1641f78dd2d7da348cead3de9abdcf2d26",
+      "retained_sha256": "0fd565231a11a75b7172d35c1e4f70ce471e776093e24635d6e48fa13850304c"
+    },
+    "baseline-maintenance-tests.log": {
+      "raw_sha256": "77eb3ade632882606158e3603920ce39b64a9e9f91d196e490c95a420fdd60ba",
+      "retained_sha256": "1d3a4f00fdbb7f42bdbb0a5f8a282fd5e011bd3967b90175fb06e5d922b2b1da"
+    },
+    "release-build.log": {
+      "raw_sha256": "4ef37afd011a841c77689e2449aee41e4fcb2343c9f92d6701422c57466a5a13",
+      "retained_sha256": "ba6b8231124d1722e009fb14c44d020a623eb46ef837920c98eb4fe81cdf72f5"
+    },
+    "audit.json": {
+      "raw_sha256": "e5a88b0a059fbaf157adbffbe734c1c947e8943209e2a574969637f54df7e26f",
+      "retained_sha256": "e5a88b0a059fbaf157adbffbe734c1c947e8943209e2a574969637f54df7e26f"
+    },
+    "upstream-clippy.log": {
+      "raw_sha256": "8671f63bb65072faa858d913ded149966da932acf4ee968ea5bd4c236c6c167d",
+      "retained_sha256": "a002560ebf30f6d354450cdae87f381aa5dd9f75121915d3d21989476c9eeee6"
+    }
+  },
+  "python_tests_raw_sha256": "b955c300be94267e34f556979a13f4bd40678fa6d9e4717835c3eb9c8bdca98f",
+  "source_hashes": {
+    "Cargo.toml": "6cd0fb6ef6cd21028b203a73579b06ffb7a4309764d299bf03fab6c2f77e4e4b",
+    "Cargo.lock": "46f3719635a7b311e017127d24208ca1ce95e57b61d4d3aa15a47515d25edf1a",
+    "crates/careops-core/tests/allocation_kairos_conformance.rs": "235c96bb5c754e7a6e9abddb2ea91f8bca6ecbb1f1c0a31795bded5a229e9a46",
+    "crates/careops-ed/src/arrivals.rs": "139ec1e37c5be167bf703d866bf2886ae9af0ed75040b953ad9bd77af456b0bd",
+    "crates/careops-ed/src/pathway.rs": "145da08ca7d45e6f9ee8c8eea0a0d08a11efd58f01ceb62d6aa19cf80b689ad6"
+  },
+  "limits": [
+    "No hosted CareOps validation or main integration.",
+    "Backport branch unpublished; parent gitlink currently reproducible from local branch/bundle only.",
+    "R10.3 remains unchecked due inherited Python failures and integration gates.",
+    "No Polars/Arrow runtime migration, release, clinical or hardware acceptance.",
+    "dev_full probe unavailable on macOS; no performance improvement claimed.",
+    "Full Clippy blocked by pre-existing birthing test useless_vec; affected allocation test Clippy passes.",
+    "Parent source is staged/uncommitted because protected privacy hook requires new-worktree registration."
+  ],
+  "upstream_source_commit": "8eafd77d6e337449658c6d6c5eed8331ef2dcc34",
+  "hook_registration": "Resolved by additive registration; existing registry entries and protected hook bytes verified unchanged. Initial privacy findings corrected without exclusions."
+}

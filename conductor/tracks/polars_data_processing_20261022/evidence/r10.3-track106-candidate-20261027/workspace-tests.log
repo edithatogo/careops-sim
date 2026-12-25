@@ -1,0 +1,25 @@
+   Compiling kairo-ecs-state v0.0.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/libs/kairos/crates/kairo-ecs-state)
+   Compiling kairo-ecs-rng v0.0.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/libs/kairos/crates/kairo-ecs-rng)
+   Compiling careops-birthing v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/crates/careops-birthing)
+   Compiling careops-ed v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/crates/careops-ed)
+   Compiling kairo-ecs-des v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/libs/kairos/crates/kairo-ecs-des)
+   Compiling careops-core v0.1.0 (${PRIVATE_HOME}/.codex/worktrees/careops-a21-capacity/careops-sim/crates/careops-core)
+error[E0432]: unresolved imports `kairo_ecs_des::FlowRuntime`, `kairo_ecs_des::RequestId`, `kairo_ecs_des::RequestState`, `kairo_ecs_des::ResourceId`
+ --> crates/careops-core/tests/allocation_kairos_conformance.rs:5:21
+  |
+5 | use kairo_ecs_des::{FlowRuntime, RequestId, RequestState, ResourceId};
+  |                     ^^^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^ no `ResourceId` in the root
+  |                     |            |          |
+  |                     |            |          no `RequestState` in the root
+  |                     |            no `RequestId` in the root
+  |                     no `FlowRuntime` in the root
+  |
+help: a similar name exists in the module
+  |
+5 - use kairo_ecs_des::{FlowRuntime, RequestId, RequestState, ResourceId};
+5 + use kairo_ecs_des::{FlowRuntime, RequestId, RequestState, Resource};
+  |
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `careops-core` (test "allocation_kairos_conformance") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

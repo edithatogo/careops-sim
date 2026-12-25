@@ -1,6 +1,7 @@
 # Specification: completed generic ED library and delivery profiles
 
-Status: proposed. Scope is the generic ED and reusable infrastructure only; later
+Status: approved for implementation; E9 CPU/CLI repair accepted. Current native-v1
+output/consumer acceptance remains pending in Polars R13/R14. Scope is the generic ED and reusable infrastructure only; later
 surgery/birthing/outpatient/waitlist/hospital/health tracks are not created.
 
 ## Product and architecture

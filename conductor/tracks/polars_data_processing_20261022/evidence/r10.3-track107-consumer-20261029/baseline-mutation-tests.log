@@ -1,0 +1,98 @@
+test_accepts_full_bound_baseline_and_exact_equivalence_boundaries (test_quality_mutations.MutationGateTests.test_accepts_full_bound_baseline_and_exact_equivalence_boundaries) ... ERROR
+test_accepts_single_locked_argument_in_recorded_commands (test_quality_mutations.MutationGateTests.test_accepts_single_locked_argument_in_recorded_commands) ... ERROR
+test_cli_validates_json_and_writes_report_or_stderr_failure (test_quality_mutations.MutationGateTests.test_cli_validates_json_and_writes_report_or_stderr_failure) ... mutation validation failed: source SHA-256 mismatch: expected a79aa97f98e5585f622484691e42ba5725eff3a88b5276234b93eb8061cf591c, got 36c306bbff204267a5d3c1c68205e29f411cedf7442e8f741d2ab469ea6adb67
+FAIL
+test_exact_runtime_resolved_cargo_path_must_be_supplied (test_quality_mutations.MutationGateTests.test_exact_runtime_resolved_cargo_path_must_be_supplied) ... ERROR
+test_invalid_or_noncanonical_cargo_identity_is_rejected (test_quality_mutations.MutationGateTests.test_invalid_or_noncanonical_cargo_identity_is_rejected) ... ok
+test_rejects_any_non_disposition_missed_mutant (test_quality_mutations.MutationGateTests.test_rejects_any_non_disposition_missed_mutant) ... ok
+test_rejects_baseline_failure_or_duplicate_baseline (test_quality_mutations.MutationGateTests.test_rejects_baseline_failure_or_duplicate_baseline) ... ok
+test_rejects_changed_source (test_quality_mutations.MutationGateTests.test_rejects_changed_source) ... ok
+test_rejects_counter_bypass_timeout_and_boolean_counts (test_quality_mutations.MutationGateTests.test_rejects_counter_bypass_timeout_and_boolean_counts) ... ok
+test_rejects_historical_catalog_for_current_binding (test_quality_mutations.MutationGateTests.test_rejects_historical_catalog_for_current_binding) ... FAIL
+test_rejects_historical_source_binding (test_quality_mutations.MutationGateTests.test_rejects_historical_source_binding) ... FAIL
+test_rejects_incoherent_mutant_phase_results (test_quality_mutations.MutationGateTests.test_rejects_incoherent_mutant_phase_results) ... ok
+test_rejects_missing_or_duplicate_mutants (test_quality_mutations.MutationGateTests.test_rejects_missing_or_duplicate_mutants) ... ok
+test_rejects_mutant_catalog_hash_and_outcome_catalog_substitution (test_quality_mutations.MutationGateTests.test_rejects_mutant_catalog_hash_and_outcome_catalog_substitution) ... ok
+test_rejects_new_or_excess_unviable_mutants (test_quality_mutations.MutationGateTests.test_rejects_new_or_excess_unviable_mutants) ... ok
+test_rejects_skipped_unfinished_and_unexpected_summaries (test_quality_mutations.MutationGateTests.test_rejects_skipped_unfinished_and_unexpected_summaries) ... ok
+test_rejects_substituted_phase_commands (test_quality_mutations.MutationGateTests.test_rejects_substituted_phase_commands) ... ok
+test_rejects_unrepresentable_phase_duration (test_quality_mutations.MutationGateTests.test_rejects_unrepresentable_phase_duration) ... ok
+test_rejects_wrong_package_or_source_file (test_quality_mutations.MutationGateTests.test_rejects_wrong_package_or_source_file) ... ok
+test_rejects_wrong_version_and_missing_baseline (test_quality_mutations.MutationGateTests.test_rejects_wrong_version_and_missing_baseline) ... ok
+
+======================================================================
+ERROR: test_accepts_full_bound_baseline_and_exact_equivalence_boundaries (test_quality_mutations.MutationGateTests.test_accepts_full_bound_baseline_and_exact_equivalence_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 124, in test_accepts_full_bound_baseline_and_exact_equivalence_boundaries
+    result = validate(valid_outcomes())
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 119, in validate
+    return check_outcomes(document, source_bytes, catalog, expected_catalog_sha256=expected, expected_cargo=expected_cargo)
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tools/quality_mutations.py", line 208, in check_outcomes
+    raise ValueError(f"source SHA-256 mismatch: expected {SOURCE_SHA256}, got {source_sha256}")
+ValueError: source SHA-256 mismatch: expected a79aa97f98e5585f622484691e42ba5725eff3a88b5276234b93eb8061cf591c, got 36c306bbff204267a5d3c1c68205e29f411cedf7442e8f741d2ab469ea6adb67
+
+======================================================================
+ERROR: test_accepts_single_locked_argument_in_recorded_commands (test_quality_mutations.MutationGateTests.test_accepts_single_locked_argument_in_recorded_commands)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 147, in test_accepts_single_locked_argument_in_recorded_commands
+    self.assertEqual(validate(document)["total_mutants"], 116)
+                     ~~~~~~~~^^^^^^^^^^
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 119, in validate
+    return check_outcomes(document, source_bytes, catalog, expected_catalog_sha256=expected, expected_cargo=expected_cargo)
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tools/quality_mutations.py", line 208, in check_outcomes
+    raise ValueError(f"source SHA-256 mismatch: expected {SOURCE_SHA256}, got {source_sha256}")
+ValueError: source SHA-256 mismatch: expected a79aa97f98e5585f622484691e42ba5725eff3a88b5276234b93eb8061cf591c, got 36c306bbff204267a5d3c1c68205e29f411cedf7442e8f741d2ab469ea6adb67
+
+======================================================================
+ERROR: test_exact_runtime_resolved_cargo_path_must_be_supplied (test_quality_mutations.MutationGateTests.test_exact_runtime_resolved_cargo_path_must_be_supplied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 158, in test_exact_runtime_resolved_cargo_path_must_be_supplied
+    self.assertEqual(validate(document, expected_cargo=resolved)["total_mutants"], 116)
+                     ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 119, in validate
+    return check_outcomes(document, source_bytes, catalog, expected_catalog_sha256=expected, expected_cargo=expected_cargo)
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tools/quality_mutations.py", line 208, in check_outcomes
+    raise ValueError(f"source SHA-256 mismatch: expected {SOURCE_SHA256}, got {source_sha256}")
+ValueError: source SHA-256 mismatch: expected a79aa97f98e5585f622484691e42ba5725eff3a88b5276234b93eb8061cf591c, got 36c306bbff204267a5d3c1c68205e29f411cedf7442e8f741d2ab469ea6adb67
+
+======================================================================
+FAIL: test_cli_validates_json_and_writes_report_or_stderr_failure (test_quality_mutations.MutationGateTests.test_cli_validates_json_and_writes_report_or_stderr_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 312, in test_cli_validates_json_and_writes_report_or_stderr_failure
+    self.assertEqual(main(["--outcomes", str(outcomes_path), "--source", str(SOURCE_PATH)]), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_rejects_historical_catalog_for_current_binding (test_quality_mutations.MutationGateTests.test_rejects_historical_catalog_for_current_binding)
+----------------------------------------------------------------------
+ValueError: source SHA-256 mismatch: expected a79aa97f98e5585f622484691e42ba5725eff3a88b5276234b93eb8061cf591c, got 36c306bbff204267a5d3c1c68205e29f411cedf7442e8f741d2ab469ea6adb67
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 185, in test_rejects_historical_catalog_for_current_binding
+    with self.assertRaisesRegex(ValueError, "mutants catalog SHA-256 mismatch"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "mutants catalog SHA-256 mismatch" does not match "source SHA-256 mismatch: expected a79aa97f98e5585f622484691e42ba5725eff3a88b5276234b93eb8061cf591c, got 36c306bbff204267a5d3c1c68205e29f411cedf7442e8f741d2ab469ea6adb67"
+
+======================================================================
+FAIL: test_rejects_historical_source_binding (test_quality_mutations.MutationGateTests.test_rejects_historical_source_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CAREOPS_WORKTREE>/.artifacts/r10.3-track107/baseline-source/tests/test_quality_mutations.py", line 178, in test_rejects_historical_source_binding
+    self.assertEqual(hashlib.sha256(old_source).hexdigest(), HISTORICAL_SOURCE_SHA256)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '4b42fc2e8cc3240af6491fa2bf9ba75b8bc368007521d02ce6695c98046187dc' != 'd8f54a1547f6275cc366e54cd85590f33e2e01eba47d05a390e7c293aa3d1657'
+- 4b42fc2e8cc3240af6491fa2bf9ba75b8bc368007521d02ce6695c98046187dc
++ d8f54a1547f6275cc366e54cd85590f33e2e01eba47d05a390e7c293aa3d1657
+
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.035s
+
+FAILED (failures=3, errors=3)

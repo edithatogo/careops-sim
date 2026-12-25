@@ -1,0 +1,1652 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/debug/deps/careops_birthing-c8c07f3ac396fede)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/runtime_conformance.rs (target/debug/deps/runtime_conformance-bcbe371eed474c47)
+
+running 7 tests
+test accepted_b11_fixture_executes_through_independent_patient_and_service_states ... ok
+test hazard_updates_sample_only_the_progression_stream ... ok
+test horizon_censoring_does_not_execute_future_events_or_change_states ... ok
+test policy_input_excludes_patient_service_and_future_event_state ... ok
+test shuffled_ties_follow_tick_priority_event_id_then_patient_id ... ok
+test updated_hazard_invalidates_the_old_progression_before_resampling ... ok
+test bounded_synthetic_trajectories_replay_within_horizon_and_event_limit ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/careops_core-e3a5ed454aebcdbd)
+
+running 2 tests
+test experiment::seed::tests::test_seed_partitioning_uniqueness_and_determinism ... ok
+test experiment::io::tests::test_atomic_write_file ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/allocation_contract.rs (target/debug/deps/allocation_contract-1587f8fe5de8ff15)
+
+running 13 tests
+test cancellation_is_idempotent_and_a_late_grant_becomes_an_orphan_release ... ok
+test cancellation_with_partial_claims_waits_for_known_and_late_release_acknowledgements ... ok
+test claims_are_issued_in_stable_resource_order_and_fifo_operation_order ... ok
+test duplicate_resources_and_empty_requests_are_rejected_without_mutation ... ok
+test completed_work_releases_each_claim_only_after_acknowledgement ... ok
+test deadline_at_grant_tie_times_out_and_late_lease_is_explicitly_released ... ok
+test expiry_is_exclusive_and_repeat_expiry_does_not_change_state ... ok
+test mismatched_engine_request_cannot_be_recorded_as_the_claimed_resource_lease ... ok
+test non_interruptible_active_work_rejects_suspension_without_mutation ... ok
+test segment_boundary_suspend_retains_claims_and_progress_and_stale_completion_is_ignored ... ok
+test partial_failure_retains_claim_until_release_acknowledgement ... ok
+test stale_grant_and_stale_completion_cannot_satisfy_a_new_revision ... ok
+test stale_lease_revision_for_the_same_engine_request_is_rejected ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/allocation_kairos_conformance.rs (target/debug/deps/allocation_kairos_conformance-ca17e736fe0ff0c8)
+
+running 1 test
+test capacity_one_contention_keeps_one_active_lease_and_grants_queued_work_after_release ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/birth_message_contract.rs (target/debug/deps/birth_message_contract-4a448acb3d1e8b47)
+
+running 5 tests
+test empty_or_duplicate_ordinals_reject_without_partial_birth_state ... ok
+test replay_against_unpaired_identity_ledger_rejects_without_mutation ... ok
+test multiple_birth_is_atomic_and_returns_independent_destinations ... ok
+test exact_message_retry_is_order_insensitive_and_payload_conflicts_are_atomic ... ok
+test paired_restore_accepts_later_link_removal_and_rejects_tampered_mapping ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/capacity_contract.rs (target/debug/deps/capacity_contract-70bb6aaa1432bfaf)
+
+running 25 tests
+test capacity_dispositions_conserve_equipped_inventory ... ok
+test closure_and_staffing_changes_preserve_active_dispositions ... ok
+test any_known_zero_effective_ceiling_dominates_unknown_ceilings ... ok
+test capability_identifiers_must_not_be_blank ... ok
+test conflicting_shared_pool_declarations_fail_closed ... ok
+test disposition_sum_overflow_is_rejected ... ok
+test distinct_pool_totals_reject_mixed_units_or_snapshot_times ... ok
+test capability_matching_is_set_based_and_requires_every_capability ... ok
+test equipped_and_open_cannot_exceed_physical_inventory ... ok
+test distinct_pools_aggregate_once_each_and_overflow_rejects ... ok
+test explicit_offset_conversion_rejects_overflow ... ok
+test explicit_offsets_map_local_days_to_23_and_25_hour_utc_intervals ... ok
+test known_physical_inventory_constrains_dispositions_when_equipped_is_unknown ... ok
+test maintenance_marks_only_an_explicit_unavailable_disposition ... ok
+test nonexistent_spring_time_requires_explicit_reject_or_skip ... ok
+test rejected_lifecycle_transition_does_not_mutate_snapshot ... ok
+test repeated_fall_back_wall_time_uses_each_explicit_offset ... ok
+test reservation_service_cleaning_turnover_releases_capacity_in_order ... ok
+test shared_pool_identity_includes_unit_revision_and_snapshot_time ... ok
+test unknown_capacity_is_distinct_from_known_zero_and_zero_demand ... ok
+test shared_pool_aliases_are_counted_once ... ok
+test unknown_pool_capacity_propagates_in_aggregate ... ok
+test unavailable_capacity_zero_demand_and_unknown_capacity_remain_distinct ... ok
+test utc_intervals_are_half_open_and_adjacent_windows_are_valid ... ok
+test zero_reversed_and_overlapping_calendar_intervals_reject ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/configurable_pathway_adapter_tests.rs (target/debug/deps/configurable_pathway_adapter_tests-80d9dc035045b20f)
+
+running 6 tests
+test progression_does_not_advance_at_or_beyond_the_horizon ... ok
+test runtime_competing_risks_use_exponential_event_probability_and_preserve_cause ... ok
+test custom_stage_graph_controls_execution_without_ed_stage_names ... ok
+test test_horizon_right_censoring_clamps_work_without_completion ... ok
+test test_independent_clinical_progression_while_queued ... ok
+test test_configurable_pathway_ed_canonical_flow ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contract_negative_tests.rs (target/debug/deps/contract_negative_tests-3d3636d60d79d440)
+
+running 12 tests
+test test_cc01_negative_dependent_infant_survives_parent_discharge ... ok
+test test_cc01_negative_duplicate_episode_ids_rejected ... ok
+test test_cc01_negative_recycled_ecs_handle_cannot_be_person_id ... ok
+test test_cc02_negative_invalid_transfer_state_transitions ... ok
+test test_cc02_negative_premature_origin_resource_release_rejected ... ok
+test test_cc03_negative_active_procedure_cannot_be_interrupted_by_triage_urgency ... ok
+test test_cc03_negative_partial_bundle_allocation_requires_rollback ... ok
+test test_cc05_negative_cleaning_cannot_directly_transition_to_occupied ... ok
+test test_cc05_negative_maintenance_closure_cannot_silently_evict_active_patient ... ok
+test test_cc06_negative_administrative_pause_does_not_stop_clinical_progression ... ok
+test test_cc06_negative_decision_policy_cannot_observe_latent_future_outcomes ... ok
+test test_cc06_negative_immediate_service_zero_target_division_by_zero ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/experiment_runner_contract.rs (target/debug/deps/experiment_runner_contract-4f2a6beb5013a66b)
+
+running 2 tests
+test run_rejects_result_with_wrong_replication_identity ... ok
+test resume_rejects_malformed_checkpoint_identity_and_index_sets ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/identity_contract.rs (target/debug/deps/identity_contract-290bb25997bc2818)
+
+running 9 tests
+test checkpoint_preserves_watermark_advanced_by_later_exact_retry ... ok
+test checkpoint_roundtrip_and_suffix_match_uninterrupted_ledger ... ok
+test canonical_tick_batches_are_order_invariant_and_replay_safe ... ok
+test late_events_and_birth_ordinal_collisions_reject_atomically ... ok
+test fixed_sha256_identity_derivation_vectors_are_stable ... ok
+test checkpoint_replays_lifecycle_and_rejects_unlogged_or_duplicate_transitions ... ok
+test typed_relationship_cycles_are_scoped_and_removal_does_not_destroy_people ... ok
+test checkpoint_rejects_relationship_state_not_reconstructible_from_events ... ok
+test episodes_are_one_to_many_readmission_and_death_is_separate_from_exit ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/logistics_consumer.rs (target/debug/deps/logistics_consumer-fc79f696a17046ee)
+
+running 4 tests
+test test_logistics_single_replication_determinism ... ok
+test test_logistics_cancellation_safety ... ok
+test test_logistics_worker_invariance_1_2_4 ... ok
+test test_logistics_checkpoint_and_resume_recovery ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pathway_failing_cases_tests.rs (target/debug/deps/pathway_failing_cases_tests-c1d0597298f48bd8)
+
+running 13 tests
+test test_analytic_exponential_competing_risk_ratios_match_exact_fractions ... ok
+test test_clinical_progression_continues_during_queue_wait ... ok
+test test_deterministic_multi_key_event_tie_breaking ... ok
+test test_explicit_draw_ownership_prevents_leakage_between_subsystems ... ok
+test test_failed_service_calibration_cannot_resample_progression_clock ... ok
+test test_pathway_branching_and_loop_bounds_exceeded_fails_closed ... ok
+test test_pathway_invalid_unregistered_transition_fails_closed ... ok
+test test_residual_time_rescaling_on_covariate_change_conserves_hazard ... ok
+test test_right_censoring_at_horizon_prevents_unauthorized_state_transition ... ok
+test test_stale_event_delivery_rejected_on_generation_advance ... ok
+test test_unchanged_covariate_invariance_produces_identical_hazard ... ok
+test test_zero_hazard_control_produces_no_event ... ok
+test test_zero_target_clock_immediate_service_breach_without_nan_or_div_zero ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy_classification_tests.rs (target/debug/deps/policy_classification_tests-4540f9c2f66205c5)
+
+running 6 tests
+test non_pausable_policy_clock_rejects_pause_without_changing_elapsed_state ... ok
+test observed_policy_can_set_priority_and_interruption_independently_of_urgency ... ok
+test policy_clock_preserves_elapsed_across_pause_and_reassessment ... ok
+test zero_target_and_default_urgency_profile_remain_compatible ... ok
+test assessment_rejects_missing_version_and_provenance_metadata ... ok
+test assessment_captures_profile_version_and_provenance_and_history_is_append_only ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/profile_loader_tests.rs (target/debug/deps/profile_loader_tests-afd8322c1404d57c)
+
+running 8 tests
+test test_default_profiles_pass_validation ... ok
+test test_jurisdiction_mismatch_fails_closed ... ok
+test test_layered_precedence_resolution ... ok
+test test_malformed_json_fails_closed ... ok
+test test_missing_source_file_fails_closed ... ok
+test test_non_monotonic_acuity_targets_rejected ... ok
+test test_incompatible_schema_version_fails_closed ... ok
+test test_file_loader_roundtrip ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/staffing_contract.rs (target/debug/deps/staffing_contract-a09e7e3b0ad64152)
+
+running 7 tests
+test escort_continuation_keeps_the_same_staff_and_requires_adjacent_intervals ... ok
+test failed_handover_does_not_leave_a_partial_incoming_assignment ... ok
+test handover_reserves_distinct_staff_for_the_overlap_and_contiguous_following_duty ... ok
+test non_interruptible_procedure_assignment_cannot_be_released_early ... ok
+test on_call_latency_is_checked_and_never_means_immediate_availability ... ok
+test roster_coverage_and_breaks_gate_staff_assignments ... ok
+test overlapping_assignments_for_one_staff_member_are_rejected_without_mutation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transfer_contract.rs (target/debug/deps/transfer_contract-bbfb1facda61e1ed)
+
+running 26 tests
+test cancellation_after_reservation_releases_destination_once_and_retains_origin ... ok
+test cancellation_from_departing_releases_destination_and_retains_origin ... ok
+test checkpoint_rejects_claims_still_attached_to_terminal_operations ... ok
+test checkpoint_restart_preserves_deduplication_buffer_and_continuation ... ok
+test conflicting_future_messages_cannot_replace_a_buffered_revision ... ok
+test duplicate_ack_is_idempotent_and_conflicting_reuse_rejects_atomically ... ok
+test expired_compensation_restores_parent_as_active_without_releasing_origin ... ok
+test horizon_censoring_keeps_in_transit_owner_and_claims_open ... ok
+test failed_expiry_revision_overflow_does_not_advance_clock ... ok
+test in_transit_expiry_at_arrival_converts_hold_to_occupancy_without_release ... ok
+test in_transit_rejection_waits_for_arrival_before_compensation ... ok
+test invalid_transition_and_unknown_schema_leave_all_state_unchanged ... ok
+test invalid_future_tick_transition_does_not_commit_clock_or_unrelated_expiry ... ok
+test checkpoint_rejects_consistent_but_wrong_owner_after_completed_transfer ... ok
+test normal_path_conserves_person_owner_location_and_resource_claims ... ok
+test malformed_or_unsupported_checkpoint_fails_closed ... ok
+test checkpoint_rejects_inconsistent_owner_and_missing_claims ... ok
+test rejection_from_requested_offered_and_reserved_releases_only_destination_claims ... ok
+test release_and_reservation_failures_do_not_partially_mutate_claims ... ok
+test reordered_ack_waits_for_revision_gap_then_replays_causally ... ok
+test request_offer_and_reservation_expiry_have_distinct_claim_effects ... ok
+test resource_identity_and_request_validation_fail_closed ... ok
+test post_departure_rejection_creates_compensation_without_duplicating_person ... ok
+test stale_delayed_ack_cannot_rewind_state ... ok
+test sequential_episode_can_adopt_destination_service_occupancy ... ok
+test terminal_operations_reject_future_revision_messages ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/ward_community_contract.rs (target/debug/deps/ward_community_contract-2c25bd4887e0b1ab)
+
+running 10 tests
+test departure_at_inclusive_horizon_is_observed_and_keeps_origin_claim_held ... ok
+test arrival_at_horizon_can_leave_handover_pending ... ok
+test downstream_place_and_transport_delay_hold_the_claim_and_extend_ed_boarding ... ok
+test future_place_or_pickup_is_unavailable_within_the_observed_horizon ... ok
+test handover_at_inclusive_horizon_releases_claim_and_admits_ed_patient ... ok
+test missing_place_or_pickup_keeps_the_ward_bed_and_ed_encounter_boarded ... ok
+test readiness_after_horizon_and_tick_overflow_fail_closed ... ok
+test readiness_gates_departure_and_ed_readiness_gates_admission ... ok
+test identical_scenario_replays_to_the_same_outcome ... ok
+test in_transit_horizon_keeps_origin_claim_until_handover ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/careops_ed-48e0ace18bc87fb6)
+
+running 39 tests
+test arrivals::tests::independent_reference_and_generator_match_canonical_non_power_of_two_vector ... ok
+test arrivals::tests::sampling_error_returns_no_partial_schedule_and_validation_draws_nothing ... ok
+test arrivals::tests::exact_mode_acuity_counts_and_input_permutations_are_canonical ... ok
+test arrivals::tests::empty_width_one_adjacent_bins_and_excluded_endpoints ... ok
+test arrivals::tests::serde_rejects_unknown_fields_and_wrong_acuity_array_length ... ok
+test arrivals::tests::unbiased_threshold_retry_and_bounded_exhaustion ... ok
+test disposition::tests::generator_template_service_and_decision_compose ... ok
+test disposition::tests::empty_population_validates_policy_and_returns_empty ... ok
+test disposition::tests::invalid_policy_bindings_and_non_full_pathway_reject ... ok
+test disposition::tests::sampled_service_duration_drives_provisional_observation_tick ... ok
+test arrivals::tests::rejects_each_configuration_error_variant ... ok
+test disposition::tests::no_one_and_repeated_diagnostics_use_actual_completion_times ... ok
+test disposition::tests::treatment_completion_reveals_only_at_exact_tick_and_never_changes_pathway ... ok
+test disposition::tests::patient_service_and_decision_binding_permutations_preserve_output ... ok
+test pathway::tests::discrete_selection_is_canonical_bounded_and_exact_at_bucket_boundaries ... ok
+test pathway::tests::class_eligibility_and_capacity_consistency_mutations_are_rejected ... ok
+test pathway::tests::distinct_stage_pool_capacities_keep_fcfs_queues_independent ... ok
+test pathway::tests::empty_population_still_validates_capacity_profile ... ok
+test pathway::tests::generated_arrivals_bind_only_exact_templates_and_preserve_fields ... ok
+test pathway::tests::exact_horizon_completion_grants_next_stage_at_horizon_and_censors_it_at_zero ... ok
+test pathway::tests::generator_adapter_preserves_values_through_template_and_runtime ... ok
+test pathway::tests::fixed_pipeline_preserves_legacy_and_adds_diagnostics_treatment_continuation ... ok
+test pathway::tests::queued_at_horizon_episode_is_sampled_once_and_capacity_delay_does_not_change_samples ... ok
+test pathway::tests::queued_and_active_episodes_are_censored_at_horizon ... ok
+test pathway::tests::root11_diagnostic_and_treatment_sampling_matches_independent_stream_vectors ... ok
+test pathway::tests::invalid_patient_and_stage_mutations_are_rejected ... ok
+test pathway::tests::second_diagnostic_repeat_is_censored_when_active_or_queued_at_horizon ... ok
+test pathway::tests::patient_binding_and_support_permutations_preserve_full_results ... ok
+test pathway::tests::supplied_two_stage_work_has_exact_non_queue_intervals_and_stable_ids ... ok
+test pathway::tests::service_bindings_distributions_and_stage_bounds_reject_invalid_inputs ... ok
+test pathway::tests::same_tick_completion_and_arrivals_enqueue_before_deterministic_fcfs_grants ... ok
+test pathway::tests::very_long_service_is_censored_without_completion_overflow ... ok
+test pathway::tests::triage_reveals_acuity_and_fcfs_ignores_acuity_priority ... ok
+test tests::accepted_e01_synthetic_case_maps_to_the_e0_single_work_slice ... ok
+test pathway::tests::whole_path_sampling_reaches_all_support_buckets_from_independent_seeds ... ok
+test tests::processes_completion_at_the_horizon_and_leaves_late_work_unfinished ... ok
+test tests::repeated_runs_are_identical ... ok
+test arrivals::tests::accepts_limit_and_rejects_one_above_before_sampling ... ok
+test pathway::tests::documented_patient_profile_and_template_bounds_are_enforced ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/c61_ed_fixture_verification.rs (target/debug/deps/c61_ed_fixture_verification-475990bb1d574d0c)
+
+running 8 tests
+test test_c61_dynamic_2_staff_zones_and_task_allocation ... ok
+test test_c61_dynamic_3_diagnostics_bay_held_and_premature_release_rejected ... ok
+test test_c61_dynamic_1_arrivals_and_acuity_priority_dispatch ... ok
+test test_c61_dynamic_4_urgent_preemption_work_conservation_and_resume ... ok
+test test_c61_dynamic_5_bed_cleaning_unavailability_and_restoration ... ok
+test test_c61_dynamic_6_boarding_retained_occupancy_until_transfer ... ok
+test test_c61_hand_computable_one_server_queue_oracle ... ok
+test test_c61_trace_export_calibration_compatible_records ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/c62_macro_micro_holdout_comparison.rs (target/debug/deps/c62_macro_micro_holdout_comparison-9e26a4986cf2a9cd)
+
+running 3 tests
+test test_orthogonal_exogenous_vs_generative_arrivals_macro_micro ... ok
+test test_macro_micro_holdout_comparison_through_api_runner ... ok
+test test_stochastic_and_structural_uncertainty_reporting ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/c63_compatibility_replay_performance.rs (target/debug/deps/c63_compatibility_replay_performance-a934364ce96cc66f)
+
+running 5 tests
+test historical_nominal_fixture_serializes_byte_identically ... ok
+test test_validity_limits_and_diagnostics ... ok
+test test_deterministic_replay_and_worker_concurrency ... ok
+test test_feature_api_manifest_compatibility ... ok
+test test_performance_benchmarks_and_scaling ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/c64_handoff_contracts.rs (target/debug/deps/c64_handoff_contracts-1ec6689cc419f27e)
+
+running 4 tests
+test test_snapshot_stream_and_slow_consumer_backpressure ... ok
+test test_wasm_compatible_payload_and_tick_bounds ... ok
+test test_visualization_render_rate_invariance ... ok
+test test_distributed_and_pdes_export_bundle_compatibility ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/d34_scheduler_bounds.rs (target/debug/deps/d34_scheduler_bounds-92e9dda93c604472)
+
+running 3 tests
+test cancel_removes_a_scheduled_event_once_and_keeps_live_order ... ok
+test ed_rejects_zero_duration_work_without_claiming_graceful_cancellation ... ok
+test same_tick_work_stops_at_budget_and_continues_on_the_next_call ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/d3_display_regression.rs (target/debug/deps/d3_display_regression-4ddd3436e198917b)
+
+running 1 test
+test simulation_error_display_preserves_validation_context ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/d3_regressions.rs (target/debug/deps/d3_regressions-0dbd9388d6cfb435)
+
+running 4 tests
+test horizon_conserves_queued_and_running_work ... ok
+test seed_change_is_reported_without_inventing_stochastic_behavior ... ok
+test malformed_inputs_never_enter_the_runner ... ok
+test fifo_and_metric_accounting_match_an_independent_recurrence ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/d3_validator_mutation_regressions.rs (target/debug/deps/d3_validator_mutation_regressions-0b4cf23826ac38dd)
+
+running 10 tests
+test resource_known_availability_requires_both_counts_and_no_reason ... ok
+test identifiers_must_be_nonempty_and_already_trimmed ... ok
+test profile_metadata_and_aggregate_shape_are_checked_one_field_at_a_time ... ok
+test resource_counts_enforce_positive_and_physical_boundaries ... ok
+test eligibility_and_required_resource_classes_are_checked_independently ... ok
+test equipment_reason_rules_match_each_status ... ok
+test routes_require_resolved_locations_and_nonnegative_metre_distance ... ok
+test staff_count_status_requires_the_matching_value_and_reason ... ok
+test resource_unknown_availability_requires_null_counts_and_a_reason ... ok
+test aggregate_physical_and_availability_counts_have_distinct_status_rules ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/e12_arrivals_states_conformance.rs (target/debug/deps/e12_arrivals_states_conformance-6ccf135df078aa93)
+
+running 2 tests
+test test_seeded_time_varying_arrivals_determinism_and_stability ... ok
+test test_clinical_states_pathway_execution_and_queue_isolation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e12_fixture_components.rs (target/debug/deps/e12_fixture_components-5c948f0c963c549b)
+
+running 3 tests
+test extreme_fixtures_bind_only_triage_projection ... ok
+test invalid_fixture_cases_reject_and_single_mutation_repairs ... ok
+test endpoint_fixtures_bind_native_component_projections ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/e13_boarding_exits.rs (target/debug/deps/e13_boarding_exits-4d5090687e22f309)
+
+running 8 tests
+test recurrent_care_continues_until_physical_departure_without_staff_reservation ... ok
+test test_expired_or_incompatible_bed_offer_is_not_consumed ... ok
+test horizon_edge_censors_unfinished_transfer_without_causal_claims ... ok
+test optional_abandonment_is_explicit_and_disabled_policy_stays_off ... ok
+test test_single_bed_offer_cannot_be_consumed_twice ... ok
+test test_wrong_destination_cannot_accept ... ok
+test test_disabled_or_empty_policy_never_silently_activates_transfer ... ok
+test test_all_23_endpoint_fixtures_match_oracle_exactly ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/e21_operational_constraints.rs (target/debug/deps/e21_operational_constraints-6daaba2c8878d7db)
+
+running 6 tests
+test blocked_diagnostics_and_boarding_do_not_free_capacity ... ok
+test breaks_and_shift_shrink_keep_in_flight_work ... ok
+test cleaning_and_reservation_keep_a_bay_exclusive ... ok
+test preemption_needs_higher_acuity_and_consent_and_keeps_work ... ok
+test handover_moves_the_assignment_without_dropping_work ... ok
+test ineligible_or_off_zone_staff_cannot_claim ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e22_dispatch_fidelity_constraints.rs (target/debug/deps/e22_dispatch_fidelity_constraints-500ce7b4ebbaaab1)
+
+running 4 tests
+test test_phased_resource_claims_rejects_atomic_multi_resource ... ok
+test test_macro_micro_fidelity_authoritative_state_and_edge_transit ... ok
+test test_dispatch_selection_urgency_fifo_and_ties ... ok
+test test_unsupported_multi_role_rejection_and_composite_team ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e23_composite_fixture_and_boundaries.rs (target/debug/deps/e23_composite_fixture_and_boundaries-ad0f067d51a86e7a)
+
+running 13 tests
+test test_composite_ed_fixture_preemption_and_work_conservation ... ok
+test test_composite_ed_fixture_simultaneous_arrivals_and_invariants ... ok
+test test_st001_compatible_offers ... ok
+test test_macro_micro_synthetic_graph_transit ... ok
+test test_st002_unused_offers_and_lifetime_policy ... ok
+test test_st003_retained_occupancy_until_departure ... ok
+test test_st004_retained_care_and_no_fulltime_nurse_default ... ok
+test test_st005_saturated_offload_and_crew_release ... ok
+test test_st006_receiver_staff_sensitivity ... ok
+test test_st007_unsupported_multi_role_procedure_enforcement ... ok
+test test_st008_prohibited_causal_ward_policy_claims ... ok
+test test_st009_no_implicit_deterioration_hazard_default ... ok
+test test_csv_export_and_capacity_comparison_oracle ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e31_public_api_tests.rs (target/debug/deps/e31_public_api_tests-34d0bbbd80cd3402)
+
+running 19 tests
+test test_cli_fresh_user_walkthrough_help ... ok
+test test_cli_missing_command_returns_usage_error ... ok
+test test_replication_seed_allocation_uniqueness ... ok
+test test_cli_validate_scenario ... ok
+test test_run_experiment_seed_override ... ok
+test test_run_experiment_nominal_success ... ok
+test test_run_experiment_horizon_override ... ok
+test test_compare_runs_incompatible_time_units ... ok
+test test_compare_runs_nominal_vs_constrained ... ok
+test test_validate_scenario_invalid_json ... ok
+test test_export_document_formats ... ok
+test test_run_experiment_cancellation_and_recovery_inspection ... ok
+test test_validate_scenario_source_nominal ... ok
+test test_sha256_hex_matches_known_standard ... ok
+test test_validate_scenario_source_malformed_rejected ... ok
+test test_validate_scenario_zero_horizon ... ok
+test test_run_experiment_simulated_disk_full ... ok
+test test_run_experiment_overwrite_protection ... ok
+test test_cli_run_and_compare_lifecycle ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e32_batch_and_checkpoint_tests.rs (target/debug/deps/e32_batch_and_checkpoint_tests-9bcba56fbd116aa1)
+
+running 9 tests
+test test_batch_config_default ... ok
+test test_compute_batch_aggregates_empty ... ok
+test test_batch_cancellation_and_partial_artifact ... ok
+test test_batch_progress_tracking ... ok
+test test_batch_checkpointing_interval ... ok
+test test_batch_worker_deterministic_equivalence ... ok
+test test_load_completed_batch_rejections ... ok
+test test_resume_already_finished_checkpoint ... ok
+test test_checkpoint_resumption_produces_identical_baseline ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e33_arrow_parquet_spatial_tests.rs (target/debug/deps/e33_arrow_parquet_spatial_tests-4e5be713709f8239)
+
+running 9 tests
+test test_arrow_schemas_and_parquet_ddl ... ok
+test test_statistical_uncertainty_calculator ... ok
+test test_trajectory_interpolation_and_position_kinds ... ok
+test test_censored_and_unfinished_counts ... ok
+test test_spatial_summary_and_csv_export ... ok
+test test_api_runner_batch_cli_arrow_export ... ok
+test test_checkpoint_resumption_bundle_equivalence ... ok
+test test_worker_equivalence_for_arrow_bundles ... ok
+test test_export_records_actual_compiler_identity ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/e41_analytic_limiting_cases.rs (target/debug/deps/e41_analytic_limiting_cases-f2ca79bed24a76c9)
+
+running 6 tests
+test test_known_queue_fixture_priority_preemption_work_conservation ... ok
+test test_limiting_case_deterministic_single_server_dd1 ... ok
+test test_invariant_micro_zero_route_equivalence_to_macro ... ok
+test test_limiting_case_no_contention_infinite_capacity ... ok
+test test_terminal_patient_conservation_law ... ok
+test test_differential_capacity_monotonicity ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e42_heldout_macro_micro_benchmarks.rs (target/debug/deps/e42_heldout_macro_micro_benchmarks-58e23981e1c9665d)
+
+running 3 tests
+test test_heldout_macro_micro_evaluation_disjoint_cohorts ... ok
+test test_stochastic_vs_structural_uncertainty ... ok
+test test_representative_demand_memory_and_leak_benchmarks ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/e42_sensitivity_identifiability_warmup.rs (target/debug/deps/e42_sensitivity_identifiability_warmup-3a56891f58b8e78c)
+
+running 6 tests
+test test_identifiability_and_ridge_detection ... ok
+test test_observation_window_and_boundary_censoring ... ok
+test test_warmup_transient_detection_and_exclusion ... ok
+test test_sensitivity_response_surfaces ... ok
+test test_profile_specific_validity_limits ... ok
+test test_representative_demand_memory_and_leak_benchmark ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/e43_downstream_consumer.rs (target/debug/deps/e43_downstream_consumer-79f7b42eda806846)
+
+running 5 tests
+test test_downstream_parse_scenario_json_nominal_and_rejections ... ok
+test test_downstream_compare_runs_units_denominators_uncertainty ... ok
+test test_downstream_exports_arrow_csv_and_calibration_traces ... ok
+test test_downstream_run_experiment_atomic_and_overwrite ... ok
+test test_downstream_package_dry_run_and_license_verification ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.37s
+
+     Running tests/e51_snapshot_command_abi.rs (target/debug/deps/e51_snapshot_command_abi-bb13d3b1cb09cf84)
+
+running 8 tests
+test tests::test_idempotent_command_deduplication ... ok
+test tests::test_cancellation_and_progress_flow ... ok
+test tests::test_error_envelope_serialization ... ok
+test tests::test_ffi_buffer_lifetime_and_wasm_parity ... ok
+test tests::test_spatial_revision_mismatch_rejection ... ok
+test tests::test_wide_integer_lossless_roundtrip_beyond_53bits ... ok
+test tests::test_sequencing_gap_detection_and_resync_trigger ... ok
+test tests::test_snapshot_and_delta_serialization_contract ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e61_batch_numeric_workloads.rs (target/debug/deps/e61_batch_numeric_workloads-be5d240decc558e6)
+
+running 6 tests
+test tests::test_error_conditions_fail_closed ... ok
+test tests::test_hardware_fallback_seamless_delegation ... ok
+test tests::test_batched_spatial_transit_10k_agents_precision_oracle ... ok
+test tests::test_presorted_equal_w1_vs_weighted_unequal_w1_separation ... ok
+test tests::test_ks_maximum_distance_triage_to_bed ... ok
+test tests::test_parameter_candidate_scoring_32_configs_and_decision_stability ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/e62_wgpu_wgsl_device_path.rs (target/debug/deps/e62_wgpu_wgsl_device_path-02b3b81b399b80b4)
+
+running 5 tests
+test tests::test_device_transfer_and_resident_buffer_contracts ... ok
+test tests::test_deterministic_fallback_on_unsupported_hardware ... ok
+test tests::test_device_driver_compiler_metadata_capture ... ok
+test tests::test_wgsl_shader_pipeline_interface_verification ... ok
+test tests::test_cpu_owned_queue_arbitration_invariance ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e63_metal_benchmark_parity.rs (target/debug/deps/e63_metal_benchmark_parity-5140121344a78651)
+
+running 7 tests
+test tests::test_01_percentile_computation_and_distribution ... ok
+test tests::test_02_latency_stage_decomposition_and_total_accounting ... ok
+test tests::test_03_resident_chain_speedup_and_vram_amortization ... ok
+test tests::test_04_experimental_status_retention_discipline ... ok
+test tests::test_07_mlx_comparative_adr_evaluation ... ok
+test tests::test_05_hardware_unavailable_graceful_cpu_fallback ... ok
+test tests::test_06_cpu_queue_arbitration_invariance_under_load ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e71_pdes_partition_lookahead.rs (target/debug/deps/e71_pdes_partition_lookahead-caf0d9e45b7da9b4)
+
+running 6 tests
+test tests::test_03_certified_lookahead_vs_empirical_quantiles ... ok
+test tests::test_05_in_flight_message_accounting_and_gvt_consensus ... ok
+test tests::test_06_serial_oracle_observable_state_parity ... ok
+test tests::test_04_zero_lookahead_cycle_failure_and_deadlock_detection ... ok
+test tests::test_02_resource_conflict_detection ... ok
+test tests::test_01_ed_lp_partition_and_strict_resource_ownership ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e72_pdes_flow_scheduler.rs (target/debug/deps/e72_pdes_flow_scheduler-bb8f13388b0b4a57)
+
+running 5 tests
+test tests::test_01_conservative_lp_initialization_and_disjoint_capacity ... ok
+test tests::test_04_deterministic_rng_stream_independence ... ok
+test tests::test_03_lookahead_causal_advance_across_hops ... ok
+test tests::test_05_multi_worker_threaded_channel_simulation ... ok
+test tests::test_02_null_message_advancement_and_deadlock_freedom ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e73_threaded_pdes_execution.rs (target/debug/deps/e73_threaded_pdes_execution-59e66709938a3131)
+
+running 5 tests
+test tests::test_05_checkpoint_state_serialization ... ok
+test tests::test_01_threaded_execution_patient_conservation ... ok
+test tests::test_03_negative_scaling_regime_documentation ... ok
+test tests::test_04_state_vs_trace_parity_distinction ... ok
+test tests::test_02_slow_worker_resilience_and_causality_preservation ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/e81_distributed_transport_contracts.rs (target/debug/deps/e81_distributed_transport_contracts-06a62ac478932657)
+
+running 5 tests
+test tests::test_01_cluster_topology_mapping_and_quorum ... ok
+test tests::test_04_sequencing_gap_detection_and_resync_trigger ... ok
+test tests::test_02_heartbeat_failure_detection ... ok
+test tests::test_05_quorum_loss_blocks_split_brain ... ok
+test tests::test_03_packet_serialization_roundtrip ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e82_distributed_coordinator_gvt.rs (target/debug/deps/e82_distributed_coordinator_gvt-e78b4a501c561972)
+
+running 4 tests
+test tests::test_01_mattern_gvt_consensus_consistent_cut ... ok
+test tests::test_02_mattern_gvt_inconsistent_cut_rejection ... ok
+test tests::test_03_gvt_monotonicity_guarantee ... ok
+test tests::test_04_cluster_routing_and_lp_migration ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/e83_multinode_cluster_execution.rs (target/debug/deps/e83_multinode_cluster_execution-09506dc7e23510e8)
+
+running 4 tests
+test tests::test_01_multinode_execution_and_causality ... ok
+test tests::test_03_packet_drop_recovery_and_resync ... ok
+test tests::test_04_cluster_scaleout_efficiency_documentation ... ok
+test tests::test_02_network_delay_and_jitter_tolerance ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/ed_ward_community_composition.rs (target/debug/deps/ed_ward_community_composition-25e8e036e55e28d7)
+
+running 7 tests
+test cancellation_after_ward_reservation_releases_destination_but_keeps_ed_claim ... ok
+test stable_pathway_namespaces_isolate_progression_from_service_and_routing_activity ... ok
+test rejected_and_expired_ward_offers_keep_the_ed_person_and_origin_bed ... ok
+test nominal_ed_person_transfers_to_ward_then_community_after_delayed_discharge ... ok
+test transport_past_horizon_is_censored_and_keeps_the_ward_origin_claim ... ok
+test interrupted_integrated_batch_resumes_to_the_uninterrupted_result ... ok
+test integrated_composition_is_worker_invariant_at_one_two_and_four_workers ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/identity_relationship_contract.rs (target/debug/deps/identity_relationship_contract-78a7692706b12d8e)
+
+running 6 tests
+test ed_checkpoint_rejects_omitted_adapter_mappings_for_core_records ... ok
+test ed_rejects_empty_source_key_without_mutating_identity_state ... ok
+test ed_keys_are_stable_across_readmission_and_match_derivation_vectors ... ok
+test simultaneous_birth_children_are_distinct_people_and_same_parent_links_are_one_to_many ... ok
+test maternal_and_infant_have_independent_pathway_recovery_and_transfer_lifecycles ... ok
+test ed_checkpoint_rejects_remapped_source_and_admission_identity_keys ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/pathway_conformance.rs (target/debug/deps/pathway_conformance-d89c800b75dc4ce5)
+
+running 8 tests
+test test_each_acuity_and_pathway_mix ... ok
+test test_empty_run_conformance ... ok
+test test_one_patient_run_trace_and_intervals ... ok
+test test_long_service_and_horizon_clipping ... ok
+test test_impossible_resource_configuration ... ok
+test test_zero_service_duration_rejection ... ok
+test test_saturated_arrival_demand_and_queue_formation ... ok
+test test_endpoint_count_conservation_exhaustive_grid ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/r10_reference_tests.rs (target/debug/deps/r10_reference_tests-81877d9b42e081f4)
+
+running 2 tests
+test empty_and_sample_uncertainty_match_independent_reference ... ok
+test synthetic_export_rows_match_patient_reference_per_replication ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scenario_validation.rs (target/debug/deps/scenario_validation-3b128b8a202aa3b0)
+
+running 7 tests
+test rejects_unsupported_schema_version_with_clear_diagnostic ... ok
+test rejects_bad_route_units_and_unknown_capacity ... ok
+test rejects_unsupported_time_unit ... ok
+test rejects_missing_required_inputs_and_extra_fields ... ok
+test rejects_zero_horizon_and_zero_work ... ok
+test rejects_nonpositive_capacity_and_unresolved_references ... ok
+test validates_optional_p0_equipment_status_and_reason ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/careops_ed-56e557e680903e81)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/careops_sim-5043696f5f0aca55)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/kairo_ecs_core-6b548a10b7a23b00)
+
+running 17 tests
+test tests::cancellation_rejects_unknown_and_dispatched_events ... ok
+test tests::cancellation_skips_event_without_reordering_rest ... ok
+test tests::cancelled_future_event_does_not_force_limit_after_active_events_finish ... ok
+test tests::core_status_codes_match_the_ffi_contract ... ok
+test tests::facade_maps_cancellation_and_limit_statuses ... ok
+test tests::facade_exposes_scheduler_stats_snapshot ... ok
+test tests::dispatches_by_time_priority_then_sequence ... ok
+test tests::facade_reports_invalid_priority_without_scheduling ... ok
+test tests::facade_schedules_steps_and_exposes_status_codes ... ok
+test tests::recording_scheduler_exposes_cancel_run_and_state ... ok
+test tests::run_for_is_bounded ... ok
+test tests::run_for_with_zero_limit_reports_limit_reached ... ok
+test tests::run_until_or_for_does_not_dispatch_past_time_limit_with_remaining_budget ... ok
+test tests::run_until_or_for_reports_limit_reached_when_event_budget_is_exhausted_first ... ok
+test tests::run_until_or_for_stops_on_bounds ... ok
+test tests::run_until_stops_at_time_limit ... ok
+test tests::scheduler_stats_track_scheduled_cancelled_dispatched_and_pending ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/conformance_fixtures.rs (target/debug/deps/conformance_fixtures-e70190fe7c33f005)
+
+running 4 tests
+test conformance_deterministic_ordering ... ok
+test conformance_cancellation ... ok
+test conformance_rng_replay ... ok
+test conformance_zero_delay_guard ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (target/debug/deps/integration-c7c189e929702f00)
+
+running 8 tests
+test test_empty_scheduler ... ok
+test test_cancel_then_schedule ... ok
+test test_deterministic_replay ... ok
+test test_run_for_bounds ... ok
+test test_run_until_bounds ... ok
+test test_trace_recorder ... ok
+test test_zero_delay_guard ... ok
+test test_large_event_count ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/scheduler_checkpoint_v1.rs (target/debug/deps/scheduler_checkpoint_v1-4ea106eb78cb890a)
+
+running 5 tests
+test empty_scheduler_checkpoint_roundtrips_and_continues ... ok
+test near_wrap_generation_frontier_keeps_next_identifier_and_order ... ok
+test preserves_physical_tombstones_and_original_queue_continuation ... ok
+test prune_frontier_round_trips_after_dispatch_and_preserves_tie_sequence ... ok
+test rejects_invalid_checkpoint_invariants_with_exact_errors ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scheduler_preview_v1.rs (target/debug/deps/scheduler_preview_v1-1e2ecfc87183baba)
+
+running 7 tests
+test cancelled_future_only_queue_is_empty_not_limit_reached ... ok
+test cancelled_heads_are_pruned_without_stats_or_time_changes ... ok
+test empty_preview_preserves_all_stats ... ok
+test all_fields_and_copied_snapshot_match_exact_dispatch ... ok
+test preview_then_cancel_exposes_next_live_identity ... ok
+test scheduling_can_change_preview_without_consuming_old_head ... ok
+test ordering_is_time_then_priority_then_insertion_sequence ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scheduler_properties.rs (target/debug/deps/scheduler_properties-de6f2da23ce31040)
+
+running 3 tests
+test repeated_equal_priority_events_keep_their_insertion_sequence ... ok
+test generated_events_follow_time_priority_and_insertion_order ... ok
+test generated_cancellations_remove_only_selected_events ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/lib.rs (target/debug/deps/kairo_ecs_des-f032066f78f8ba49)
+
+running 189 tests
+test fidelity::fidelity_tests::lineage::failed_initial_admission_does_not_bind_a_runtime ... ok
+test fidelity::fidelity_tests::mode::boundary_checks_every_admitted_work_even_when_the_first_is_terminal ... ok
+test fidelity::fidelity_tests::mode::actual_pending_active_and_suspended_work_block_policy_application ... ok
+test fidelity::fidelity_tests::mode::active_and_suspended_work_cannot_be_admitted_and_failed_admission_does_not_bind ... ok
+test fidelity::fidelity_tests::lineage::opaque_identity_survives_moves_and_clone_but_distinguishes_instances ... ok
+test fidelity::fidelity_tests::mode::colliding_work_ids_cannot_cross_flow_runtime_instances ... ok
+test fidelity::fidelity_tests::mode::despawned_bound_work_fails_closed_without_consuming_pending_policy ... ok
+test fidelity::fidelity_tests::mode::entity_overrides_use_live_generational_flow_identities ... ok
+test fidelity::fidelity_tests::mode::policy_resolves_all_sixteen_scope_presence_masks ... ok
+test fidelity::fidelity_tests::permit::invalid_actor_does_not_bind_runtime_and_valid_prepare_can_follow ... ok
+test fidelity::fidelity_tests::lineage::foreign_terminal_work_never_bypasses_bound_live_work ... ok
+test fidelity::fidelity_tests::mode::failed_missing_or_duplicate_admission_preserves_the_first_decision ... ok
+test fidelity::fidelity_tests::permit::foreign_runtime_collision_rejects_and_returns_original_permit ... ok
+test fidelity::fidelity_tests::mode::version_missing_policy_and_subsystem_identity_are_checked ... ok
+test fidelity::fidelity_tests::permit::non_pending_and_duplicate_work_reject_without_losing_permit ... ok
+test fidelity::fidelity_tests::permit::permit_binds_one_frozen_decision_to_actual_pending_work ... ok
+test fidelity::fidelity_tests::permit::owner_and_sampled_duration_mismatches_return_the_same_permit ... ok
+test fidelity::fidelity_tests::mode::every_terminal_state_preserves_old_work_and_uses_replaced_policy_for_future_work ... ok
+test flow::actor_domain_private_tests::carrier_aggregate_cleanup_overflow_retains_exact_head ... ok
+test flow::actor_domain_private_tests::carrier_active_resource_cleanup_overflow_retains_allocation_queue_and_progress ... ok
+test flow::actor_domain_private_tests::carrier_batch_counter_overflow_reserves_nothing ... ok
+test flow::actor_domain_private_tests::carrier_cleanup_counts_actor_and_each_owned_work_once ... ok
+test flow::actor_domain_private_tests::carrier_creation_counter_overflow_has_no_partial_entity_or_index ... ok
+test flow::actor_domain_private_tests::carrier_creation_orphan_and_task_index_reject_atomically ... ok
+test flow::actor_domain_private_tests::carrier_cleanup_corruption_retains_despawn_head_and_context ... ok
+test flow::actor_domain_private_tests::carrier_missing_context_is_consumed_stale_not_structural_error ... ok
+test flow::actor_domain_private_tests::task_missing_spec_remains_consumed_stale ... ok
+test flow::actor_domain_private_tests::carrier_corrupt_role_index_and_metadata_retain_domain_head ... ok
+test flow::buffered_despawn_private_tests::despawn_aggregate_cleanup_overflow_retains_pending_reservation_and_exact_head ... ok
+test flow::actor_domain_private_tests::carrier_missing_spec_with_either_ownership_witness_retains_exact_head ... ok
+test flow::buffered_despawn_private_tests::despawn_batch_release_then_duplicate_rolls_back_all_reservations ... ok
+test flow::buffered_despawn_private_tests::despawn_batch_acquire_then_despawn_and_reverse_admit_atomically ... ok
+test flow::buffered_despawn_private_tests::despawn_batch_time_counter_and_cap_failures_roll_back ... ok
+test flow::checkpoint::rebind_view_tests::rebind_view_resolves_only_listed_id_generations_and_bounded_tickets ... ok
+test flow::buffered_despawn_private_tests::despawn_direct_duplicate_reservation_preserves_first_event_and_actor ... ok
+test flow::checkpoint::deferred_command_conversion_tests::v1_and_v2_command_conversions_fail_closed_for_allocation_flush ... ok
+test flow::buffered_despawn_private_tests::despawn_budget_fail_stop_retains_pending_head ... ok
+test flow::buffered_despawn_private_tests::despawn_cleanup_invalidates_old_domain_completion_and_notification_without_callbacks ... ok
+test flow::checkpoint::v2::tests::capture_rejects_stale_grant_flag_keys_and_corrupt_boundary_cache ... ok
+test flow::checkpoint::v2::tests::capture_rejects_wrong_cache_event_resource_and_non_gate_command ... ok
+test flow::buffered_despawn_private_tests::despawn_metadata_and_notification_token_overflow_retains_pending_head ... ok
+test flow::checkpoint::wire::dispatch_scanning_tests::scan_reader_does_not_reserve_or_retain_collection_values ... ok
+test flow::checkpoint::v4::tests::v4_checked_key_byte_sum_rejects_overflow ... ok
+test flow::checkpoint::v4::tests::v4_capture_corrupt_sidecar_fails_before_codec_without_mutation ... ok
+test flow::checkpoint::wire::v4_wire_preflight_tests::v4_measurement_failure_precedes_single_output_allocation ... ok
+test flow::checkpoint::routing_v4_capture_tests::routing_v4_corrupt_source_and_limits_never_fallback ... ok
+test flow::checkpoint::wire::v4_wire_preflight_tests::v4_wire_lengths_and_record_sums_use_checked_arithmetic ... ok
+test flow::checkpoint::v3::tests::native_v3_capture_cache_corruption_rejects_before_codecs ... ok
+test flow::checkpoint::wire::v4_wire_preflight_tests::v4_scanner_rejects_final_row_before_owned_decode ... ok
+test flow::checkpoint::wire::v4_wire_preflight_tests::v4_scanner_rejects_invalid_resource_grant_boolean ... ok
+test flow::checkpoint::wire::wire_v2_tests::scan_rejects_invalid_utf8_without_ownership ... ok
+test flow::checkpoint::wire::wire_v2_tests::measurement_limit_rejects_before_canonical_validation ... ok
+test flow::checkpoint::wire::wire_v2_tests::scan_rejects_huge_collection_lengths_and_short_minimum_records ... ok
+test flow::checkpoint::wire::wire_v2_tests::complete_scan_rejects_last_field_and_trailing_bytes_before_ownership ... ok
+test flow::checkpoint::wire::wire_v2_tests::nested_queue_and_allocation_order_corruption_is_rejected_by_nonowning_scan ... ok
+test flow::checkpoint::wire::wire_v2_tests::malformed_gate_scheduler_join_precedes_context_codecs_after_wire_decode ... ok
+test flow::checkpoint::wire::wire_v2_tests::v2_wire_rejects_discriminators_tags_utf8_and_truncation ... ok
+test flow::checkpoint::wire::wire_v2_tests::v2_encoder_rejects_incomplete_flags_and_wrong_frontier ... ok
+test flow::checkpoint::wire::wire_v2_tests::v2_wire_roundtrips_all_command_tags_and_both_boolean_values ... ok
+test flow::checkpoint::wire::wire_v2_tests::v2_wire_exact_limits_and_limit_plus_one_rejections ... ok
+test flow::checkpoint::wire::wire_v2_tests::version_specific_readers_reject_opposite_magic_and_router_accepts_both ... ok
+test flow::checkpoint::routing_capture_tests::routing_v3_capture_cache_corruption_rejects_before_codecs ... ok
+test flow::checkpoint::wire::wire_v3_tests::v3_structural_tags_0_through_13_roundtrip_wire_only ... ok
+test flow::continuation_private::batch_identity_overflow_retains_head_context_and_budget ... ok
+test flow::continuation_private::cap_poison_overrides_later_validation_and_never_grows_vector ... ok
+test flow::continuation_private::committed_batch_receipt_actual_event_and_deadline_order ... ok
+test flow::continuation_private::batch_time_and_foreign_forward_non_acquire_ticket_rejection_is_atomic ... ok
+test flow::continuation_private::completed_context_snapshot_and_restart_factory_nonrollback_delivery ... ok
+test flow::checkpoint::wire::wire_v3_tests::v3_header_primitive_truncation_and_error_precedence ... ok
+test flow::checkpoint::wire::wire_v3_tests::v3_measurement_precedes_canonical_validation_and_output_allocation ... ok
+test flow::continuation_private::second_command_scheduler_and_deadline_counter_overflow_has_no_partial_ids ... ok
+test flow::continuation_private::second_release_duplicate_reservation_rejection_restores_pending_set ... ok
+test flow::continuation_private::legacy_and_continuation_tokens_aggregate_overflow_before_factory_or_cleanup ... ok
+test flow::deferred_allocation_private_tests::flush_admission_counter_rejections_leave_scheduler_and_index_unchanged ... ok
+test flow::domain_control_tests::control_schedule_rejects_legacy_hooks_without_allocating_event ... ok
+test flow::deferred_allocation_private_tests::flush_budget_halt_keeps_command_index_and_runtime_state_uncommitted ... ok
+test flow::continuation_private::second_acquire_entity_counter_overflow_rolls_back_every_reservation ... ok
+test flow::continuation_private::stale_context_or_work_delivery_zero_cost_and_unregistered_domain_defensive_error ... ok
+test flow::domain_control_tests::planned_domain_context_commits_only_when_planner_succeeds ... ok
+test flow::domain_view_private_tests::view_budget_arithmetic_overflow_retains_exact_head_and_live_context ... ok
+test flow::domain_control_tests::scheduled_control_delivers_actual_action_and_can_plan_next_control ... ok
+test flow::domain_view_private_tests::view_batch_identity_overflow_retains_exact_head_and_live_context ... ok
+test flow::domain_view_private_tests::view_missing_context_inspection_is_nonmutating_then_consumed_stale ... ok
+test flow::domain_view_private_tests::view_missing_descriptor_preserves_consumed_semantic_error ... ok
+test flow::q52_bench::benchmark_q52_measurements ... ignored, explicit Q5.2 release measurement; emits supplementary raw rows
+test flow::checkpoint::wire::wire_v3_tests::v3_registration_component_key_payload_limits_and_overflow ... ok
+test flow::domain_view_private_tests::view_wrong_context_inspection_is_nonmutating_then_consumed_stale ... ok
+test flow::flow_preview_private_tests::flow_preview_cancelled_head_preserves_logical_state ... ok
+test flow::q52_deadline_index_tests::deadline_command_checks_future_tuple_and_component_witness ... ok
+test flow::q52_deadline_index_tests::due_prefix_restores_resource_then_priority_order_across_deadlines ... ok
+test flow::q52_deadline_index_tests::grant_and_preemption_do_not_restore_a_cleared_deadline ... ok
+test flow::q52_deadline_index_tests::queued_deadline_tracks_rekey_cancel_and_inclusive_expiration ... ok
+test flow::q52_deadline_index_tests::multi_resource_due_failure_keeps_authoritative_indexes_unchanged ... ok
+test flow::q52_deadline_index_tests::pending_and_terminal_deadlines_are_not_indexed_or_rejected ... ok
+test flow::q52_deadline_index_tests::touched_active_deadline_is_invalid_and_removal_requires_empty_indexes ... ok
+test flow::q52_deadline_index_tests::resource_removal_checks_deadline_index_and_cleans_component ... ok
+test flow::q52_key_removal_tests::active_reprioritize_updates_lease_without_queue_membership ... ok
+test flow::checkpoint::wire::wire_v3_tests::v3_canonical_mode_resource_coverage_and_nested_order_errors ... ok
+test flow::checkpoint::wire::wire_v3_tests::v3_scan_rejects_bad_last_mode_and_trailing_before_ownership ... ok
+test flow::q52_key_removal_tests::despawn_rolls_back_earlier_resource_when_later_waiting_key_is_corrupt ... ok
+test flow::q52_key_removal_tests::despawn_directly_removes_all_owned_waiters_across_resources ... ok
+test flow::q52_key_removal_tests::pending_cancel_does_not_require_waiting_key ... ok
+test flow::q52_key_removal_tests::queued_cancel_removes_exact_key_and_preserves_tied_peer_order ... ok
+test flow::q52_key_removal_tests::missing_or_wrong_waiting_keys_fail_cancel_reprioritize_and_despawn_atomically ... ok
+test flow::q52_key_removal_tests::queued_reprioritize_preserves_admission_sequence_and_tie_order ... ok
+test flow::q52_key_removal_tests::wrong_waiting_key_fails_replacement_atomically ... ok
+test flow::q52_key_removal_tests::suspended_cancel_removes_its_key_and_preserves_urgent_lease ... ok
+test flow::q52_preempting_index_tests::active_reprioritization_keeps_the_request_out_of_the_waiter_index ... ok
+test flow::q52_key_removal_tests::suspended_reprioritize_uses_original_admission_sequence_for_ties ... ok
+test flow::q52_preempting_index_tests::empty_cache_returns_before_poisoned_holder_projection_on_ordinary_submit ... ok
+test flow::q52_preempting_index_tests::first_cached_key_is_validated_against_request_and_primary_queue ... ok
+test flow::q52_preempting_index_tests::multi_resource_failure_rolls_back_earlier_preempting_index_changes ... ok
+test flow::q52_preempting_index_tests::resource_creation_removal_and_pending_admission_track_exact_cache_membership ... ok
+test flow::q52_preempting_index_tests::component_count_and_deadline_pair_corruption_fail_before_head_mutation ... ok
+test flow::q52_preempting_index_tests::first_cached_key_rejects_request_and_queue_corruption_matrix ... ok
+test flow::q52_preempting_index_tests::runtime_cache_tracks_waiting_preemptors_and_excludes_active_requests ... ok
+test flow::q52_preempting_index_tests::timeout_despawn_and_grant_remove_waiting_preemptors ... ok
+test flow::q52_queue_staging_tests::absent_remove_target_keeps_explicit_invalid_resource_error_order ... ok
+test flow::q52_bench::q52_kernel_correctness_small ... ok
+test flow::queue_delta::tests::failed_apply_is_atomic_for_missing_remove_and_present_addition ... ok
+test flow::q52_queue_staging_tests::despawn_corrupt_second_queue_rejects_without_mutating_first_or_runtime ... ok
+test flow::q52_queue_staging_tests::missing_component_on_registered_target_is_structural_before_planning ... ok
+test flow::q52_preempting_index_tests::victim_strategy_requeues_only_suspend_and_restart_preemptors ... ok
+test flow::queue_delta::tests::equal_key_insert_remove_and_reinsert_cancel_the_delta ... ok
+test flow::queue_delta::tests::export_preflight_and_apply_match_independent_baseline ... ok
+test flow::queue_delta::tests::mixed_operations_match_independent_btree_baseline_and_keep_base_unchanged ... ok
+test flow::queue_delta::tests::ordered_iterator_and_cloned_snapshot_are_independent ... ok
+test flow::queue_delta::tests::tuple_key_rekey_preserves_tie_order_and_applies_export ... ok
+test flow::record_delta::tests::insert_replaces_an_existing_base_key_without_mutating_the_base ... ok
+test flow::record_delta::tests::clone_is_an_independent_snapshot_and_export_owns_exact_writes ... ok
+test flow::record_delta::tests::mutable_lookup_clones_only_once_and_reads_clone_nothing ... ok
+test flow::resource_grant_gate_atomicity_tests::precommit_budget_halt_preserves_gate_index_flags_and_claims ... ok
+test flow::checkpoint::wire::wire_v3_tests::v3_exact_wire_record_collection_and_pending_limits ... ok
+test flow::record_delta::tests::readonly_registry_snapshots_clone_no_records ... ok
+test flow::resource_grant_gate_atomicity_tests::scheduler_and_command_budget_rejections_preserve_state_and_next_event_id ... ok
+test flow::same_tick_budget_private::arithmetic_injections_preserve_real_head_and_all_admission_state ... ok
+test flow::same_tick_budget_private::cleanup_and_budget_add_overflow_preserve_head ... ok
+test flow::record_delta::tests::reads_through_and_writes_are_boundary_local ... ok
+test flow::resource_grant_gate_atomicity_tests::dispatched_semantic_rejection_advances_frontier_but_keeps_gate_token ... ok
+test flow::same_tick_budget_private::cleanup_missing_typed_context_or_dead_work_is_rejected_before_consume ... ok
+test flow::queue_delta::tests::snapshot_clone_cost_scales_with_delta_not_large_base ... ok
+test flow::resource_grant_gate_atomicity_tests::mismatched_pending_gate_join_fails_before_allocation_or_dispatch ... ok
+test flow::same_tick_budget_private::missing_owner_context_or_handler_notification_is_zero_cost_at_limit ... ok
+test flow::resource_grant_gate_atomicity_tests::rejected_identity_time_frontier_duplicate_and_remove_conflicts_preserve_next_id ... ok
+test flow::same_tick_budget_private::private_release_due_boundary_budget_is_atomic_in_both_dispositions ... ok
+test flow::schedule_domain_binding_tests::schedule_domain_binds_allocated_id_and_rejects_without_binding_on_schedule_error ... ok
+test flow::submit_scheduler_capacity_tests::timed_submit_preflights_acquire_and_deadline_before_request_mutation ... ok
+test flow::tests::admission_counter_overflow_preserves_pending_request ... ok
+test flow::same_tick_budget_private::restart_factory_is_not_called_for_budget_rejected_resume ... ok
+test flow::tests::deadline_admission_reserves_both_tokens_before_work_association ... ok
+test flow::same_tick_budget_private::zero_duration_admission_is_one_three_row_plan_or_retains_pending_command ... ok
+test flow::tests::capacity_growth_cannot_grant_at_deadline_in_either_token_order ... ok
+test flow::tests::counter_admission_rejection_has_no_partial_spawn ... ok
+test flow::tests::cleanup_preflights_all_owned_work_before_mutation ... ok
+test flow::tests::failed_release_preflight_preserves_lease_head_and_reservation ... ok
+test flow::tests::invalid_timed_capabilities_reject_before_any_request_or_work_association ... ok
+test flow::tests::notification_budget_is_atomic_and_consumption_and_removed_context_are_once_only ... ok
+test flow::tests::restart_factory_waits_for_aggregate_preflight_and_attempt_overflow_is_atomic ... ok
+test flow::tests::grant_overflow_rejects_the_entire_capacity_command ... ok
+test flow::tests::overflow_rejects_even_due_completion_boundary ... ok
+test flow::tests::queue_order_key_bounds_and_mode_mismatch_are_atomic ... ok
+test flow::tests::rejected_release_preserves_due_completion_and_replacement_boundary ... ok
+test flow::tests::second_replacement_overflow_rolls_back_first_eviction ... ok
+test flow::tests::stale_completion_cannot_process_same_tick_neighbor_or_mismatched_future_boundary ... ok
+test flow::tests::timed_owner_cleanup_overflow_preserves_all_live_context_and_progress ... ok
+test flow::tests::transition_ordinal_is_checked_uint32 ... ok
+test flow::tests::work_admission_counter_failure_preserves_both_associations ... ok
+test preemption::tests::chooses_worst_priority_then_latest_original_admission_then_largest_id ... ok
+test preemption::tests::each_replacement_reselects_from_the_remaining_holder_projection ... ok
+test preemption::tests::excludes_untimed_nonpreemptible_zero_due_and_missing_completion_holders ... ok
+test flow::tests::timed_preflight_failures_leave_holder_request_progress_and_queue_unchanged ... ok
+test preemption::tests::holder_iteration_permutations_select_the_same_victim ... ok
+test preemption::tests::ordered_selector_does_not_consume_waiters_without_eligible_holders ... ok
+test preemption::tests::ordered_selector_keeps_first_eligible_waiter_tie_and_worst_holder_tie ... ok
+test preemption::tests::requires_preempting_incoming_claim_and_strictly_worse_holder ... ok
+test preemption::tests::ordered_selector_matches_sorting_reference_over_deterministic_grid ... ok
+test preemption::tests::ordered_selector_stops_at_equal_or_worse_priority_cutoff ... ok
+test preemption::tests::priority_extremes_do_not_require_negation_or_overflow ... ok
+test preemption::tests::scans_past_earlier_nonpreempting_waiter_and_sorts_waiter_order ... ok
+test tests::des_context_creates ... ok
+test preemption::tests::replacement_search_returns_none_when_no_waiter_has_a_victim ... ok
+test tests::resource_request_blocks ... ok
+test tests::trajectory_records_scheduler_order ... ok
+test tests::schedule_and_step ... ok
+test tests::trajectory_reports_event_budget_limit ... ok
+test flow::q52_record_staging_tests::despawn_plan_stages_only_affected_records_with_many_unrelated_rows ... ok
+test flow::tests::repeated_interruption_grid_preserves_effort_and_terminal_uniqueness ... ok
+test flow::q52_queue_staging_tests::reprioritize_stages_one_large_target_queue_and_keeps_priority_order ... ok
+test flow::tests::bounded_generated_operations_preserve_capacity_and_membership ... ok
+
+test result: ok. 188 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/des_integration.rs (target/debug/deps/des_integration-34dc9f2a1cfcdbe6)
+
+running 4 tests
+test parallel_resources ... ok
+test factory_bottleneck_smoke ... ok
+test resource_not_found ... ok
+test resource_queue_fifo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/des_resource_queue_v1.rs (target/debug/deps/des_resource_queue_v1-fd7f59f3944d37bc)
+
+running 2 tests
+test des_resource_queue_v1_replays_fixed_tick_trajectory_order ... ok
+test des_resource_queue_v1_preserves_fifo_admission ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fidelity_checkpoint_v1.rs (target/debug/deps/fidelity_checkpoint_v1-93a45ae3efaf87b5)
+
+running 10 tests
+test restore_rejects_impossible_bound_state_empty_or_missing_binding ... ok
+test future_actor_overrides_and_unbound_adapter_remain_unbound ... ok
+test checkpoint_limits_and_invalid_canonical_policy_data_reject_atomically ... ok
+test subsystem_byte_budget_and_canonical_order_are_checked_before_restore ... ok
+test checkpoint_keeps_frozen_mixed_decisions_and_pending_policy_after_rebind ... ok
+test stale_generation_mapping_is_rejected_without_mutating_target_flow ... ok
+test capture_checks_lineage_and_import_requires_exact_work_mapping ... ok
+test valid_reused_index_with_new_generation_cannot_receive_old_decision ... ok
+test active_and_suspended_work_survive_rebind_and_still_block_policy_boundary ... ok
+test terminal_work_keeps_decision_and_allows_pending_policy_after_rebind ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fidelity_checkpoint_wire_v1.rs (target/debug/deps/fidelity_checkpoint_wire_v1-415737cfa2bee7f2)
+
+running 3 tests
+test unbound_empty_image_roundtrips_and_noncanonical_policy_is_rejected ... ok
+test decoder_rejects_bounds_tags_versions_utf8_truncation_and_unknown_work ... ok
+test wire_roundtrip_preserves_current_pending_overrides_and_frozen_admissions ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fidelity_lineage_v1.rs (target/debug/deps/fidelity_lineage_v1-eea7ac7bca82143f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fidelity_mode_c21.rs (target/debug/deps/fidelity_mode_c21-ff0c31fb54e7f321)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fidelity_public_api.rs (target/debug/deps/fidelity_public_api-319c7f25937e5498)
+
+running 2 tests
+test downstream_import_can_prepare_and_bind_actual_pending_flow_work ... ok
+test downstream_policy_import_resolves_declared_precedence ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_actor_domain_context_v1.rs (target/debug/deps/flow_actor_domain_context_v1-ac11bd9850db1d56)
+
+running 6 tests
+test carrier_requires_exact_view_registration_and_type_without_partial_association ... ok
+test ordinary_actor_cleanup_removes_carrier_index_and_old_update_is_stale ... ok
+test carrier_manual_and_timed_acquire_reject_but_normal_zero_duration_task_completes ... ok
+test carrier_is_pending_zero_duration_and_unique_across_registered_keys_and_kinds ... ok
+test batch_manual_and_timed_carrier_acquire_reject_whole_batch_at_issued_ticket ... ok
+test direct_and_batch_carrier_domain_kind_is_bound_and_atomic ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_builder_migration_v1.rs (target/debug/deps/flow_builder_migration_v1-87d7ce0eb3c557b0)
+
+running 6 tests
+test boundary_pause_retains_context_and_matches_uninterrupted_causal_records ... ok
+test scheduler_admission_priority_is_distinct_from_resource_queue_priority ... ok
+test defaults_and_explicit_policy_translate_to_request ... ok
+test fifo_migration_keeps_label_order_and_teaches_buffered_lease_release ... ok
+test deadline_at_completion_expires_without_replacement_grant_in_both_insertions ... ok
+test failed_admission_preserves_association_and_full_public_scheduler_stats ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_capacity_v1.rs (target/debug/deps/flow_capacity_v1-f2846229f312ecec)
+
+running 5 tests
+test closed_resource_waits_then_capacity_growth_grants ... ok
+test dispatch_revalidates_capacity_change_without_partial_mutation ... ok
+test partial_builder_rejects_before_allocating_request_or_event ... ok
+test shrink_and_busy_removal_are_transactional ... ok
+test past_submission_has_no_partial_state_and_run_budget_preserves_work ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_checkpoint_routing_v3.rs (target/debug/deps/flow_checkpoint_routing_v3-52d72243ccb33d6d)
+
+running 6 tests
+test routing_v3_capture_truth_table ... ok
+test routing_v3_known_magic_dispatch_no_fallback ... ok
+test routing_v3_deferred_current_tick_restore_complete_suffix ... ok
+test routing_v3_invalid_modes_flush_joins_fail_precodec_without_mutation ... ok
+test routing_v3_legacy_limits_errors_restart_and_wire_parity ... ok
+test routing_v3_complete_command_iterator_all_versions ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_checkpoint_routing_v4.rs (target/debug/deps/flow_checkpoint_routing_v4-3b7b7aaf4bea13cb)
+
+running 8 tests
+test routing_v4_empty_stable_resource_selects_before_capture ... ok
+test routing_v4_all_keyed_lifetimes_and_removed_generation ... ok
+test routing_v4_old_direct_capture_remains_failclosed ... ok
+test routing_v4_ref_borrowed_accessors_and_commands_complete ... ok
+test routing_v4_malformed_metadata_and_limits_never_fallback ... ok
+test routing_v4_image_wire_magic_roundtrip ... ok
+test routing_v4_legacy_minimal_selection_unchanged ... ok
+test routing_v4_image_direct_native_restore_suffix_equal ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_checkpoint_v1.rs (target/debug/deps/flow_checkpoint_v1-d4b02e92a79ed8e9)
+
+running 18 tests
+test active_restartable_work_preserves_mutated_context_and_restarts_from_saved_template ... ok
+test active_suspend_checkpoint_resumes_with_matching_progress_and_resources ... ok
+test actor_cleanup_can_clear_release_reservation_while_stale_command_remains ... ok
+test alternate_callback_registration_id_or_version_rejects_before_decoder ... ok
+test duplicate_context_row_is_rejected_before_any_context_decoder_runs ... ok
+test image_roundtrips_mutated_context_and_preserves_work_identity_with_fresh_runtime_identity ... ok
+test local_capture_rejects_same_registration_name_with_different_callback_function ... ok
+test budget_halts_at_first_and_later_tick_roundtrip_with_source_counters ... ok
+test queued_deadline_and_pending_scheduler_suffix_continue_identically ... ok
+test callback_id_mismatch_is_rejected_before_any_context_decoder_runs ... ok
+test owned_codec_environments_receive_dense_owner_and_return_same_validated_view ... ok
+test restart_template_and_queued_suffix_survive_separately_from_mutated_context ... ok
+test schema_codec_key_index_and_payload_limits_fail_before_decoder ... ok
+test stale_release_reservation_survives_preemption_and_suffix_matches_source ... ok
+test context_and_template_decoders_rebind_only_validated_ids_to_fresh_runtime ... ok
+test registered_empty_restart_store_roundtrips_and_missing_manifest_fails_before_decode ... ok
+test restore_rejects_dead_request_and_queued_request_with_missing_resource_before_decoder ... ok
+test many_work_restore_preserves_registration_and_context_mapping ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/flow_checkpoint_v2.rs (target/debug/deps/flow_checkpoint_v2-814434b8b2c234f3)
+
+running 11 tests
+test image_routing_keeps_ungated_images_as_v1 ... ok
+test image_routing_keeps_future_enabled_gate_images_as_v2 ... ok
+test native_v2_roundtrips_disabled_resource_and_pending_enable ... ok
+test native_v2_preflights_command_registration_key_component_sparse_and_payload_limits ... ok
+test malformed_native_v2_state_fails_before_context_decoders ... ok
+test native_v2_respects_resource_and_pending_operation_limits ... ok
+test pending_release_despawn_and_gate_share_one_aggregate_limit ... ok
+test legacy_and_v2_native_images_continue_a_common_pending_command_identically ... ok
+test precommit_budget_halt_preserves_pending_gate_and_full_native_image ... ok
+test restored_completion_first_tick_keeps_pending_disable_boundary ... ok
+test suspended_work_and_pending_enable_continue_identically_after_restore ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_checkpoint_v3.rs (target/debug/deps/flow_checkpoint_v3-e2df0dc814bd5c0b)
+
+running 8 tests
+test native_v3_legacy_capture_rejects_deferred_before_codecs ... ok
+test native_v3_current_tick_flush_restores_and_readmits ... ok
+test native_v3_legacy_normalization_preserves_v1_v2_behavior ... ok
+test native_v3_bounds_reject_before_codecs ... ok
+test native_v3_malformed_modes_and_flush_joins_reject_before_codecs ... ok
+test native_v3_mixed_interior_cut_preserves_continuation ... ok
+test native_v3_preflush_halt_preserves_pending_state ... ok
+test native_v3_roundtrip_preserves_complete_deferred_state ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_checkpoint_v4_native.rs (target/debug/deps/flow_checkpoint_v4_native-7fe14981e9e389c2)
+
+running 8 tests
+test v4_admission_default_rebuild_preserves_existing_payload ... ok
+test v4_active_suspended_resume_preserves_key_and_enqueue_sequence ... ok
+test v4_key_row_and_checked_total_limits_preflight_before_decode ... ok
+test v4_admission_order_roundtrip_and_legacy_versions ... ok
+test v4_mixed_modes_have_canonical_complete_rows ... ok
+test v4_removed_resource_terminal_keys_roundtrip ... ok
+test v4_malformed_metadata_rejects_before_codecs ... ok
+test v4_stable_pending_queued_roundtrip_preserves_effective_order ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_checkpoint_wire_v1.rs (target/debug/deps/flow_checkpoint_wire_v1-b9193ea5b3aa181b)
+
+running 6 tests
+test checkpoint_wire_covers_each_command_variant_and_notification_payload ... ok
+test decoder_rejects_schema_truncation_trailing_invalid_tags_and_wire_caps ... ok
+test world_lifo_free_stack_and_component_dense_order_survive_wire_restore ... ok
+test domain_dispatch_tickets_and_every_flow_error_variant_roundtrip ... ok
+test complete_native_image_roundtrips_and_restores_suffix_state ... ok
+test short_empty_context_and_restart_rows_roundtrip_at_minimum_wire_width ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_checkpoint_wire_v2.rs (target/debug/deps/flow_checkpoint_wire_v2-d0d1d3f0b6e5c126)
+
+running 7 tests
+test enabled_future_gate_routes_to_v2_and_survives_wire_restore ... ok
+test routed_gated_image_roundtrips_as_v2_and_continues ... ok
+test completion_first_started_frontier_roundtrips_through_wire ... ok
+test precommit_budget_halt_roundtrips_wire_without_consuming_pending_gate ... ok
+test routed_v1_nonempty_context_bytes_and_continuation_match_legacy ... ok
+test ungated_routing_preserves_v1_wire_bytes ... ok
+test suspended_work_and_pending_enable_roundtrip_through_wire ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_checkpoint_wire_v3.rs (target/debug/deps/flow_checkpoint_wire_v3-214deb7219bbf6a4)
+
+running 5 tests
+test wire_v3_preflush_budget_halt_wire_roundtrip_and_repeat_halt ... ok
+test wire_v3_rich_mixed_modes_queues_allocations_restore_suffix ... ok
+test wire_v3_started_now_flush_roundtrip_and_same_tick_readmission ... ok
+test wire_v3_structural_flush_bad_scheduler_joins_fail_native_precodec ... ok
+test wire_v3_mixed_interior_cut_both_completion_orders_restore_suffix ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_checkpoint_wire_v4.rs (target/debug/deps/flow_checkpoint_wire_v4-2dda87a1b0dae435)
+
+running 10 tests
+test v4_wire_measurement_precedes_output_allocation ... ok
+test v4_wire_removed_generation_terminal_rows_roundtrip ... ok
+test v4_wire_literal_golden_and_legacy_bytes_unchanged ... ok
+test v4_wire_exact_byte_record_key_limits ... ok
+test v4_wire_checked_lengths_and_integer_overflow ... ok
+test v4_wire_bad_final_row_and_trailing_precede_owned_decode ... ok
+test v4_wire_direct_restore_has_no_legacy_fallback ... ok
+test v4_wire_header_tags_and_truncation_matrix ... ok
+test v4_wire_actual_mixed_runtime_roundtrip_continues ... ok
+test v4_wire_duplicate_missing_unsorted_metadata_rejected ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_context_codec_schema_versions.rs (target/debug/deps/flow_context_codec_schema_versions-1b7cf1769824a0b0)
+
+running 5 tests
+test context_codec_restart_schema_guard_remains_v1 ... ok
+test context_codec_legacy_wire_versions_preserve_schema_and_bytes ... ok
+test context_codec_manifest_mismatch_rejects_before_decoder ... ok
+test context_codec_nonzero_versions_roundtrip_actual_runtime ... ok
+test context_codec_zero_and_duplicate_registration_atomic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_continuations_v1.rs (target/debug/deps/flow_continuations_v1-042fe9abbd514350)
+
+running 8 tests
+test callback_emitted_zero_duration_is_charged_on_its_later_dispatch ... ok
+test completion_stages_existing_b_work_with_real_receipts_and_causal_snapshot ... ok
+test local_ticket_resolves_pending_cancel_and_foreign_or_non_acquire_reject ... ok
+test defaults_preserve_flow_config_shape_and_require_no_context_default ... ok
+test rejected_batch_has_no_partial_association_but_keeps_context_effect ... ok
+test domain_context_and_reserved_ingress_are_explicit ... ok
+test legacy_first_coexistence_type_checks_and_exact_delivery_budget ... ok
+test ignored_poison_is_atomic_for_every_kind_and_default_cap_is_1024 ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_deferred_allocation_v1.rs (target/debug/deps/flow_deferred_allocation_v1-dc87d037da78be90)
+
+running 6 tests
+test deferred_flush_admission_rejections_are_atomic ... ok
+test deferred_precommit_halt_preserves_pending_flush ... ok
+test deferred_calendar_gate_blocks_flush ... ok
+test deferred_legacy_capture_rejects_before_codecs ... ok
+test deferred_submit_and_release_wait_for_explicit_flush ... ok
+test deferred_completion_created_readiness_precedes_resume ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_determinism_conformance_v1.rs (target/debug/deps/flow_determinism_conformance_v1-e5b4b25784fd7005)
+
+running 1 test
+test independent_replications_match_across_repeat_and_worker_schedules ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/flow_errors_v1.rs (target/debug/deps/flow_errors_v1-da43033396bc7c92)
+
+running 1 test
+test flow_errors_implement_standard_error_without_hidden_sources ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_lifecycle_snapshot_v1.rs (target/debug/deps/flow_lifecycle_snapshot_v1-27724035092d0518)
+
+running 8 tests
+test abort_emits_preempted_removal_then_aborted_state_with_same_causal_lease ... ok
+test rejected_same_tick_plan_emits_no_partial_rows_or_state_changes ... ok
+test public_handle_getters_and_zero_duration_rows_capture_each_mutation ... ok
+test manual_and_actor_cleanup_rows_keep_null_work_or_pre_despawn_work_identity ... ok
+test release_and_cancel_snapshot_checkpointed_progress_and_removed_lease ... ok
+test restart_snapshot_preserves_pre_reset_progress_and_records_new_attempt ... ok
+test suspend_snapshot_keeps_victim_lease_progress_and_preemptor_before_requeue ... ok
+test same_runtime_pause_preserves_canonical_lifecycle_snapshots ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_lifecycle_v1.rs (target/debug/deps/flow_lifecycle_v1-034326c6fc9eef42)
+
+running 4 tests
+test recycled_owner_never_releases_a_new_lease ... ok
+test stale_pending_admission_is_not_mistaken_for_idle ... ok
+test despawn_cancels_all_owned_work_before_granting_other_actors ... ok
+test admission_is_buffered_and_duplicate_release_cannot_free_twice ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_preemption_eligibility_v1.rs (target/debug/deps/flow_preemption_eligibility_v1-c363a0d89f48ee1d)
+
+running 8 tests
+test active_inspection_at_due_tick_caps_effort_without_committing_completion ... ok
+test completion_at_interruption_tick_wins_both_token_insertion_orders ... ok
+test eligible_waiter_scan_skips_a_then_b_preempts_and_a_gets_next_unit ... ok
+test capacity_two_selects_latest_equal_priority_victim_then_next ... ok
+test nested_suspend_cycles_and_live_progress_inspection ... ok
+test suspended_work_can_be_cancelled_without_later_resume ... ok
+test equal_priority_missing_capability_and_nonpreemptible_holder_are_ineligible ... ok
+test zero_duration_work_completes_at_grant_without_duplicate_terminal ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_preemption_primary_v1.rs (target/debug/deps/flow_preemption_primary_v1-d68f7cf777a49505)
+
+running 1 test
+test timed_work_preemption_primary_oracle_for_all_strategies ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_preemption_property_v1.rs (target/debug/deps/flow_preemption_property_v1-506c7da78dfefd4a)
+
+running 1 test
+test seeded_timed_cycles_match_independent_interval_model_v1 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests/flow_preemption_secondary_v1.rs (target/debug/deps/flow_preemption_secondary_v1-4f7056fc6ff725b5)
+
+running 1 test
+test independent_timed_preemption_timeline_0_4_7 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_preview_v1.rs (target/debug/deps/flow_preview_v1-1bfb27864564f8c7)
+
+running 6 tests
+test flow_preview_empty ... ok
+test flow_preview_ordered_live_head ... ok
+test flow_preview_deferred_disabled_flush ... ok
+test flow_preview_live_stale_completion ... ok
+test flow_preview_budget_halted ... ok
+test flow_preview_horizon ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_queue_order_v1.rs (target/debug/deps/flow_queue_order_v1-2c51bb1582f63116)
+
+running 10 tests
+test queue_order_ascii_ready_ties_are_permutation_invariant ... ok
+test queue_order_callback_missing_key_rejects_whole_batch ... ok
+test queue_order_delayed_ready_precedes_earlier_admission ... ok
+test queue_order_duplicate_key_uses_native_admission_fallback ... ok
+test queue_order_legacy_capture_fails_before_codec_for_all_key_lifetimes ... ok
+test queue_order_priority_extremes_and_equal_priority_nonpreemption ... ok
+test queue_order_reprioritize_changes_primary_only ... ok
+test queue_order_suspended_and_delayed_waiters_share_effective_order ... ok
+test queue_order_restart_requeues_with_original_key ... ok
+test queue_order_legacy_restore_roundtrips_captured_admission_images_and_continues ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_queue_v1.rs (target/debug/deps/flow_queue_v1-a97d1d06f5f723b9)
+
+running 8 tests
+test deadline_expires_before_release_in_both_insertion_orders ... ok
+test cancellation_and_rekey_follow_scheduler_order_and_resubmission_is_new ... ok
+test equal_priority_reverse_command_insertion_and_active_rekey ... ok
+test pending_cancel_has_one_terminal_transition_and_stale_tokens ... ok
+test timeout_evidence_survives_rejected_rekey_at_boundary ... ok
+test grant_clears_deadline_and_immediate_expiry_never_grants ... ok
+test unrelated_resource_command_cannot_steal_timeout_causality ... ok
+test priority_fifo_and_rekey_preserve_admission_sequence ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_registration_phase_v1.rs (target/debug/deps/flow_registration_phase_v1-00cbe54bbe5d990f)
+
+running 5 tests
+test actors_and_resources_do_not_close_registration_phase ... ok
+test failed_creation_does_not_close_registration_phase ... ok
+test successful_task_closes_global_registration_phase ... ok
+test existing_domain_registration_semantics_remain_available ... ok
+test cleanup_does_not_reopen_registration_phase ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_resource_grant_gate_v1.rs (target/debug/deps/flow_resource_grant_gate_v1-35d4899fb9bbc0cb)
+
+running 10 tests
+test admission_frontier_duplicate_identity_and_remove_conflicts_are_explicit ... ok
+test closure_drains_active_low_work_before_preempting_and_suspending ... ok
+test disabled_resource_still_processes_cancel_release_and_deadline ... ok
+test empty_enable_and_disabled_idle_removal_have_no_invented_work_or_stale_gate ... ok
+test enable_at_h_observes_active_claim_before_work_completes ... ok
+test enable_dispatch_wakes_waiter_and_no_gate_control_remains_enabled ... ok
+test ready_urgent_submission_precedes_enable_without_transient_low_resume ... ok
+test suspended_work_does_not_resume_at_closure_completion_and_resumes_on_enable ... ok
+test v1_capture_rejects_pending_and_disabled_gates_but_keeps_no_gate_control ... ok
+test pending_disable_closes_completion_collision_regardless_of_scheduler_order ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_same_tick_budget_v1.rs (target/debug/deps/flow_same_tick_budget_v1-41bb2a0e49aab765)
+
+running 9 tests
+test exact_limit_and_normal_later_tick_reset_respect_max_events ... ok
+test first_admission_overflow_retains_head_and_permanently_halts ... ok
+test predicted_obsolete_completion_has_zero_cost_and_natural_tick_reset ... ok
+test timed_admission_uses_effective_dispatch_timestamp ... ok
+test delivered_cancel_notification_counts_once_after_terminal_commit ... ok
+test blocked_notification_preserves_context_and_pending_token ... ok
+test defaults_and_constructor_only_override ... ok
+test release_and_replacement_are_one_atomic_budget_plan ... ok
+test due_boundary_and_rejected_cancel_eight_independent_ordering_cases ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/flow_shared_domain_v1.rs (target/debug/deps/flow_shared_domain_v1-28a95a865d24c0f5)
+
+running 7 tests
+test carrier_creation_registration_type_and_actor_failures_leave_no_association ... ok
+test carrier_role_rejects_manual_and_timed_acquire_without_association ... ok
+test explicitly_registered_carrier_is_unique_per_actor_and_kind_bound ... ok
+test same_batch_duplicate_despawn_rejects_atomically_at_second_ticket_but_context_changes_once ... ok
+test same_tick_update_and_despawn_priority_controls_live_delivery_without_competing_time ... ok
+test duplicate_pending_despawn_is_explicit_while_actor_still_live ... ok
+test callback_actor_despawn_is_buffered_and_cleans_task_carrier_and_stale_update ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_staff_bed_cleaning_v1.rs (target/debug/deps/flow_staff_bed_cleaning_v1-2045718fb60bac25)
+
+running 6 tests
+test named_staff_context_and_terminal_values_remain_typed ... ok
+test continuous_and_paused_modes_match_raw_lifecycle_records ... ok
+test named_staff_lifecycle_keeps_exact_urgent_suspend_timeline ... ok
+test staff_boundaries_preserve_capacity_and_finish_drained ... ok
+test staged_bed_cleaning_keeps_patient_a_lease_until_ordered_release ... ok
+test bed_capacity_context_terminal_state_and_paused_raw_parity_are_preserved ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_work_v1.rs (target/debug/deps/flow_work_v1-928c51771a098e12)
+
+running 4 tests
+test manual_allocation_inspection_preserves_owner_work_and_grant_time ... ok
+test work_association_is_checked_and_not_implicitly_reused ... ok
+test work_owns_typed_context_and_rejects_wrong_types ... ok
+test actor_cleanup_drops_context_and_recycled_work_id_is_stale ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flow_world_view_v1.rs (target/debug/deps/flow_world_view_v1-3ee83f86eac74515)
+
+running 6 tests
+test real_view_callback_preserves_atomic_batch_rejection_and_nonrollback_context ... ok
+test real_world_time_hrtb_and_deferred_command_delivery ... ok
+test legacy_view_descriptor_duplicates_both_orders_and_compatible_kind_coexistence ... ok
+test removed_work_view_event_is_consumed_stale_without_callback ... ok
+test view_registration_after_same_key_work_preserves_existing_gate ... ok
+test reserved_kinds_and_public_wrong_context_reject_without_scheduling ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/q53_legacy_public_surface_v1.rs (target/debug/deps/q53_legacy_public_surface_v1-863ce9f137ab59e9)
+
+running 3 tests
+test legacy_resource_capacity_two_fifo_release_conserves_capacity ... ok
+test legacy_context_public_fields_and_methods_remain_usable ... ok
+test legacy_trajectory_accessors_preserve_dispatch_order_and_event_limit ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/kairo_ecs_rng-0701bc78e50bb21a)
+
+running 5 tests
+test tests::different_run_seeds_diverge ... ok
+test tests::distinct_entity_inputs_diverge ... ok
+test tests::entity_seed_is_reproducible ... ok
+test tests::entity_stream_replays_exactly ... ok
+test tests::stream_replays_from_run_seed ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/kairo_ecs_state-b290dd60d0a7f517)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/checkpoint_dimensions_v1.rs (target/debug/deps/checkpoint_dimensions_v1-ec3fa2d169c1f2e4)
+
+running 2 tests
+test dimensions_preserve_holes_and_need_no_value_clone_or_codec ... ok
+test registry_count_includes_empty_registered_stores ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/component_checkpoint_v1.rs (target/debug/deps/component_checkpoint_v1-5af32a333228d5ca)
+
+running 7 tests
+test borrowed_codec_roundtrips_nonclone_rows_order_holes_and_generations ... ok
+test codec_failure_does_not_return_a_partial_store ... ok
+test empty_store_preserves_nonzero_sparse_length_and_accepts_future_rows ... ok
+test invalid_images_are_rejected_before_decoder_runs ... ok
+test invalid_index_is_rejected_before_decoder_runs ... ok
+test registry_type_inventory_is_native_and_includes_empty_stores ... ok
+test large_sparse_length_does_not_change_linear_membership_contract ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/component_storage.rs (target/debug/deps/component_storage-e1558d68cfaa64b4)
+
+running 6 tests
+test component_registry_multi_type_and_remove ... ok
+test component_store_rejects_stale_generation_for_same_index ... ok
+test component_store_newer_generation_supersedes_stale_row ... ok
+test component_store_replaces_same_entity_without_duplicate_row ... ok
+test world_entity_lifecycle_recycles_indices_and_rejects_stale_handles ... ok
+test world_snapshot_is_deterministic_across_repeated_reads ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/world_checkpoint_v1.rs (target/debug/deps/world_checkpoint_v1-a78b9100d52a4f79)
+
+running 5 tests
+test capture_limits_precede_export_and_empty_world_roundtrips ... ok
+test import_rejects_bad_schema_limits_and_allocator_partitions ... ok
+test maximum_generation_wraps_and_recycles_identically_after_restore ... ok
+test transport_preserves_lifo_reuse_generations_and_fragmented_state ... ok
+test fragmented_hundred_thousand_slot_restore_preserves_future_ids ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/debug/deps/kairo_ecs_types-c7e91a11cc48fc80)
+
+running 8 tests
+test tests::constructors_validate_wide_inputs ... ok
+test tests::handles_are_deterministically_ordered ... ok
+test tests::request_construction_validates_priority_range ... ok
+test tests::schedule_request_and_dispatch_are_stable_and_ordered ... ok
+test tests::sim_time_checked_add_overflow_is_none ... ok
+test tests::sim_time_uses_fixed_ticks ... ok
+test tests::step_outcome_accessors_work ... ok
+test tests::versioned_wrapper_carries_version_and_value ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests careops_birthing
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests careops_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests careops_ed
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests careops_sim
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kairo_ecs_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kairo_ecs_des
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kairo_ecs_rng
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kairo_ecs_state
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kairo_ecs_types
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

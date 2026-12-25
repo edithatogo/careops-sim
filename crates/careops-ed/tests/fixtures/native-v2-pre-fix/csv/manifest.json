@@ -1,0 +1,379 @@
+{
+  "schema": "careops.ed.native-output.v1",
+  "status": "complete",
+  "format": "csv",
+  "compression": null,
+  "batch_id": "native-nominal-ed-mvp-seed7",
+  "scenario_id": "nominal-ed-mvp",
+  "time_unit": "tick",
+  "horizon_ticks": 8,
+  "base_seed": 7,
+  "replication_seeds": [
+    7
+  ],
+  "effective_input_sha256": "a2356eb15a4680b9fff82951c18e259a470f43219b75c2d4c665c139b1f1228d",
+  "parsed_input_sha256": "f08ab3afb91086cbf38cf99232382c41401a79f4dc6890f22e86a4c8c79ff747",
+  "raw_input_sha256": null,
+  "model_contract_sha256": "38f222491618ca8eba8c989b5eecb14d617b8c9d322e4ef8efbfcd0c04d24533",
+  "runtime_revision": "07410266bf54b6f73c59db2f8cbfbc5697c53734",
+  "data_revision": "473ff2c0e640a7e457f500593f6ea1f06602ab35",
+  "polars_revision": "96439685eb2f95108f51087d2b76091917f2593c",
+  "producer": "careops-ed/0.1.0",
+  "limits": {
+    "max_total_rows": 1000000,
+    "max_parts": 4096,
+    "max_rows_per_part": 256,
+    "max_bytes_per_part": 4194304,
+    "max_manifest_bytes": 1048576
+  },
+  "tables": [
+    {
+      "name": "patients",
+      "schema": "careops.ed.patients.v2",
+      "rows": 5,
+      "columns": [
+        {
+          "name": "time_unit",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "schema",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "capture_schema",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "run_id",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "input_sha256",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "model_contract_sha256",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "replication_index",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "seed",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "sequence",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "patient_id",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "arrival_tick_hi",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "arrival_tick_lo",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "start_tick_hi",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "start_tick_lo",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "completion_tick_hi",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "completion_tick_lo",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "work_ticks_hi",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "work_ticks_lo",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "wait_ticks_hi",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "wait_ticks_lo",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "elapsed_ticks_hi",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "elapsed_ticks_lo",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "scenario_id",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "resource_id",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "location_id",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "capture_table_schema",
+          "physical_type": "String",
+          "nullable": false
+        }
+      ],
+      "parts": [
+        {
+          "file": "patients-00000.csv",
+          "first_row": 0,
+          "rows": 5,
+          "bytes": 2041,
+          "sha256": "978bc654b902894447997781a546c89de1966027bc46c44bb23cea71cfbbdca4"
+        }
+      ]
+    },
+    {
+      "name": "replications",
+      "schema": "careops.ed.replications.v1",
+      "rows": 1,
+      "columns": [
+        {
+          "name": "run_id",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "replication_index",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "seed",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "horizon_ticks",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "arrivals",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "started",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "completed",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "unfinished",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "mean_wait_ticks",
+          "physical_type": "Float64",
+          "nullable": true
+        }
+      ],
+      "parts": [
+        {
+          "file": "replications-00000.csv",
+          "first_row": 0,
+          "rows": 1,
+          "bytes": 144,
+          "sha256": "23e910a1f4de476d756c07f83abe649125801079bd6195e5c210b719ede390b1"
+        }
+      ]
+    },
+    {
+      "name": "metrics",
+      "schema": "careops.ed.metrics.v1",
+      "rows": 5,
+      "columns": [
+        {
+          "name": "name",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "physical_type": "Float64",
+          "nullable": true
+        },
+        {
+          "name": "unit",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "denominator_name",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "denominator_value",
+          "physical_type": "Float64",
+          "nullable": true
+        },
+        {
+          "name": "numerator_count",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "denominator_count",
+          "physical_type": "UInt64",
+          "nullable": true
+        },
+        {
+          "name": "estimand",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "sample_unit",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "weighting",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "eligible_replications",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "included_replications",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "total_replications",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "estimate",
+          "physical_type": "Float64",
+          "nullable": true
+        },
+        {
+          "name": "variance",
+          "physical_type": "Float64",
+          "nullable": true
+        },
+        {
+          "name": "standard_error",
+          "physical_type": "Float64",
+          "nullable": true
+        },
+        {
+          "name": "ci_95_lower",
+          "physical_type": "Float64",
+          "nullable": true
+        },
+        {
+          "name": "ci_95_upper",
+          "physical_type": "Float64",
+          "nullable": true
+        },
+        {
+          "name": "uncertainty_replications",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "ddof",
+          "physical_type": "UInt32",
+          "nullable": true
+        },
+        {
+          "name": "method",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "physical_type": "String",
+          "nullable": false
+        },
+        {
+          "name": "censored_count",
+          "physical_type": "UInt64",
+          "nullable": false
+        },
+        {
+          "name": "unfinished_count",
+          "physical_type": "UInt64",
+          "nullable": false
+        }
+      ],
+      "parts": [
+        {
+          "file": "metrics-00000.csv",
+          "first_row": 0,
+          "rows": 5,
+          "bytes": 1299,
+          "sha256": "bf2b4db384787fa0faf27c58a9aaf6a999f22642405b5bc89332c034349258a8"
+        }
+      ]
+    }
+  ]
+}
