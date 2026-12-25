@@ -149,8 +149,8 @@ class NativeCliCase(unittest.TestCase):
     def setUpClass(cls):
         binary_path()
         import pyarrow as pa
-        if pa.__version__ != '26.0.0':
-            raise RuntimeError('Qualified PyArrow26.0.0 required')
+        if pa.__version__ != '26.0.1':
+            raise RuntimeError('Qualified PyArrow26.0.1 required')
 
     def run_ok(self, root, scenario=NOMINAL, command='run', *options):
         proc = invoke(command, scenario, '--output-dir', root, *options)
