@@ -5,6 +5,27 @@
   "packages": [
     {
       "manifest": "Cargo.toml",
+      "features": {}
+    },
+    {
+      "manifest": "crates/careops-ed/Cargo.toml",
+      "features": {
+        "default": [
+          "native-data"
+        ],
+        "native-data": [
+          "dep:kairo-ecs-arrow",
+          "dep:polars",
+          "dep:tempfile"
+        ]
+      }
+    },
+    {
+      "manifest": "crates/careops-ed-cli/Cargo.toml",
+      "features": {}
+    },
+    {
+      "manifest": "Cargo.toml",
       "features": {
         "default": [],
         "native-ffi-acceptance": [
@@ -31,10 +52,6 @@
           "dep:polars-parquet-format"
         ]
       }
-    },
-    {
-      "manifest": "crates/careops-ed-cli/Cargo.toml",
-      "features": {}
     }
   ],
   "semver": {
