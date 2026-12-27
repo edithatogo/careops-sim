@@ -71,7 +71,7 @@ def untrusted_contract_errors(workflow):
     for line in lines:
         if re.match(r"^\s*-\s*!", line):
             errors.append("workflow step tags are not supported by the trust checker")
-        if re.match(r"^\s*(?:-\s*)?(?:\"(?:\\.|[^\"])*\"|'(?:''|[^'])*')\s*:", line):
+        if re.match(r"^\s*(?:-\s*)?(?:\"(?:\\.|[^\"\\])*\"|'(?:''|[^'])*')\s*:", line):
             errors.append("workflow mapping keys must use the supported plain YAML form")
         if re.match(r"^\s*(?:-\s*)?uses:", line):
             match = re.fullmatch(
